@@ -1,0 +1,13 @@
+# EpiKD v1.1 non-torch dependencies for the ROCm droplet container.
+#
+# DO NOT add torch here. The droplet image
+#   rocm/pytorch:rocm7.14_ubuntu24.04_py3.12_pytorch_release_2.12.0
+# already provides torch 2.12.0+rocm7.14.0. Pip-installing torch would
+# replace it with a CUDA/CPU wheel and break ROCm (check_rocm.py catches this).
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+scikit-learn>=1.3
+lightgbm>=4.0
+safetensors>=0.4
+matplotlib>=3.7
