@@ -1,0 +1,80 @@
+{
+  "pipeline_version": "1.1",
+  "created_at": "2026-10-27T14:20:14Z",
+  "time_span": "2004-01-01 to 2024-12-01 (21 years, 252 months)",
+  "total_districts": 514,
+  "total_provinces_2024": 38,
+  "total_panel_rows": 129528,
+  "surveillance_audit": {
+    "source_records": 123684,
+    "unique_raw_pairs": 1532,
+    "unmapped_pairs": 0,
+    "kab_vs_kota_collisions_resolved": 41,
+    "in_source_duplicate_month_groups": 60,
+    "in_source_duplicate_details": [
+      "Maluku (81.05 / Kepulauan Aru): 12 months in 2010 listed both 'Aru' and 'Kepulauan Aru' (both 0s)",
+      "Papua (94.08 / Kepulauan Yapen): 48 months in 2010, 2011, 2013, 2014 listed both 'Yapen Waropen' and 'kepulauan Yapen'"
+    ],
+    "remaining_same_month_duplicate_groups": 0,
+    "surveillance_deduplicated_months": 123624,
+    "raw_missing_cases_preserved": 1550,
+    "raw_missing_deaths_preserved": 2542,
+    "aggregation_min_count": 1,
+    "observed_case_months": 122074,
+    "missing_case_months": 7454,
+    "observed_case_month_rate": 0.9424525971218578
+  },
+  "papua_province_split_audit": {
+    "status": "Verified 100% seamless continuity across 38 modern provinces",
+    "historical_parent_districts": 42,
+    "post_2022_distribution": {
+      "Papua": 9,
+      "Papua Barat": 7,
+      "Papua Barat Daya": 6,
+      "Papua Pegunungan": 8,
+      "Papua Selatan": 4,
+      "Papua Tengah": 8
+    },
+    "note": "When keyed by stable bps_kode_2025, 2004-2022 series connect seamlessly to 2023-2024. All 38 modern provinces mapped from 2024 surveillance geometry."
+  },
+  "elevation_audit": {
+    "source": "CLimate/kabupaten_elevation.csv",
+    "districts_observed": 491,
+    "districts_unobserved": 23,
+    "unobserved_districts_handling": "Preserved as NaN in both geodata and panel to prevent partition leakage; downstream training preprocessor imputes from training fold median",
+    "leakage_prevented": true
+  },
+  "population_audit": {
+    "source": "INA-*.xls* workbooks (2004-2024)",
+    "annual_district_years": 10794,
+    "raw_published_cells": 9226,
+    "forward_carried_coverage": 0.8821567537520845,
+    "future_leakage_prevented": true,
+    "backward_filling_used": false
+  },
+  "climate_audit": {
+    "monthly_source": "CLimate/processed/climate_monthly_normalized.csv",
+    "daily_dry_days_source": "CLimate/processed/climate_daily_normalized.csv",
+    "dry_days_definition": "Count of days in month where precipitation_sum < 1.0 mm",
+    "climate_districts_observed": 491,
+    "climate_districts_unobserved": 23,
+    "climate_missing_reason": "Historical Open-Meteo download batch covered 492 codes in climate_monthly_normalized.csv, including obsolete Batam 14.27. Within the 514 official 2025 BPS districts, 491 have observed series and 23 are unobserved (flagged with availability indicators = 0).",
+    "rain_anom_temp_anom_included": false,
+    "climatological_leakage_prevented": true
+  },
+  "spatial_graph_audit": {
+    "source": "CLimate/geoBoundaries-IDN-ADM2.geojson",
+    "mapped_geometries": 514,
+    "adjacency_matrix_shape": [
+      514,
+      514
+    ],
+    "is_symmetric_before_norm": true,
+    "self_loops": 0,
+    "total_undirected_edges": 996,
+    "average_degree": 3.875486381322957,
+    "max_degree": 11,
+    "island_districts_count": 32,
+    "island_districts_handling": "Zero row in W; is_island=1 flag per Section 4 EpiKD.txt"
+  }
+}

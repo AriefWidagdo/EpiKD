@@ -1,0 +1,37 @@
+start=2026-10-27T23:45:52+07:00
+python=3.13.6 platform=Windows numpy=2.1.3 pandas=2.3.1
+torch=2.11.0+cu128 backend=CUDA hip=None device=cuda
+gpu_name=NVIDIA GeForce RTX 3050 Ti Laptop GPU gpu_memory_gb=4.3
+preset=pilot mode=real spatial=on source_mode=retrospective_final_assumed_delay_0
+dependency_check=pass
+rows=129528 regions=514 provinces=38
+date_min=2004-01-01 date_max=2024-12-01 months=252
+cases_observed=122074 cases_missing=7454 cases_zero=39905
+climate_cols=['rainfall', 'tmin', 'tmax', 'dry_days', 'oni'] static_geo_cols=['latitude', 'longitude', 'mean_mdpl'] population=True
+splits_fit=2004-01-01..2020-12-01 (case_delay=0m) val=2021-01-01..2021-12-01 alarm=2022-01-01..2022-12-01 test=2023-01-01..2024-12-01
+windows=111560 excluded_windows=4932 excluded_districts=0 features=19 static_features=9
+preprocessor_regions=514 provinces=38
+event_threshold_regions_eligible=514 ineligible=0
+synthetic_rows=768 regions=8 months=96
+splits_fit=2010-01-01..2013-12-01 (case_delay=1m) val=2014-01-01..2014-12-01 alarm=2015-01-01..2015-12-01 test=2016-01-01..2017-12-01
+windows=576 excluded_windows=0 excluded_districts=0 features=19 static_features=9
+preprocessor_regions=8 provinces=5
+event_threshold_regions_eligible=8 ineligible=0
+windows=576 excluded_windows=0 excluded_districts=0 features=19 static_features=9
+preprocessor_regions=8 provinces=5
+event_threshold_regions_eligible=8 ineligible=0
+alarm_cutoffs={1: 0.50000046}
+correctness_tests=pass (all 15 specification checks verified)
+tree_engine=lightgbm split=alarm pre_rearrangement_crossing_rate={'h1': 0.028944780103976393, 'h2': 0.058311086131797106, 'h3': 0.06870872558662358}
+tree_engine=lightgbm split=test pre_rearrangement_crossing_rate={'h1': 0.050031172069825436, 'h2': 0.10473815461346633, 'h3': 0.08774937655860349}
+alarm_cutoffs={1: 0.309865249558612, 2: 0.31384992602933726, 3: 0.26542623480572475}
+scores_by_model_horizon:
+model  seed  horizon     n  wis_scaled   wis_raw  mae_median  rmse_mean  sensitivity_at_cutoff  false_per_district_year
+ tree     0        1 11788    1.314152  7.631968   12.430453  31.482807               0.762227                 1.115711
+ tree     0        2 11788    1.737818 10.535446   16.392396  44.209009               0.619034                 1.162538
+ tree     0        3 11788    1.948875 12.206674   18.429013  47.189236               0.544035                 1.434340
+outputs_dir=/c/Users/widag/Documents/Meta/EpiKD/outputs_epikd_fulltree_20261027_234552 elapsed_sec=632.1
+end=2026-10-27T23:56:29+07:00
+elapsed_seconds=637
+exit_status=0
+output_dir=outputs_epikd_fulltree_20261027_234552

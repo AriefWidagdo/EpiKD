@@ -1,0 +1,1533 @@
+province,kab_kota,bps_kode_2025,standard_name_2025,is_kota
+Aceh,Aceh Barat,11.07,ACEH BARAT,False
+Aceh,Aceh Barat Daya,11.12,ACEH BARAT DAYA,False
+Aceh,Aceh Besar,11.08,ACEH BESAR,False
+Aceh,Aceh Jaya,11.16,ACEH JAYA,False
+Aceh,Aceh Selatan,11.03,ACEH SELATAN,False
+Aceh,Aceh Singkil,11.02,ACEH SINGKIL,False
+Aceh,Aceh Tamiang,11.14,ACEH TAMIANG,False
+Aceh,Aceh Tengah,11.06,ACEH TENGAH,False
+Aceh,Aceh Tenggara,11.04,ACEH TENGGARA,False
+Aceh,Aceh Timur (Langsa),11.05,ACEH TIMUR,False
+Aceh,Aceh Utara,11.11,ACEH UTARA,False
+Aceh,Banda Aceh,11.71,BANDA ACEH,True
+Aceh,Bireuen,11.10,BIREUEN,False
+Aceh,Gayo Lues,11.13,GAYO LUES,False
+Aceh,Kota langsa,11.73,LANGSA,True
+Aceh,Lhokseumawe,11.74,LHOKSEUMAWE,True
+Aceh,Nagan Raya,11.15,NAGAN RAYA,False
+Aceh,Pidie,11.09,PIDIE,False
+Aceh,Sabang,11.72,SABANG,True
+Aceh,Simeulue,11.01,SIMEULUE,False
+Bali,Badung,51.03,BADUNG,False
+Bali,Bangli,51.06,BANGLI,False
+Bali,Buleleng,51.08,BULELENG,False
+Bali,Gianyar,51.04,GIANYAR,False
+Bali,Jembrana,51.01,JEMBRANA,False
+Bali,Karang Asem,51.07,KARANG ASEM,False
+Bali,Klungkung,51.05,KLUNGKUNG,False
+Bali,Kot. Denpasar,51.71,DENPASAR,True
+Bali,Tabanan,51.02,TABANAN,False
+Kepulauan Bangka Belitung,B an g k a,19.01,BANGKA,False
+Kepulauan Bangka Belitung,Bangka Barat,19.03,BANGKA BARAT,False
+Kepulauan Bangka Belitung,Bangka Selatan,19.05,BANGKA SELATAN,False
+Kepulauan Bangka Belitung,Bangka Tengah,19.04,BANGKA TENGAH,False
+Kepulauan Bangka Belitung,Belitung,19.02,BELITUNG,False
+Kepulauan Bangka Belitung,Belitung Timur,19.06,BELITUNG TIMUR,False
+Kepulauan Bangka Belitung,Pkl.Pinang (M),19.71,PANGKAL PINANG,True
+Banten,Cilegon (Kt),36.72,CILEGON,True
+Banten,Lebak,36.02,LEBAK,False
+Banten,Pandeglang,36.01,PANDEGLANG,False
+Banten,Serang,36.04,SERANG,False
+Banten,Tangerang,36.03,TANGERANG,False
+Banten,Tangerang (Kt),36.71,TANGERANG,True
+Bengkulu,Bengkulu (M),17.71,BENGKULU,True
+Bengkulu,Bengkulu Selatan,17.01,BENGKULU SELATAN,False
+Bengkulu,Bengkulu Utara,17.03,BENGKULU UTARA,False
+Bengkulu,K a u r,17.04,KAUR,False
+Bengkulu,Kepahyang,17.08,KEPAHIANG,False
+Bengkulu,Lebong,17.07,LEBONG,False
+Bengkulu,Muko-muko,17.06,MUKOMUKO,False
+Bengkulu,Rejang Lebong,17.02,REJANG LEBONG,False
+Bengkulu,Seluma,17.05,SELUMA,False
+DI Yogyakarta,Bantul,34.02,BANTUL,False
+DI Yogyakarta,Gunung Kidul,34.03,GUNUNG KIDUL,False
+DI Yogyakarta,Kulon Progo,34.01,KULON PROGO,False
+DI Yogyakarta,Sleman,34.04,SLEMAN,False
+DI Yogyakarta,Yogyakarta,34.71,YOGYAKARTA,True
+DKI Jakarta,Jakbar,31.73,JAKARTA PUSAT,True
+DKI Jakarta,Jakpus,31.71,JAKARTA SELATAN,True
+DKI Jakarta,Jaksel,31.74,JAKARTA BARAT,True
+DKI Jakarta,Jaktim,31.75,JAKARTA UTARA,True
+DKI Jakarta,Jakut,31.72,JAKARTA TIMUR,True
+Gorontalo,Boalemo,75.01,BOALEMO,False
+Gorontalo,Bone Bolango,75.04,BONE BOLANGO,False
+Gorontalo,Gorontalo,75.02,GORONTALO,False
+Gorontalo,Gorontalo (Kt),75.71,GORONTALO,True
+Gorontalo,Pahuwato,75.03,POHUWATO,False
+Jambi,Batang Hari,15.04,BATANG HARI,False
+Jambi,Bungo,15.09,BUNGO,False
+Jambi,Kerinci,15.01,KERINCI,False
+Jambi,Kota Jambi,15.71,JAMBI,True
+Jambi,Merangin,15.02,MERANGIN,False
+Jambi,Muaro Jambi,15.05,MUARO JAMBI,False
+Jambi,Sorolangun,15.03,SAROLANGUN,False
+Jambi,T e b o,15.08,TEBO,False
+Jambi,Tanjab Barat,15.07,TANJUNG JABUNG BARAT,False
+Jambi,Tanjab Timur,15.06,TANJUNG JABUNG TIMUR,False
+Jawa Barat,Bandung,32.04,BANDUNG,False
+Jawa Barat,Bandung (K),32.73,BANDUNG,True
+Jawa Barat,Banjar (K),32.79,BANJAR,True
+Jawa Barat,Bekasi,32.16,BEKASI,False
+Jawa Barat,Bekasi (K),32.75,BEKASI,True
+Jawa Barat,Bogor,32.01,BOGOR,False
+Jawa Barat,Bogor (K),32.71,BOGOR,True
+Jawa Barat,Ciamis,32.07,CIAMIS,False
+Jawa Barat,Cianjur,32.03,CIANJUR,False
+Jawa Barat,Cimahi (K),32.77,CIMAHI,True
+Jawa Barat,Cirebon,32.09,CIREBON,False
+Jawa Barat,Cirebon (K),32.74,CIREBON,True
+Jawa Barat,Depok (K),32.76,DEPOK,True
+Jawa Barat,Garut,32.05,GARUT,False
+Jawa Barat,Indramayu,32.12,INDRAMAYU,False
+Jawa Barat,Karawang,32.15,KARAWANG,False
+Jawa Barat,Kuningan,32.08,KUNINGAN,False
+Jawa Barat,Majalengka,32.10,MAJALENGKA,False
+Jawa Barat,Purwakarta,32.14,PURWAKARTA,False
+Jawa Barat,Subang,32.13,SUBANG,False
+Jawa Barat,Sukabumi,32.02,SUKABUMI,False
+Jawa Barat,Sukabumi (K),32.72,SUKABUMI,True
+Jawa Barat,Sumedang,32.11,SUMEDANG,False
+Jawa Barat,Tasikmalaya,32.06,TASIKMALAYA,False
+Jawa Barat,Tasikmalaya (K),32.78,TASIKMALAYA,True
+Jawa Tengah,Banjarnegara,33.04,BANJARNEGARA,False
+Jawa Tengah,Banyumas,33.02,BANYUMAS,False
+Jawa Tengah,Batang,33.25,BATANG,False
+Jawa Tengah,Blora,33.16,BLORA,False
+Jawa Tengah,Boyolali,33.09,BOYOLALI,False
+Jawa Tengah,Brebes,33.29,BREBES,False
+Jawa Tengah,Cilacap,33.01,CILACAP,False
+Jawa Tengah,Demak,33.21,DEMAK,False
+Jawa Tengah,Grobogan,33.15,GROBOGAN,False
+Jawa Tengah,Jepara,33.20,JEPARA,False
+Jawa Tengah,Karang Anyar,33.13,KARANGANYAR,False
+Jawa Tengah,Kebumen,33.05,KEBUMEN,False
+Jawa Tengah,Kendal,33.24,KENDAL,False
+Jawa Tengah,Klaten,33.10,KLATEN,False
+Jawa Tengah,Kudus,33.19,KUDUS,False
+Jawa Tengah,Magelang,33.08,MAGELANG,False
+Jawa Tengah,Magelang (M),33.71,MAGELANG,True
+Jawa Tengah,Pati,33.18,PATI,False
+Jawa Tengah,Pekalongan,33.26,PEKALONGAN,False
+Jawa Tengah,Pekalongan (M),33.75,PEKALONGAN,True
+Jawa Tengah,Pemalang,33.27,PEMALANG,False
+Jawa Tengah,Purbalingga,33.03,PURBALINGGA,False
+Jawa Tengah,Purworejo,33.06,PURWOREJO,False
+Jawa Tengah,Rembang,33.17,REMBANG,False
+Jawa Tengah,Salatiga (M),33.73,SALATIGA,True
+Jawa Tengah,Semarang,33.22,SEMARANG,False
+Jawa Tengah,Semarang (M),33.74,SEMARANG,True
+Jawa Tengah,Sragen,33.14,SRAGEN,False
+Jawa Tengah,Sukoharjo,33.11,SUKOHARJO,False
+Jawa Tengah,Surakarta (M),33.72,SURAKARTA,True
+Jawa Tengah,Tegal,33.28,TEGAL,False
+Jawa Tengah,Tegal (M),33.76,TEGAL,True
+Jawa Tengah,Temanggung,33.23,TEMANGGUNG,False
+Jawa Tengah,Wonogiri,33.12,WONOGIRI,False
+Jawa Tengah,Wonosobo,33.07,WONOSOBO,False
+Jawa Timur,Bangkalan,35.26,BANGKALAN,False
+Jawa Timur,Banyuwangi,35.10,BANYUWANGI,False
+Jawa Timur,Batu (M),35.79,BATU,True
+Jawa Timur,Blitar,35.05,BLITAR,False
+Jawa Timur,Blitar (M),35.72,BLITAR,True
+Jawa Timur,Bojonegoro,35.22,BOJONEGORO,False
+Jawa Timur,Bondowoso,35.11,BONDOWOSO,False
+Jawa Timur,Gresik,35.25,GRESIK,False
+Jawa Timur,Jember,35.09,JEMBER,False
+Jawa Timur,Jombang,35.17,JOMBANG,False
+Jawa Timur,Kediri,35.06,KEDIRI,False
+Jawa Timur,Kediri (M),35.71,KEDIRI,True
+Jawa Timur,Lamongan,35.24,LAMONGAN,False
+Jawa Timur,Lumajang,35.08,LUMAJANG,False
+Jawa Timur,Madiun,35.19,MADIUN,False
+Jawa Timur,Madiun (M),35.77,MADIUN,True
+Jawa Timur,Magetan,35.20,MAGETAN,False
+Jawa Timur,Malang,35.07,MALANG,False
+Jawa Timur,Malang (M),35.73,MALANG,True
+Jawa Timur,Mojokerto,35.16,MOJOKERTO,False
+Jawa Timur,Mojokerto (M),35.76,MOJOKERTO,True
+Jawa Timur,Nganjuk,35.18,NGANJUK,False
+Jawa Timur,Ngawi,35.21,NGAWI,False
+Jawa Timur,P.linggo (M),35.74,PROBOLINGGO,True
+Jawa Timur,Pacitan,35.01,PACITAN,False
+Jawa Timur,Pamekasan,35.28,PAMEKASAN,False
+Jawa Timur,Pasuruan,35.14,PASURUAN,False
+Jawa Timur,Pasuruhan (M),35.75,PASURUAN,True
+Jawa Timur,Ponorogo,35.02,PONOROGO,False
+Jawa Timur,Probolinggo,35.13,PROBOLINGGO,False
+Jawa Timur,Sampang,35.27,SAMPANG,False
+Jawa Timur,Sidoarjo,35.15,SIDOARJO,False
+Jawa Timur,Situbondo,35.12,SITUBONDO,False
+Jawa Timur,Sumenep,35.29,SUMENEP,False
+Jawa Timur,Surabaya (M),35.78,SURABAYA,True
+Jawa Timur,Trenggalek,35.03,TRENGGALEK,False
+Jawa Timur,Tuban,35.23,TUBAN,False
+Jawa Timur,Tulung Agung,35.04,TULUNGAGUNG,False
+Kalimantan Barat,Bengkayang,61.02,BENGKAYANG,False
+Kalimantan Barat,Kapuas Hulu,61.08,KAPUAS HULU,False
+Kalimantan Barat,Ketapang,61.06,KETAPANG,False
+Kalimantan Barat,Kota Singkawang,61.72,SINGKAWANG,True
+Kalimantan Barat,Landak,61.03,LANDAK,False
+Kalimantan Barat,Pontianak,61.04,MEMPAWAH,False
+Kalimantan Barat,Pontianak (M),61.71,PONTIANAK,True
+Kalimantan Barat,Sambas,61.01,SAMBAS,False
+Kalimantan Barat,Sanggau,61.05,SANGGAU,False
+Kalimantan Barat,Sintang,61.07,SINTANG,False
+Kalimantan Selatan,Balangan,63.11,BALANGAN,False
+Kalimantan Selatan,Banjar,63.03,BANJAR,False
+Kalimantan Selatan,Banjarmasin (M),63.71,BANJARMASIN,True
+Kalimantan Selatan,Barito Kuala,63.04,BARITO KUALA,False
+Kalimantan Selatan,Hulu Sei Selatan,63.06,HULU SUNGAI SELATAN,False
+Kalimantan Selatan,Hulu Sei Tengah,63.07,HULU SUNGAI TENGAH,False
+Kalimantan Selatan,Hulu Sei Utara,63.08,HULU SUNGAI UTARA,False
+Kalimantan Selatan,Kota Banjarbaru,63.72,BANJAR BARU,True
+Kalimantan Selatan,Kotabaru,63.02,KOTA BARU,False
+Kalimantan Selatan,Tabalong,63.09,TABALONG,False
+Kalimantan Selatan,Tanah Bumbu,63.10,TANAH BUMBU,False
+Kalimantan Selatan,Tanah Laut,63.01,TANAH LAUT,False
+Kalimantan Selatan,Tapin,63.05,TAPIN,False
+Kalimantan Tengah,Barito Selatan,62.04,BARITO SELATAN,False
+Kalimantan Tengah,Barito Timur,62.12,BARITO TIMUR,False
+Kalimantan Tengah,Barito Utara,62.05,BARITO UTARA,False
+Kalimantan Tengah,Gunung Mas,62.11,GUNUNG MAS,False
+Kalimantan Tengah,Kapuas,62.03,KAPUAS,False
+Kalimantan Tengah,Katingan,62.09,KATINGAN,False
+Kalimantan Tengah,Kota Palangka Raya,62.71,PALANGKA RAYA,True
+Kalimantan Tengah,Kotawaringin Barat,62.01,KOTAWARINGIN BARAT,False
+Kalimantan Tengah,Kotawaringin Timur,62.02,KOTAWARINGIN TIMUR,False
+Kalimantan Tengah,Lamandau,62.07,LAMANDAU,False
+Kalimantan Tengah,Murung Raya,62.13,MURUNG RAYA,False
+Kalimantan Tengah,Pulang Pisau,62.10,PULANG PISAU,False
+Kalimantan Tengah,Seruyan,62.08,SERUYAN,False
+Kalimantan Tengah,Sukamara,62.06,SUKAMARA,False
+Kalimantan Timur,Balikpapan,64.71,BALIKPAPAN,True
+Kalimantan Timur,Berau,64.05,BERAU,False
+Kalimantan Timur,Bontang,64.74,BONTANG,True
+Kalimantan Timur,Bulungan,65.02,BULUNGAN,False
+Kalimantan Timur,Kutai Barat,64.02,KUTAI BARAT,False
+Kalimantan Timur,Kutai Kartanegara,64.03,KUTAI KARTANEGARA,False
+Kalimantan Timur,Kutai Timur,64.04,KUTAI TIMUR,False
+Kalimantan Timur,Malinau,65.01,MALINAU,False
+Kalimantan Timur,Nunukan,65.04,NUNUKAN,False
+Kalimantan Timur,Pasir,64.01,PASER,False
+Kalimantan Timur,Penajam,64.09,PENAJAM PASER UTARA,False
+Kalimantan Timur,Samarinda,64.72,SAMARINDA,True
+Kalimantan Timur,Tarakan,65.71,TARAKAN,True
+Lampung,Bdr Lampung (Kt),18.71,BANDAR LAMPUNG,True
+Lampung,Lampung Barat,18.01,LAMPUNG BARAT,False
+Lampung,Lampung Selatan,18.03,LAMPUNG SELATAN,False
+Lampung,Lampung Tengah,18.05,LAMPUNG TENGAH,False
+Lampung,Lampung Timur,18.04,LAMPUNG TIMUR,False
+Lampung,Lampung Utara,18.06,LAMPUNG UTARA,False
+Lampung,Metro (Kt),18.72,METRO,True
+Lampung,Tanggamus,18.02,TANGGAMUS,False
+Lampung,Tulang Bawang,18.08,TULANGBAWANG,False
+Lampung,Way Kanan,18.07,WAY KANAN,False
+Maluku,Kodya Ambon,81.71,AMBON,True
+Maluku,Mal. Tenggrata Brt,81.01,MALUKU TENGGARA BARAT,False
+Maluku,Maluku Tenggara,81.02,MALUKU TENGGARA,False
+Maluku,Mlk. Tengah,81.03,MALUKU TENGAH,False
+Maluku,P. B u r u,81.04,BURU,False
+Maluku Utara,Halmahera Barat,82.01,HALMAHERA BARAT,False
+Maluku Utara,Halmahera Selatan,82.04,HALMAHERA SELATAN,False
+Maluku Utara,Halmahera Tengah,82.02,HALMAHERA TENGAH,False
+Maluku Utara,Halmahera Timur,82.06,HALMAHERA TIMUR,False
+Maluku Utara,Halmahera Utara,82.05,HALMAHERA UTARA,False
+Maluku Utara,Kep. Sula,82.03,KEPULAUAN SULA,False
+Maluku Utara,Kota Tidore Kep.,82.72,TIDORE KEPULAUAN,True
+Maluku Utara,Kota ternate,82.71,TERNATE,True
+Nusa Tenggara Barat,Bima,52.06,BIMA,False
+Nusa Tenggara Barat,Bima (Kota),52.72,BIMA,True
+Nusa Tenggara Barat,Dompu,52.05,DOMPU,False
+Nusa Tenggara Barat,Lombok Barat,52.01,LOMBOK BARAT,False
+Nusa Tenggara Barat,Lombok Tengah,52.02,LOMBOK TENGAH,False
+Nusa Tenggara Barat,Lombok Timur,52.03,LOMBOK TIMUR,False
+Nusa Tenggara Barat,Mataram (Kota),52.71,MATARAM,True
+Nusa Tenggara Barat,Sumbawa,52.04,SUMBAWA,False
+Nusa Tenggara Timur,A l o r,53.07,ALOR,False
+Nusa Tenggara Timur,B e l u,53.06,BELU,False
+Nusa Tenggara Timur,E n d e,53.11,ENDE,False
+Nusa Tenggara Timur,Flores Timur,53.09,FLORES TIMUR,False
+Nusa Tenggara Timur,Kupang,53.03,KUPANG,False
+Nusa Tenggara Timur,Kupang (M),53.71,KUPANG,True
+Nusa Tenggara Timur,Lembata,53.08,LEMBATA,False
+Nusa Tenggara Timur,Manggarai,53.13,MANGGARAI,False
+Nusa Tenggara Timur,Manggarai Barat,53.15,MANGGARAI BARAT,False
+Nusa Tenggara Timur,N g a d a,53.12,NGADA,False
+Nusa Tenggara Timur,Rote Ndo,53.14,ROTE NDAO,False
+Nusa Tenggara Timur,S i k k a,53.10,SIKKA,False
+Nusa Tenggara Timur,Sumba Barat,53.01,SUMBA BARAT,False
+Nusa Tenggara Timur,Sumba Timur,53.02,SUMBA TIMUR,False
+Nusa Tenggara Timur,TTS,53.04,TIMOR TENGAH SELATAN,False
+Nusa Tenggara Timur,TTU,53.05,TIMOR TENGAH UTARA,False
+Papua,Biak Numfor,94.09,BIAK NUMFOR,False
+Papua,Fak-Fak,91.01,FAKFAK,False
+Papua,Jayapura,94.03,JAYAPURA,False
+Papua,Jayapura (M),94.71,JAYAPURA,True
+Papua,Jayawijaya,94.02,JAYAWIJAYA,False
+Papua,Kota Sorong,91.71,SORONG,True
+Papua,Manokwari,91.05,MANOKWARI,False
+Papua,Merauke,94.01,MERAUKE,False
+Papua,Mimika,94.12,MIMIKA,False
+Papua,Nabire,94.04,NABIRE,False
+Papua,Paniai,94.10,PANIAI,False
+Papua,Puncak Jayawijaya,94.11,PUNCAK JAYA,False
+Papua,Sorong,91.07,SORONG,False
+Papua,Yapen Waropen,94.08,KEPULAUAN YAPEN,False
+Riau,Batam (M),21.71,B A T A M,True
+Riau,Bengkalis,14.08,BENGKALIS,False
+Riau,D u m a i,14.73,D U M A I,True
+Riau,Indragiri Hilir,14.03,INDRAGIRI HILIR,False
+Riau,Indragiri Hulu,14.02,INDRAGIRI HULU,False
+Riau,K a m p a r,14.06,KAMPAR,False
+Riau,K. Sengingi,14.01,KUANTAN SINGINGI,False
+Riau,Karimun,21.01,KARIMUN,False
+Riau,Kepulauan Riau,21.02,BINTAN,False
+Riau,Natuna,21.03,NATUNA,False
+Riau,Pekanbaru (M),14.71,PEKANBARU,True
+Riau,Pelalawan,14.04,PELALAWAN,False
+Riau,Rokan Hilir,14.09,ROKAN HILIR,False
+Riau,Rokan Hulu,14.07,ROKAN HULU,False
+Riau,S i a k,14.05,S I A K,False
+Riau,Tj. Pinang,21.72,TANJUNG PINANG,True
+Sulawesi Selatan,B a r r u,73.10,BARRU,False
+Sulawesi Selatan,B o n e,73.11,BONE,False
+Sulawesi Selatan,Bantaeng,73.03,BANTAENG,False
+Sulawesi Selatan,Bulukumba,73.02,BULUKUMBA,False
+Sulawesi Selatan,Enrekang,73.16,ENREKANG,False
+Sulawesi Selatan,Gowa,73.06,GOWA,False
+Sulawesi Selatan,Jeneponto,73.04,JENEPONTO,False
+Sulawesi Selatan,Luwu,73.17,LUWU,False
+Sulawesi Selatan,Luwu Timur,73.25,LUWU TIMUR,False
+Sulawesi Selatan,Luwu Utara,73.22,LUWU UTARA,False
+Sulawesi Selatan,Majene,76.01,MAJENE,False
+Sulawesi Selatan,Makassar,73.71,MAKASSAR,True
+Sulawesi Selatan,Mamasa,76.03,MAMASA,False
+Sulawesi Selatan,Mamuju,76.04,MAMUJU,False
+Sulawesi Selatan,Mamuju Utara,76.05,PASANGKAYU,False
+Sulawesi Selatan,Maros,73.08,MAROS,False
+Sulawesi Selatan,Palopo,73.73,PALOPO,True
+Sulawesi Selatan,Pangkep,73.09,PANGKAJENE DAN KEPULAUAN,False
+Sulawesi Selatan,Pare-Pare,73.72,PAREPARE,True
+Sulawesi Selatan,Pinrang,73.15,PINRANG,False
+Sulawesi Selatan,Polmas,76.02,POLEWALI MANDAR,False
+Sulawesi Selatan,Selayar,73.01,KEPULAUAN SELAYAR,False
+Sulawesi Selatan,Sidrap,73.14,SIDENRENG RAPPANG,False
+Sulawesi Selatan,Sinjai,73.07,SINJAI,False
+Sulawesi Selatan,Soppeng,73.12,SOPPENG,False
+Sulawesi Selatan,Takalar,73.05,TAKALAR,False
+Sulawesi Selatan,Tanatoraja,73.18,TANA TORAJA,False
+Sulawesi Selatan,Wajo,73.13,WAJO,False
+Sulawesi Tengah,Banggai,72.02,BANGGAI,False
+Sulawesi Tengah,Banggai Kepulauan,72.01,BANGGAI KEPULAUAN,False
+Sulawesi Tengah,Buol,72.07,BUOL,False
+Sulawesi Tengah,Donggala,72.05,DONGGALA,False
+Sulawesi Tengah,Kodya Palu,72.71,PALU,True
+Sulawesi Tengah,Morowali,72.03,MOROWALI,False
+Sulawesi Tengah,P o s o,72.04,POSO,False
+Sulawesi Tengah,Parigi Mautong (Parimo),72.08,PARIGI MOUTONG,False
+Sulawesi Tengah,Tolitoli,72.06,TOLI-TOLI,False
+Sulawesi Tenggara,B u t o n,74.01,BUTON,False
+Sulawesi Tenggara,Bombana,74.06,BOMBANA,False
+Sulawesi Tenggara,Kolaka,74.04,KOLAKA,False
+Sulawesi Tenggara,Kolaka Utara,74.08,KOLAKA UTARA,False
+Sulawesi Tenggara,Konawe,74.03,KONAWE,False
+Sulawesi Tenggara,Konawe Selatan,74.05,KONAWE SELATAN,False
+Sulawesi Tenggara,Kota Bau-Bau,74.72,BAUBAU,True
+Sulawesi Tenggara,Kota Kendari,74.71,KENDARI,True
+Sulawesi Tenggara,M u n a,74.02,MUNA,False
+Sulawesi Tenggara,Wakatobi,74.07,WAKATOBI,False
+Sulawesi Utara,Bitung (M),71.72,BITUNG,True
+Sulawesi Utara,Bolmong,71.01,BOLAANG MONGONDOW,False
+Sulawesi Utara,Kota Tomohon,71.73,TOMOHON,True
+Sulawesi Utara,Manado (M),71.71,MANADO,True
+Sulawesi Utara,Minahasa,71.02,MINAHASA,False
+Sulawesi Utara,Minahasa Selatan,71.05,MINAHASA SELATAN,False
+Sulawesi Utara,Minahasa Utara,71.06,MINAHASA UTARA,False
+Sulawesi Utara,Sangihe,71.03,KEPULAUAN SANGIHE,False
+Sulawesi Utara,Talaut,71.04,KEPULAUAN TALAUD,False
+Sumatera Barat,50 Koto,13.08,LIMA PULUH KOTA,False
+Sumatera Barat,A g a m,13.07,AGAM,False
+Sumatera Barat,Bukit Tinggi (K),13.75,BUKITTINGGI,True
+Sumatera Barat,Darmasraya,13.11,DHARMASRAYA,False
+Sumatera Barat,Kep. Mentawai,13.01,KEPULAUAN MENTAWAI,False
+Sumatera Barat,Padang (K),13.71,PADANG,True
+Sumatera Barat,Padang Panjang (K),13.74,PADANG PANJANG,True
+Sumatera Barat,Padang Pariaman,13.06,PADANG PARIAMAN,False
+Sumatera Barat,Pariaman (K),13.77,PARIAMAN,True
+Sumatera Barat,Pasaman Barat,13.12,PASAMAN BARAT,False
+Sumatera Barat,Pasaman Timur,13.09,PASAMAN,False
+Sumatera Barat,Payakumbuh (K),13.76,PAYAKUMBUH,True
+Sumatera Barat,Pesisir Selatan,13.02,PESISIR SELATAN,False
+Sumatera Barat,S Lunto/Sijunjung,13.04,SIJUNJUNG,False
+Sumatera Barat,S o l o k,13.03,SOLOK,False
+Sumatera Barat,Sawah Lunto (K),13.73,SAWAH LUNTO,True
+Sumatera Barat,Solok (K),13.72,SOLOK,True
+Sumatera Barat,Solok Selatan,13.10,SOLOK SELATAN,False
+Sumatera Barat,Tanah Datar,13.05,TANAH DATAR,False
+Sumatera Selatan,Banyuasin,16.07,BANYU ASIN,False
+Sumatera Selatan,L a h a t,16.04,LAHAT,False
+Sumatera Selatan,Lubuk Linggau,16.74,LUBUKLINGGAU,True
+Sumatera Selatan,Muara Enim,16.03,MUARA ENIM,False
+Sumatera Selatan,Muba,16.06,MUSI BANYUASIN,False
+Sumatera Selatan,Musi Rawas,16.05,MUSI RAWAS,False
+Sumatera Selatan,OKI,16.02,OGAN KOMERING ILIR,False
+Sumatera Selatan,OKU,16.01,OGAN KOMERING ULU,False
+Sumatera Selatan,Pagar Alam,16.73,PAGAR ALAM,True
+Sumatera Selatan,Palembang (M),16.71,PALEMBANG,True
+Sumatera Selatan,Prabumulih,16.72,PRABUMULIH,True
+Sumatera Utara,Asahan,12.08,ASAHAN,False
+Sumatera Utara,Binjai (M),12.76,BINJAI,True
+Sumatera Utara,D a i r i,12.10,DAIRI,False
+Sumatera Utara,Deli Serdang,12.12,DELI SERDANG,False
+Sumatera Utara,Humbang Hasundutan,12.15,HUMBANG HASUNDUTAN,False
+Sumatera Utara,K a r o,12.11,KARO,False
+Sumatera Utara,Labuhan Batu,12.07,LABUHAN BATU,False
+Sumatera Utara,Langkat,12.13,LANGKAT,False
+Sumatera Utara,Mandailing Natal,12.02,MANDAILING NATAL,False
+Sumatera Utara,Medan (M),12.75,MEDAN,True
+Sumatera Utara,N i a s,12.01,NIAS,False
+Sumatera Utara,Nias Selatan,12.14,NIAS SELATAN,False
+Sumatera Utara,P. Siantar (M),12.73,PEMATANG SIANTAR,True
+Sumatera Utara,Pakpak Barat,12.16,PAKPAK BHARAT,False
+Sumatera Utara,Pd. Sidempuan,12.77,PADANGSIDIMPUAN,True
+Sumatera Utara,Samosir,12.17,SAMOSIR,False
+Sumatera Utara,Serdang Bedaga,12.18,SERDANG BEDAGAI,False
+Sumatera Utara,Sibolga (M),12.71,SIBOLGA,True
+Sumatera Utara,Simalungun,12.09,SIMALUNGUN,False
+Sumatera Utara,Tap. Selatan,12.03,TAPANULI SELATAN,False
+Sumatera Utara,Tap. Tengah,12.04,TAPANULI TENGAH,False
+Sumatera Utara,Tap. Utara,12.05,TAPANULI UTARA,False
+Sumatera Utara,Tb. Tnggi (M),12.74,TEBING TINGGI,True
+Sumatera Utara,Tg. Balai (M),12.72,TANJUNG BALAI,True
+Sumatera Utara,Toba Samosir,12.06,TOBA,False
+Aceh,Aceh Timur,11.05,ACEH TIMUR,False
+Aceh,Bener Meriah,11.17,BENER MERIAH,False
+Aceh,Kota Lhokseumawe,11.74,LHOKSEUMAWE,True
+DKI Jakarta,Kep.Seribu,31.01,KEPULAUAN SERIBU,False
+Kalimantan Barat,Melawi,61.10,MELAWI,False
+Kalimantan Barat,Sekadau,61.09,SEKADAU,False
+Kepulauan Riau,Batam (M),21.71,B A T A M,True
+Kepulauan Riau,Karimun,21.01,KARIMUN,False
+Kepulauan Riau,Kepulauan Riau,21.02,BINTAN,False
+Kepulauan Riau,Lingga,21.04,LINGGA,False
+Kepulauan Riau,Natuna,21.03,NATUNA,False
+Kepulauan Riau,Tj. Pinang,21.72,TANJUNG PINANG,True
+Maluku,Aru,81.05,KEPULAUAN ARU,False
+Maluku,Kota Ambon,81.71,AMBON,True
+Maluku,Maluku Tengah,81.03,MALUKU TENGAH,False
+Maluku,Seram Bag. Barat,81.06,SERAM BAGIAN BARAT,False
+Maluku,Seram Bag. Timur,81.07,SERAM BAGIAN TIMUR,False
+Nusa Tenggara Barat,Sumbawa Barat,52.07,SUMBAWA BARAT,False
+Papua,Asmat,94.15,ASMAT,False
+Papua,Boven Digoel,94.13,BOVEN DIGOEL,False
+Papua,K e e r o m,94.20,KEEROM,False
+Papua,Kota Jayapura,94.71,JAYAPURA,True
+Papua,Mappi,94.14,MAPPI,False
+Papua,Peg. Bintang,94.17,PEGUNUNGAN BINTANG,False
+Papua,Puncak Jaya,94.11,PUNCAK JAYA,False
+Papua,Sarmi,94.19,SARMI,False
+Papua,Serui,94.08,KEPULAUAN YAPEN,False
+Papua,Supiori Sel.,94.27,SUPIORI,False
+Papua,Tolikara,94.18,TOLIKARA,False
+Papua,Waropen,94.26,WAROPEN,False
+Papua,Yahokimo,94.16,YAHUKIMO,False
+Papua Barat,Fakfak,91.01,FAKFAK,False
+Papua Barat,Kaimana,91.02,KAIMANA,False
+Papua Barat,Kota Sorong,91.71,SORONG,True
+Papua Barat,Manokwari,91.05,MANOKWARI,False
+Papua Barat,Raja Ampat,91.08,RAJA AMPAT,False
+Papua Barat,Sorong,91.07,SORONG,False
+Papua Barat,Sorong Selatan,91.06,SORONG SELATAN,False
+Papua Barat,Teluk Bintuni,91.04,TELUK BINTUNI,False
+Papua Barat,Teluk Wandama,91.03,TELUK WONDAMA,False
+Sulawesi Barat,Majene,76.01,MAJENE,False
+Sulawesi Barat,Mamasa,76.03,MAMASA,False
+Sulawesi Barat,Mamuju,76.04,MAMUJU,False
+Sulawesi Barat,Mamuju Utara,76.05,PASANGKAYU,False
+Sulawesi Barat,Polewali mandar,76.02,POLEWALI MANDAR,False
+Sulawesi Tengah,Tojo Una - una,72.09,TOJO UNA-UNA,False
+Sumatera Barat,Pasaman,13.09,PASAMAN,False
+Sumatera Selatan,OKU Selatan,16.09,OGAN KOMERING ULU TIMUR,False
+Sumatera Selatan,Ogan Ilir,16.10,OGAN ILIR,False
+Sumatera Selatan,Oku Timur,16.08,OGAN KOMERING ULU SELATAN,False
+Sumatera Utara,Serdang Bedagai,12.18,SERDANG BEDAGAI,False
+Bengkulu,Bengkulu (Kt),17.71,BENGKULU,True
+Bengkulu,Kepahiang,17.08,KEPAHIANG,False
+Bengkulu,Mukomuko,17.06,MUKOMUKO,False
+DKI Jakarta,Jakarta Barat,31.73,JAKARTA PUSAT,True
+DKI Jakarta,Jakarta Pusat,31.71,JAKARTA SELATAN,True
+DKI Jakarta,Jakarta Selatan,31.74,JAKARTA BARAT,True
+DKI Jakarta,Jakarta Timur,31.75,JAKARTA UTARA,True
+DKI Jakarta,Jakarta Utara,31.72,JAKARTA TIMUR,True
+Kepulauan Riau,Bintan (Kepri),21.02,BINTAN,False
+Kepulauan Riau,Tg. Balai Karimun,21.01,KARIMUN,False
+Kepulauan Riau,Tg. Pinang,21.72,TANJUNG PINANG,True
+Maluku,B u r u,81.04,BURU,False
+Maluku,Maluku  Tenggrata Barat,81.01,MALUKU TENGGARA BARAT,False
+Maluku,Seram Bagian Barat,81.06,SERAM BAGIAN BARAT,False
+Maluku,Seram Bagian Timur,81.07,SERAM BAGIAN TIMUR,False
+Sulawesi Utara,Kep. Sangihe,71.03,KEPULAUAN SANGIHE,False
+Aceh,Kota Langsa,11.73,LANGSA,True
+Bali,Denpasar,51.71,DENPASAR,True
+Bengkulu,Bengkulu (K),17.71,BENGKULU,True
+Jawa Tengah,Magelang (K),33.71,MAGELANG,True
+Jawa Tengah,Pekalongan (K),33.75,PEKALONGAN,True
+Jawa Tengah,Salatiga (K),33.73,SALATIGA,True
+Jawa Tengah,Semarang (K),33.74,SEMARANG,True
+Jawa Tengah,Surakarta (K),33.72,SURAKARTA,True
+Jawa Tengah,Tegal (K),33.76,TEGAL,True
+Jawa Timur,Batu (K),35.79,BATU,True
+Jawa Timur,Blitar (K),35.72,BLITAR,True
+Jawa Timur,Kediri (K),35.71,KEDIRI,True
+Jawa Timur,Madiun (K),35.77,MADIUN,True
+Jawa Timur,Malang (K),35.73,MALANG,True
+Jawa Timur,Mojokerto (K),35.76,MOJOKERTO,True
+Jawa Timur,P.linggo (K),35.74,PROBOLINGGO,True
+Jawa Timur,Pasuruhan (K),35.75,PASURUAN,True
+Jawa Timur,Surabaya (K),35.78,SURABAYA,True
+Kalimantan Barat,Pontianak (K),61.71,PONTIANAK,True
+Kalimantan Selatan,Banjarbaru (K),63.72,BANJAR BARU,True
+Kalimantan Selatan,Banjarmasin (K),63.71,BANJARMASIN,True
+Kalimantan Tengah,Palangka Raya (K),62.71,PALANGKA RAYA,True
+Kalimantan Timur,Kutai Kartngr,64.03,KUTAI KARTANEGARA,False
+Kepulauan Riau,Bintan,21.02,BINTAN,False
+Maluku,Ambon (K),81.71,AMBON,True
+Maluku Utara,Ternate (K),82.71,TERNATE,True
+Maluku Utara,Tidore Kep. (K),82.72,TIDORE KEPULAUAN,True
+Nusa Tenggara Barat,Bima (K),52.72,BIMA,True
+Nusa Tenggara Barat,Mataram (K),52.71,MATARAM,True
+Nusa Tenggara Timur,Kupang (K),53.71,KUPANG,True
+Papua,Jayapura (K),94.71,JAYAPURA,True
+Papua,Mimika/Timika,94.12,MIMIKA,False
+Sulawesi Tengah,Palu (K),72.71,PALU,True
+Sulawesi Tengah,Parigi Mautong,72.08,PARIGI MOUTONG,False
+Sulawesi Tenggara,Kendari (K),74.71,KENDARI,True
+Sulawesi Utara,Bitung (K),71.72,BITUNG,True
+Sulawesi Utara,Manado (K),71.71,MANADO,True
+Sumatera Barat,Kota Bukit Tinggi,13.75,BUKITTINGGI,True
+Sumatera Barat,Kota Padang,13.71,PADANG,True
+Sumatera Barat,Kota Pariaman,13.77,PARIAMAN,True
+Sumatera Barat,Kota Payakumbuh,13.76,PAYAKUMBUH,True
+Sumatera Barat,Kota Pdg. Panjang,13.74,PADANG PANJANG,True
+Sumatera Barat,Kota Sawah Lunto,13.73,SAWAH LUNTO,True
+Sumatera Barat,Kota Solok,13.72,SOLOK,True
+Sumatera Barat,S. Lunto Sijunjung,13.04,SIJUNJUNG,False
+Aceh,Banda Aceh (kt),11.71,BANDA ACEH,True
+Aceh,Langsa (kt),11.73,LANGSA,True
+Aceh,Lhokseumawe (kt),11.74,LHOKSEUMAWE,True
+Aceh,Pidie Jaya,11.18,PIDIE JAYA,False
+Aceh,Subulussalam,11.75,SUBULUSSALAM,True
+Banten,Cilegon (kt),36.72,CILEGON,True
+Banten,Serang (kt),36.73,SERANG,True
+Banten,Tangerang (kt),36.71,TANGERANG,True
+Bengkulu,Bengkulu (kt),17.71,BENGKULU,True
+Gorontalo,Gorontalo (kt),75.71,GORONTALO,True
+Gorontalo,Gorontalo Ut.,75.05,GORONTALO UTARA,False
+Jambi,Jambi (kt),15.71,JAMBI,True
+Jawa Barat,Kab Bandung Barat,32.17,BANDUNG BARAT,False
+Jawa Barat,Kab. Bandung,32.04,BANDUNG,False
+Jawa Barat,Kab. Bekasi,32.16,BEKASI,False
+Jawa Barat,Kab. Bogor,32.01,BOGOR,False
+Jawa Barat,Kab. Ciamis,32.07,CIAMIS,False
+Jawa Barat,Kab. Cianjur,32.03,CIANJUR,False
+Jawa Barat,Kab. Cirebon,32.09,CIREBON,False
+Jawa Barat,Kab. Garut,32.05,GARUT,False
+Jawa Barat,Kab. Indramayu,32.12,INDRAMAYU,False
+Jawa Barat,Kab. Karawang,32.15,KARAWANG,False
+Jawa Barat,Kab. Kuningan,32.08,KUNINGAN,False
+Jawa Barat,Kab. Majalengka,32.10,MAJALENGKA,False
+Jawa Barat,Kab. Purwakarta,32.14,PURWAKARTA,False
+Jawa Barat,Kab. Subang,32.13,SUBANG,False
+Jawa Barat,Kab. Sukabumi,32.02,SUKABUMI,False
+Jawa Barat,Kab. Sumedang,32.11,SUMEDANG,False
+Jawa Barat,Kab. Tasikmalaya,32.06,TASIKMALAYA,False
+Jawa Barat,Kota Bandung,32.73,BANDUNG,True
+Jawa Barat,Kota Banjar,32.79,BANJAR,True
+Jawa Barat,Kota Bekasi,32.75,BEKASI,True
+Jawa Barat,Kota Bogor,32.71,BOGOR,True
+Jawa Barat,Kota Cimahi,32.77,CIMAHI,True
+Jawa Barat,Kota Cirebon,32.74,CIREBON,True
+Jawa Barat,Kota Depok,32.76,DEPOK,True
+Jawa Barat,Kota Sukabumi,32.72,SUKABUMI,True
+Jawa Barat,Kota Tasikmalaya,32.78,TASIKMALAYA,True
+Jawa Tengah,Magelang (kt),33.71,MAGELANG,True
+Jawa Tengah,Pekalongan (kt),33.75,PEKALONGAN,True
+Jawa Tengah,Salatiga (kt),33.73,SALATIGA,True
+Jawa Tengah,Semarang (kt),33.74,SEMARANG,True
+Jawa Tengah,Surakarta (kt),33.72,SURAKARTA,True
+Jawa Tengah,Tegal (kt),33.76,TEGAL,True
+Jawa Timur,Batu (kt),35.79,BATU,True
+Jawa Timur,Blitar (kt),35.72,BLITAR,True
+Jawa Timur,Kediri (kt),35.71,KEDIRI,True
+Jawa Timur,Madiun (kt),35.77,MADIUN,True
+Jawa Timur,Malang (kt),35.73,MALANG,True
+Jawa Timur,Mojokerto (kt),35.76,MOJOKERTO,True
+Jawa Timur,P.linggo (kt),35.74,PROBOLINGGO,True
+Jawa Timur,Pasuruhan (kt),35.75,PASURUAN,True
+Jawa Timur,Surabaya (kt),35.78,SURABAYA,True
+Kalimantan Barat,Kayong Utara,61.11,KAYONG UTARA,False
+Kalimantan Barat,Kubu Raya,61.12,KUBU RAYA,False
+Kalimantan Barat,Pontianak (kt),61.71,PONTIANAK,True
+Kalimantan Selatan,Banjarmasin (kt),63.71,BANJARMASIN,True
+Kalimantan Tengah,Palangka Raya (kt),62.71,PALANGKA RAYA,True
+Kalimantan Timur,Paser,64.01,PASER,False
+Kepulauan Riau,Batam (kt),21.71,B A T A M,True
+Lampung,Bdr Lampung (kt),18.71,BANDAR LAMPUNG,True
+Lampung,Metro (kt),18.72,METRO,True
+Lampung,Pesawaran,18.09,PESAWARAN,False
+Maluku,Ambon (kt),81.71,AMBON,True
+Maluku Utara,Ternate (kt),82.71,TERNATE,True
+Maluku Utara,Tidore (kt),82.72,TIDORE KEPULAUAN,True
+Nusa Tenggara Barat,Bima (kt),52.72,BIMA,True
+Nusa Tenggara Barat,Mataram (kt),52.71,MATARAM,True
+Nusa Tenggara Timur,Kupang (kt),53.71,KUPANG,True
+Nusa Tenggara Timur,Manggarai Timur,53.19,MANGGARAI TIMUR,False
+Nusa Tenggara Timur,Nagekeo,53.18,NAGEKEO,False
+Nusa Tenggara Timur,Sumba Barat Daya,53.17,SUMBA BARAT DAYA,False
+Nusa Tenggara Timur,Sumba Tengah,53.16,SUMBA TENGAH,False
+Papua,Jayapura (kt),94.71,JAYAPURA,True
+Papua,Mamberamo Raya,94.28,MAMBERAMO RAYA,False
+Papua,Pegunungan Bintang,94.17,PEGUNUNGAN BINTANG,False
+Papua,Supiori,94.27,SUPIORI,False
+Papua Barat,Fak-fak,91.01,FAKFAK,False
+Riau,Pekanbaru (kt),14.71,PEKANBARU,True
+Sulawesi Tengah,Palu (kt),72.71,PALU,True
+Sulawesi Tenggara,Bau-Bau (kt),74.72,BAUBAU,True
+Sulawesi Tenggara,Buton Utara,74.09,BUTON UTARA,False
+Sulawesi Tenggara,Kendari (kt),74.71,KENDARI,True
+Sulawesi Tenggara,Konawe Utara,74.10,KONAWE UTARA,False
+Sulawesi Utara,Bitung (kt),71.72,BITUNG,True
+Sulawesi Utara,Bolmong Utara,71.07,BOLAANG MONGONDOW UTARA,False
+Sulawesi Utara,Kotamobagu (kt),71.74,KOTAMOBAGU,True
+Sulawesi Utara,Manado (kt),71.71,MANADO,True
+Sulawesi Utara,Minahasa Tenggara,71.09,MINAHASA TENGGARA,False
+Sulawesi Utara,Sitaro,71.08,SIAU TAGULANDANG BIARO,False
+Sulawesi Utara,Tomohon (kt),71.73,TOMOHON,True
+Sumatera Barat,Bukit Tinggi (kt),13.75,BUKITTINGGI,True
+Sumatera Barat,Padang (kt),13.71,PADANG,True
+Sumatera Barat,Padang Panjang (kt),13.74,PADANG PANJANG,True
+Sumatera Barat,Pariaman (kt),13.77,PARIAMAN,True
+Sumatera Barat,Payakumbuh (kt),13.76,PAYAKUMBUH,True
+Sumatera Barat,Sawah Lunto (kt),13.73,SAWAH LUNTO,True
+Sumatera Barat,Solok (kt),13.72,SOLOK,True
+Sumatera Selatan,Empat Lawang,16.11,EMPAT LAWANG,False
+Sumatera Selatan,Palembang (kt),16.71,PALEMBANG,True
+Sumatera Utara,Batubara,12.19,BATU BARA,False
+Sumatera Utara,Binjai (kt),12.76,BINJAI,True
+Sumatera Utara,Medan (kt),12.75,MEDAN,True
+Sumatera Utara,P. Siantar (kt),12.73,PEMATANG SIANTAR,True
+Sumatera Utara,Padang Lawas,12.21,PADANG LAWAS,False
+Sumatera Utara,Padang Lawas Utara,12.20,PADANG LAWAS UTARA,False
+Sumatera Utara,Sibolga (kt),12.71,SIBOLGA,True
+Sumatera Utara,Tb. Tnggi (kt),12.74,TEBING TINGGI,True
+Sumatera Utara,Tg. Balai (kt),12.72,TANJUNG BALAI,True
+Banten,Serang (Kt),36.73,SERANG,True
+Banten,Tengsel (Kt),36.74,TANGERANG SELATAN,True
+Bengkulu,Bengkulu Tengah,17.09,BENGKULU TENGAH,False
+Jambi,Kota Sungai Penuh,15.72,SUNGAI PENUH,True
+Jawa Tengah,KAB. BANJARNEGARA,33.04,BANJARNEGARA,False
+Jawa Tengah,KAB. BANYUMAS,33.02,BANYUMAS,False
+Jawa Tengah,KAB. BATANG,33.25,BATANG,False
+Jawa Tengah,KAB. BLORA,33.16,BLORA,False
+Jawa Tengah,KAB. BOYOLALI,33.09,BOYOLALI,False
+Jawa Tengah,KAB. BREBES,33.29,BREBES,False
+Jawa Tengah,KAB. CILACAP,33.01,CILACAP,False
+Jawa Tengah,KAB. DEMAK,33.21,DEMAK,False
+Jawa Tengah,KAB. GROBOGAN,33.15,GROBOGAN,False
+Jawa Tengah,KAB. JEPARA,33.20,JEPARA,False
+Jawa Tengah,KAB. KARANGANYAR,33.13,KARANGANYAR,False
+Jawa Tengah,KAB. KEBUMEN,33.05,KEBUMEN,False
+Jawa Tengah,KAB. KENDAL,33.24,KENDAL,False
+Jawa Tengah,KAB. KLATEN,33.10,KLATEN,False
+Jawa Tengah,KAB. KUDUS,33.19,KUDUS,False
+Jawa Tengah,KAB. MAGELANG,33.08,MAGELANG,False
+Jawa Tengah,KAB. PATI,33.18,PATI,False
+Jawa Tengah,KAB. PEKALONGAN,33.26,PEKALONGAN,False
+Jawa Tengah,KAB. PEMALANG,33.27,PEMALANG,False
+Jawa Tengah,KAB. PURBALINGGA,33.03,PURBALINGGA,False
+Jawa Tengah,KAB. PURWOREJO,33.06,PURWOREJO,False
+Jawa Tengah,KAB. REMBANG,33.17,REMBANG,False
+Jawa Tengah,KAB. SEMARANG,33.22,SEMARANG,False
+Jawa Tengah,KAB. SRAGEN,33.14,SRAGEN,False
+Jawa Tengah,KAB. SUKOHARJO,33.11,SUKOHARJO,False
+Jawa Tengah,KAB. TEGAL,33.28,TEGAL,False
+Jawa Tengah,KAB. TEMANGGUNG,33.23,TEMANGGUNG,False
+Jawa Tengah,KAB. WONOGIRI,33.12,WONOGIRI,False
+Jawa Tengah,KAB. WONOSOBO,33.07,WONOSOBO,False
+Jawa Tengah,KOT. MAGELANG,33.71,MAGELANG,True
+Jawa Tengah,KOT. PEKALONGAN,33.75,PEKALONGAN,True
+Jawa Tengah,KOT. SALATIGA,33.73,SALATIGA,True
+Jawa Tengah,KOT. SEMARANG,33.74,SEMARANG,True
+Jawa Tengah,KOT. SURAKARTA,33.72,SURAKARTA,True
+Jawa Tengah,KOT. TEGAL,33.76,TEGAL,True
+Kalimantan Barat,Kab Pontianak,61.04,MEMPAWAH,False
+Kalimantan Barat,Kab. Bengkayang,61.02,BENGKAYANG,False
+Kalimantan Barat,Kab. Kapuas Hulu,61.08,KAPUAS HULU,False
+Kalimantan Barat,Kab. Ketapang,61.06,KETAPANG,False
+Kalimantan Barat,Kab. Landak,61.03,LANDAK,False
+Kalimantan Barat,Kab. Melawi,61.10,MELAWI,False
+Kalimantan Barat,Kab. Sambas,61.01,SAMBAS,False
+Kalimantan Barat,Kab. Sanggau,61.05,SANGGAU,False
+Kalimantan Barat,Kab. Sekadau,61.09,SEKADAU,False
+Kalimantan Barat,Kab. Sintang,61.07,SINTANG,False
+Kalimantan Barat,Kab.Kayong Utara,61.11,KAYONG UTARA,False
+Kalimantan Barat,Kab.Kubu Raya,61.12,KUBU RAYA,False
+Kalimantan Barat,Kota Pontianak,61.71,PONTIANAK,True
+Kepulauan Riau,Anambas,21.05,KEPULAUAN ANAMBAS,False
+Nusa Tenggara Barat,Lombok Utara,52.08,LOMBOK UTARA,False
+Sulawesi Barat,Polewali Mandar,76.02,POLEWALI MANDAR,False
+Sulawesi Selatan,Tator Utara,73.26,TORAJA UTARA,False
+Sulawesi Tengah,S i g i,72.10,SIGI,False
+Sulawesi Utara,Bolmong Selatan,71.10,BOLAANG MONGONDOW SELATAN,False
+Sulawesi Utara,Bolmong Timur,71.11,BOLAANG MONGONDOW TIMUR,False
+Sumatera Selatan,BANYUASIN,16.07,BANYU ASIN,False
+Sumatera Selatan,EMPAT LAWANG,16.11,EMPAT LAWANG,False
+Sumatera Selatan,LAHAT,16.04,LAHAT,False
+Sumatera Selatan,LUBUK LINGGAU,16.74,LUBUKLINGGAU,True
+Sumatera Selatan,MUARA ENIM,16.03,MUARA ENIM,False
+Sumatera Selatan,MUSI BANYUASIN,16.06,MUSI BANYUASIN,False
+Sumatera Selatan,MUSIRAWAS,16.05,MUSI RAWAS,False
+Sumatera Selatan,OGAN ILIR,16.10,OGAN ILIR,False
+Sumatera Selatan,OKU SELATAN,16.09,OGAN KOMERING ULU TIMUR,False
+Sumatera Selatan,OKU TIMUR,16.08,OGAN KOMERING ULU SELATAN,False
+Sumatera Selatan,PAGAR ALAM,16.73,PAGAR ALAM,True
+Sumatera Selatan,PALEMBANG,16.71,PALEMBANG,True
+Sumatera Selatan,PRABUMULIH,16.72,PRABUMULIH,True
+Sumatera Utara,Labuhan Batu Selatan,12.22,LABUHAN BATU SELATAN,False
+Sumatera Utara,Labuhan Batu Utara,12.23,LABUHAN BATU UTARA,False
+Banten,CILEGON (Kt),36.72,CILEGON,True
+Banten,LEBAK,36.02,LEBAK,False
+Banten,PANDEGLANG,36.01,PANDEGLANG,False
+Banten,SERANG,36.04,SERANG,False
+Banten,SERANG (Kt),36.73,SERANG,True
+Banten,TANGERANG,36.03,TANGERANG,False
+Banten,TANGERANG (Kt),36.71,TANGERANG,True
+Banten,TANGSEL (Kt),36.74,TANGERANG SELATAN,True
+DI Yogyakarta,Gunungkidul,34.03,GUNUNG KIDUL,False
+DI Yogyakarta,Kulonprogo,34.01,KULON PROGO,False
+Jambi,B U N G O,15.09,BUNGO,False
+Jambi,BATANG HARI,15.04,BATANG HARI,False
+Jambi,KERINCI,15.01,KERINCI,False
+Jambi,KOTA JAMBI,15.71,JAMBI,True
+Jambi,MERANGIN,15.02,MERANGIN,False
+Jambi,MUARO JAMBI,15.05,MUARO JAMBI,False
+Jambi,SAROLANGUN,15.03,SAROLANGUN,False
+Jambi,SUNGAI PENUH,15.72,SUNGAI PENUH,True
+Jambi,T E B O,15.08,TEBO,False
+Jambi,TANJAB BARAT,15.07,TANJUNG JABUNG BARAT,False
+Jambi,TANJAB TIMUR,15.06,TANJUNG JABUNG TIMUR,False
+Jawa Barat,Kab. Bandung Barat,32.17,BANDUNG BARAT,False
+Jawa Tengah,Kab. Banjarnegara,33.04,BANJARNEGARA,False
+Jawa Tengah,Kab. Banyumas,33.02,BANYUMAS,False
+Jawa Tengah,Kab. Batang,33.25,BATANG,False
+Jawa Tengah,Kab. Blora,33.16,BLORA,False
+Jawa Tengah,Kab. Boyolali,33.09,BOYOLALI,False
+Jawa Tengah,Kab. Brebes,33.29,BREBES,False
+Jawa Tengah,Kab. Cilacap,33.01,CILACAP,False
+Jawa Tengah,Kab. Demak,33.21,DEMAK,False
+Jawa Tengah,Kab. Grobogan,33.15,GROBOGAN,False
+Jawa Tengah,Kab. Jepara,33.20,JEPARA,False
+Jawa Tengah,Kab. Karanganyar,33.13,KARANGANYAR,False
+Jawa Tengah,Kab. Kebumen,33.05,KEBUMEN,False
+Jawa Tengah,Kab. Kendal,33.24,KENDAL,False
+Jawa Tengah,Kab. Klaten,33.10,KLATEN,False
+Jawa Tengah,Kab. Kudus,33.19,KUDUS,False
+Jawa Tengah,Kab. Magelang,33.08,MAGELANG,False
+Jawa Tengah,Kab. Pati,33.18,PATI,False
+Jawa Tengah,Kab. Pekalongan,33.26,PEKALONGAN,False
+Jawa Tengah,Kab. Pemalang,33.27,PEMALANG,False
+Jawa Tengah,Kab. Purbalingga,33.03,PURBALINGGA,False
+Jawa Tengah,Kab. Purworejo,33.06,PURWOREJO,False
+Jawa Tengah,Kab. Rembang,33.17,REMBANG,False
+Jawa Tengah,Kab. Semarang,33.22,SEMARANG,False
+Jawa Tengah,Kab. Sragen,33.14,SRAGEN,False
+Jawa Tengah,Kab. Sukoharjo,33.11,SUKOHARJO,False
+Jawa Tengah,Kab. Tegal,33.28,TEGAL,False
+Jawa Tengah,Kab. Temanggung,33.23,TEMANGGUNG,False
+Jawa Tengah,Kab. Wonogiri,33.12,WONOGIRI,False
+Jawa Tengah,Kab. Wonosobo,33.07,WONOSOBO,False
+Jawa Tengah,Kota Magelang,33.71,MAGELANG,True
+Jawa Tengah,Kota Pekalongan,33.75,PEKALONGAN,True
+Jawa Tengah,Kota Salatiga,33.73,SALATIGA,True
+Jawa Tengah,Kota Semarang,33.74,SEMARANG,True
+Jawa Tengah,Kota Surakarta,33.72,SURAKARTA,True
+Jawa Tengah,Kota Tegal,33.76,TEGAL,True
+Jawa Timur,BANGKALAN,35.26,BANGKALAN,False
+Jawa Timur,BANYUWANGI,35.10,BANYUWANGI,False
+Jawa Timur,BATU (M),35.79,BATU,True
+Jawa Timur,BLITAR,35.05,BLITAR,False
+Jawa Timur,BLITAR (M),35.72,BLITAR,True
+Jawa Timur,BOJONEGORO,35.22,BOJONEGORO,False
+Jawa Timur,BONDOWOSO,35.11,BONDOWOSO,False
+Jawa Timur,GRESIK,35.25,GRESIK,False
+Jawa Timur,JEMBER,35.09,JEMBER,False
+Jawa Timur,JOMBANG,35.17,JOMBANG,False
+Jawa Timur,KEDIRI,35.06,KEDIRI,False
+Jawa Timur,KEDIRI (M),35.71,KEDIRI,True
+Jawa Timur,LAMONGAN,35.24,LAMONGAN,False
+Jawa Timur,LUMAJANG,35.08,LUMAJANG,False
+Jawa Timur,MADIUN,35.19,MADIUN,False
+Jawa Timur,MADIUN (M),35.77,MADIUN,True
+Jawa Timur,MAGETAN,35.20,MAGETAN,False
+Jawa Timur,MALANG,35.07,MALANG,False
+Jawa Timur,MALANG (M),35.73,MALANG,True
+Jawa Timur,MOJOKERTO,35.16,MOJOKERTO,False
+Jawa Timur,MOJOKERTO (M),35.76,MOJOKERTO,True
+Jawa Timur,NGANJUK,35.18,NGANJUK,False
+Jawa Timur,NGAWI,35.21,NGAWI,False
+Jawa Timur,PACITAN,35.01,PACITAN,False
+Jawa Timur,PAMEKASAN,35.28,PAMEKASAN,False
+Jawa Timur,PASURUAN,35.14,PASURUAN,False
+Jawa Timur,PASURUAN (M),35.75,PASURUAN,True
+Jawa Timur,PONOROGO,35.02,PONOROGO,False
+Jawa Timur,PROBOLINGGO,35.13,PROBOLINGGO,False
+Jawa Timur,PROBOLINGGO (M),35.74,PROBOLINGGO,True
+Jawa Timur,SAMPANG,35.27,SAMPANG,False
+Jawa Timur,SIDOARJO,35.15,SIDOARJO,False
+Jawa Timur,SITUBONDO,35.12,SITUBONDO,False
+Jawa Timur,SUMENEP,35.29,SUMENEP,False
+Jawa Timur,SURABAYA (M),35.78,SURABAYA,True
+Jawa Timur,TRENGGALEK,35.03,TRENGGALEK,False
+Jawa Timur,TUBAN,35.23,TUBAN,False
+Jawa Timur,TULUNGAGUNG,35.04,TULUNGAGUNG,False
+Kalimantan Selatan,Banjarbaru,63.72,BANJAR BARU,True
+Kalimantan Selatan,Banjarmasin,63.71,BANJARMASIN,True
+Kalimantan Selatan,H.S.Selatan,63.06,HULU SUNGAI SELATAN,False
+Kalimantan Selatan,H.S.Tengah,63.07,HULU SUNGAI TENGAH,False
+Kalimantan Selatan,H.S.Utara,63.08,HULU SUNGAI UTARA,False
+Kalimantan Tengah,BARITO SELATAN,62.04,BARITO SELATAN,False
+Kalimantan Tengah,BARITO TIMUR,62.12,BARITO TIMUR,False
+Kalimantan Tengah,BARITO UTARA,62.05,BARITO UTARA,False
+Kalimantan Tengah,GUNUNG MAS,62.11,GUNUNG MAS,False
+Kalimantan Tengah,KAPUAS,62.03,KAPUAS,False
+Kalimantan Tengah,KATINGAN,62.09,KATINGAN,False
+Kalimantan Tengah,KOTAWARINGIN BARAT,62.01,KOTAWARINGIN BARAT,False
+Kalimantan Tengah,KOTAWARINGIN TIMUR,62.02,KOTAWARINGIN TIMUR,False
+Kalimantan Tengah,LAMANDAU,62.07,LAMANDAU,False
+Kalimantan Tengah,MURUNG RAYA,62.13,MURUNG RAYA,False
+Kalimantan Tengah,PALANGKA RAYA,62.71,PALANGKA RAYA,True
+Kalimantan Tengah,PULANG PISAU,62.10,PULANG PISAU,False
+Kalimantan Tengah,SERUYAN,62.08,SERUYAN,False
+Kalimantan Tengah,SUKAMARA,62.06,SUKAMARA,False
+Kalimantan Timur,Tana Tidung,65.03,TANA TIDUNG,False
+Lampung,Masuji,18.11,MESUJI,False
+Lampung,Pringsewu,18.10,PRINGSEWU,False
+Lampung,Tlb. Barat,18.12,TULANG BAWANG BARAT,False
+Maluku,Buru Selatan,81.09,BURU SELATAN,False
+Maluku,Kepulauan Aru,81.05,KEPULAUAN ARU,False
+Maluku,Tual (kt),81.72,TUAL,True
+Maluku Utara,Pulau Morotai,82.07,PULAU MOROTAI,False
+Nusa Tenggara Barat,Kota Bima,52.72,BIMA,True
+Nusa Tenggara Barat,Kota Mataram,52.71,MATARAM,True
+Nusa Tenggara Timur,Alor,53.07,ALOR,False
+Nusa Tenggara Timur,Belu,53.06,BELU,False
+Nusa Tenggara Timur,Ende,53.11,ENDE,False
+Nusa Tenggara Timur,Flotim,53.09,FLORES TIMUR,False
+Nusa Tenggara Timur,Kota Kupang,53.71,KUPANG,True
+Nusa Tenggara Timur,Ngada,53.12,NGADA,False
+Nusa Tenggara Timur,Rote Ndao,53.14,ROTE NDAO,False
+Nusa Tenggara Timur,Sabu Raijua,53.20,SABU RAIJUA,False
+Nusa Tenggara Timur,Sikka,53.10,SIKKA,False
+Papua,Deiyai,94.36,DEIYAI,False
+Papua,Dogiyai,94.34,DOGIYAI,False
+Papua,Intanjaya,94.35,INTAN JAYA,False
+Papua,Lanny Jaya,94.30,LANNY JAYA,False
+Papua,Mamberamo Tengah,94.31,MAMBERAMO TENGAH,False
+Papua,Nduga,94.29,NDUGA,False
+Papua,Yalimo,94.32,YALIMO,False
+Papua,kepulauan Yapen,94.08,KEPULAUAN YAPEN,False
+Papua Barat,Maybrat,91.10,MAYBRAT,False
+Papua Barat,Tambrauw,91.09,TAMBRAUW,False
+Riau,Kep. Mmaranti,14.10,KEPULAUAN MERANTI,False
+Sulawesi Selatan,Barru,73.10,BARRU,False
+Sulawesi Selatan,Bone,73.11,BONE,False
+Sulawesi Selatan,Tana Toraja,73.18,TANA TORAJA,False
+Sulawesi Selatan,Toraja Utara,73.26,TORAJA UTARA,False
+Sulawesi Utara,Kab. Bolmong,71.01,BOLAANG MONGONDOW,False
+Sulawesi Utara,Kab. Bolmut,71.07,BOLAANG MONGONDOW UTARA,False
+Sulawesi Utara,Kab. Boltim,71.11,BOLAANG MONGONDOW TIMUR,False
+Sulawesi Utara,Kab. Minsel,71.05,MINAHASA SELATAN,False
+Sulawesi Utara,Kab. Minut,71.06,MINAHASA UTARA,False
+Sulawesi Utara,Kab. Mitra,71.09,MINAHASA TENGGARA,False
+Sulawesi Utara,Kab. Sangihe,71.03,KEPULAUAN SANGIHE,False
+Sulawesi Utara,Kab. Sitaro,71.08,SIAU TAGULANDANG BIARO,False
+Sulawesi Utara,Kab. Talaud,71.04,KEPULAUAN TALAUD,False
+Sulawesi Utara,Kab.Bolsel,71.10,BOLAANG MONGONDOW SELATAN,False
+Sulawesi Utara,Kab.Minahasa,71.02,MINAHASA,False
+Sulawesi Utara,Kota Bitung,71.72,BITUNG,True
+Sulawesi Utara,Kota Manado,71.71,MANADO,True
+Sulawesi Utara,Kotamobagu,71.74,KOTAMOBAGU,True
+Sumatera Utara,Binjai,12.76,BINJAI,True
+Sumatera Utara,Dairi,12.10,DAIRI,False
+Sumatera Utara,Gunung Sitoli,12.78,GUNUNGSITOLI,True
+Sumatera Utara,Karo,12.11,KARO,False
+Sumatera Utara,Medan,12.75,MEDAN,True
+Sumatera Utara,Nias,12.01,NIAS,False
+Sumatera Utara,Nias Barat,12.25,NIAS BARAT,False
+Sumatera Utara,Nias Utara,12.24,NIAS UTARA,False
+Sumatera Utara,Padang Sidempuan,12.77,PADANGSIDIMPUAN,True
+Sumatera Utara,Pematang Siantar,12.73,PEMATANG SIANTAR,True
+Sumatera Utara,Sibolga,12.71,SIBOLGA,True
+Sumatera Utara,Tanjung Balai,12.72,TANJUNG BALAI,True
+Sumatera Utara,Tapanuli Selatan,12.03,TAPANULI SELATAN,False
+Sumatera Utara,Tapanuli Tengah,12.04,TAPANULI TENGAH,False
+Sumatera Utara,Tapanuli Utara,12.05,TAPANULI UTARA,False
+Sumatera Utara,Tebing Tinggi,12.74,TEBING TINGGI,True
+Aceh,ACEH BARAT,11.07,ACEH BARAT,False
+Aceh,ACEH BARAT DAYA,11.12,ACEH BARAT DAYA,False
+Aceh,ACEH BESAR,11.08,ACEH BESAR,False
+Aceh,ACEH JAYA,11.16,ACEH JAYA,False
+Aceh,ACEH SELATAN,11.03,ACEH SELATAN,False
+Aceh,ACEH TAMIANG,11.14,ACEH TAMIANG,False
+Aceh,ACEH TENGAH,11.06,ACEH TENGAH,False
+Aceh,ACEH TENGGARA,11.04,ACEH TENGGARA,False
+Aceh,ACEH TIMUR,11.05,ACEH TIMUR,False
+Aceh,ACEH UTARA,11.11,ACEH UTARA,False
+Aceh,BANDA ACEH,11.71,BANDA ACEH,True
+Aceh,BENER MERIAH,11.17,BENER MERIAH,False
+Aceh,BIREUN,11.10,BIREUEN,False
+Aceh,GAYO LUES,11.13,GAYO LUES,False
+Aceh,KOTA LANGSA,11.73,LANGSA,True
+Aceh,LHOKSEUMAWE,11.74,LHOKSEUMAWE,True
+Aceh,NAGAN RAYA,11.15,NAGAN RAYA,False
+Aceh,PIDIE,11.09,PIDIE,False
+Aceh,PIDIE JAYA,11.18,PIDIE JAYA,False
+Aceh,SABANG,11.72,SABANG,True
+Aceh,SEUMEULU,11.01,SIMEULUE,False
+Aceh,SINGKIL,11.02,ACEH SINGKIL,False
+Aceh,SUBULUSSALAM,11.75,SUBULUSSALAM,True
+Banten,KAB.LEBAK,36.02,LEBAK,False
+Banten,KAB.PANDEGLANG,36.01,PANDEGLANG,False
+Banten,KAB.SERANG,36.04,SERANG,False
+Banten,KAB.TANGERANG,36.03,TANGERANG,False
+Banten,KOTA CILEGON,36.72,CILEGON,True
+Banten,KOTA SERANG,36.73,SERANG,True
+Banten,KOTA TANGERANG,36.71,TANGERANG,True
+Banten,KOTA TANGSEL,36.74,TANGERANG SELATAN,True
+DKI Jakarta,Kab. Kep Seribu,31.01,KEPULAUAN SERIBU,False
+Gorontalo,KAB. BOALEMO,75.01,BOALEMO,False
+Gorontalo,KAB. BONE BOLANGO,75.04,BONE BOLANGO,False
+Gorontalo,KAB. GORONTALO,75.02,GORONTALO,False
+Gorontalo,KAB. GORONTALO UTARA,75.05,GORONTALO UTARA,False
+Gorontalo,KAB. POHUWATO,75.03,POHUWATO,False
+Gorontalo,KOTA GORONTALO,75.71,GORONTALO,True
+Jambi,KT. SUNGAI PENUH,15.72,SUNGAI PENUH,True
+Kalimantan Tengah,Palangka Raya,62.71,PALANGKA RAYA,True
+Kalimantan Timur,B E R A U,64.05,BERAU,False
+Kalimantan Timur,BALIKPAPAN,64.71,BALIKPAPAN,True
+Kalimantan Timur,BONTANG,64.74,BONTANG,True
+Kalimantan Timur,BULUNGAN,65.02,BULUNGAN,False
+Kalimantan Timur,KUTAI . K,64.03,KUTAI KARTANEGARA,False
+Kalimantan Timur,KUTAI BARAT,64.02,KUTAI BARAT,False
+Kalimantan Timur,KUTAI TIMUR,64.04,KUTAI TIMUR,False
+Kalimantan Timur,MALINAU,65.01,MALINAU,False
+Kalimantan Timur,NUNUKAN,65.04,NUNUKAN,False
+Kalimantan Timur,PASER,64.01,PASER,False
+Kalimantan Timur,PENAJAM  P.U.,64.09,PENAJAM PASER UTARA,False
+Kalimantan Timur,SAMARINDA,64.72,SAMARINDA,True
+Kalimantan Timur,TANA TIDUNG,65.03,TANA TIDUNG,False
+Kalimantan Timur,TARAKAN,65.71,TARAKAN,True
+Lampung,B. LAMPUNG,18.71,BANDAR LAMPUNG,True
+Lampung,L. BARAT,18.01,LAMPUNG BARAT,False
+Lampung,L. SELATAN,18.03,LAMPUNG SELATAN,False
+Lampung,L. TENGAH,18.05,LAMPUNG TENGAH,False
+Lampung,L. TIMUR,18.04,LAMPUNG TIMUR,False
+Lampung,L. UTARA,18.06,LAMPUNG UTARA,False
+Lampung,MESUJI,18.11,MESUJI,False
+Lampung,METRO,18.72,METRO,True
+Lampung,PESAWARAN,18.09,PESAWARAN,False
+Lampung,PRINGSEWU,18.10,PRINGSEWU,False
+Lampung,T. BAWANG,18.08,TULANGBAWANG,False
+Lampung,TANGGAMUS,18.02,TANGGAMUS,False
+Lampung,TLB. BARAT,18.12,TULANG BAWANG BARAT,False
+Lampung,WAY KANAN,18.07,WAY KANAN,False
+Maluku,Kepulauan Aru (Aru),81.05,KEPULAUAN ARU,False
+Maluku,Maluku Barat Daya,81.08,MALUKU BARAT DAYA,False
+Maluku Utara,Hal - Bar,82.01,HALMAHERA BARAT,False
+Maluku Utara,Hal - Sel,82.04,HALMAHERA SELATAN,False
+Maluku Utara,Hal - Teng,82.02,HALMAHERA TENGAH,False
+Maluku Utara,Hal - Tim,82.06,HALMAHERA TIMUR,False
+Maluku Utara,Hal - Ut,82.05,HALMAHERA UTARA,False
+Maluku Utara,Kota Ternate,82.71,TERNATE,True
+Maluku Utara,Kota Tidore,82.72,TIDORE KEPULAUAN,True
+Maluku Utara,Morotai,82.07,PULAU MOROTAI,False
+Riau,Dumai,14.73,D U M A I,True
+Riau,Kampar,14.06,KAMPAR,False
+Riau,Kep. Meranti,14.10,KEPULAUAN MERANTI,False
+Riau,Kuantan Singingi,14.01,KUANTAN SINGINGI,False
+Riau,Pekanbaru,14.71,PEKANBARU,True
+Riau,Siak,14.05,S I A K,False
+Sulawesi Barat,Matra,76.05,PASANGKAYU,False
+Sulawesi Barat,Polman,76.02,POLEWALI MANDAR,False
+Sulawesi Tengah,Bangkep,72.01,BANGGAI KEPULAUAN,False
+Sulawesi Tengah,Palu,72.71,PALU,True
+Sulawesi Tengah,Parigi Moutong,72.08,PARIGI MOUTONG,False
+Sulawesi Tengah,Poso,72.04,POSO,False
+Sulawesi Tengah,Sigi,72.10,SIGI,False
+Sulawesi Tengah,Tojo UnaUna,72.09,TOJO UNA-UNA,False
+Sulawesi Tengah,ToliToli,72.06,TOLI-TOLI,False
+Sumatera Barat,Sijunjung,13.04,SIJUNJUNG,False
+Sumatera Utara,Humbahas,12.15,HUMBANG HASUNDUTAN,False
+Sumatera Utara,Pak-Pak Bharat,12.16,PAKPAK BHARAT,False
+Aceh,ACEH SINGKIL,11.02,ACEH SINGKIL,False
+Bali,Karangasem,51.07,KARANG ASEM,False
+Kepulauan Bangka Belitung,Bangka,19.01,BANGKA,False
+Kepulauan Bangka Belitung,Pangkalpinang,19.71,PANGKAL PINANG,True
+Banten,KAB LEBAK,36.02,LEBAK,False
+Banten,KAB PENDEGLANG,36.01,PANDEGLANG,False
+Banten,KAB SERANG,36.04,SERANG,False
+Banten,KAB TANGERANG,36.03,TANGERANG,False
+Bengkulu,Kaur,17.04,KAUR,False
+Bengkulu,Kota. Bengkulu,17.71,BENGKULU,True
+DKI Jakarta,Kepulauan Seribu,31.01,KEPULAUAN SERIBU,False
+DKI Jakarta,Selatan Selatan,31.74,JAKARTA BARAT,True
+Jambi,KOTA SUNGAI PENUH,15.72,SUNGAI PENUH,True
+Jawa Tengah,BANJARNEGARA,33.04,BANJARNEGARA,False
+Jawa Tengah,BANYUMAS,33.02,BANYUMAS,False
+Jawa Tengah,BATANG,33.25,BATANG,False
+Jawa Tengah,BLORA,33.16,BLORA,False
+Jawa Tengah,BOYOLALI,33.09,BOYOLALI,False
+Jawa Tengah,BREBES,33.29,BREBES,False
+Jawa Tengah,CILACAP,33.01,CILACAP,False
+Jawa Tengah,DEMAK,33.21,DEMAK,False
+Jawa Tengah,GROBOGAN,33.15,GROBOGAN,False
+Jawa Tengah,JEPARA,33.20,JEPARA,False
+Jawa Tengah,KARANGANYAR,33.13,KARANGANYAR,False
+Jawa Tengah,KEBUMEN,33.05,KEBUMEN,False
+Jawa Tengah,KENDAL,33.24,KENDAL,False
+Jawa Tengah,KLATEN,33.10,KLATEN,False
+Jawa Tengah,KOTA MAGELANG,33.71,MAGELANG,True
+Jawa Tengah,KOTA PEKALONGAN,33.75,PEKALONGAN,True
+Jawa Tengah,KOTA SALATIGA,33.73,SALATIGA,True
+Jawa Tengah,KOTA SEMARANG,33.74,SEMARANG,True
+Jawa Tengah,KOTA SURAKARTA,33.72,SURAKARTA,True
+Jawa Tengah,KOTA TEGAL,33.76,TEGAL,True
+Jawa Tengah,KUDUS,33.19,KUDUS,False
+Jawa Tengah,MAGELANG,33.08,MAGELANG,False
+Jawa Tengah,PATI,33.18,PATI,False
+Jawa Tengah,PEKALONGAN,33.26,PEKALONGAN,False
+Jawa Tengah,PEMALANG,33.27,PEMALANG,False
+Jawa Tengah,PURBALINGGA,33.03,PURBALINGGA,False
+Jawa Tengah,PURWOREJO,33.06,PURWOREJO,False
+Jawa Tengah,REMBANG,33.17,REMBANG,False
+Jawa Tengah,SEMARANG,33.22,SEMARANG,False
+Jawa Tengah,SRAGEN,33.14,SRAGEN,False
+Jawa Tengah,SUKOHARJO,33.11,SUKOHARJO,False
+Jawa Tengah,TEGAL,33.28,TEGAL,False
+Jawa Tengah,TEMANGGUNG,33.23,TEMANGGUNG,False
+Jawa Tengah,WONOGIRI,33.12,WONOGIRI,False
+Jawa Tengah,WONOSOBO,33.07,WONOSOBO,False
+Jawa Timur,KOTA BATU,35.79,BATU,True
+Jawa Timur,KOTA BLITAR,35.72,BLITAR,True
+Jawa Timur,KOTA KEDIRI,35.71,KEDIRI,True
+Jawa Timur,KOTA MADIUN,35.77,MADIUN,True
+Jawa Timur,KOTA MALANG,35.73,MALANG,True
+Jawa Timur,KOTA MOJOKERTO,35.76,MOJOKERTO,True
+Jawa Timur,KOTA PASURUAN,35.75,PASURUAN,True
+Jawa Timur,KOTA PROBOLINGGO,35.74,PROBOLINGGO,True
+Jawa Timur,KOTA SURABAYA,35.78,SURABAYA,True
+Lampung,BANDAR LAMPUNG,18.71,BANDAR LAMPUNG,True
+Lampung,LAMPUNG BARAT,18.01,LAMPUNG BARAT,False
+Lampung,LAMPUNG SELATAN,18.03,LAMPUNG SELATAN,False
+Lampung,LAMPUNG TENGAH,18.05,LAMPUNG TENGAH,False
+Lampung,LAMPUNG TIMUR,18.04,LAMPUNG TIMUR,False
+Lampung,LAMPUNG UTARA,18.06,LAMPUNG UTARA,False
+Lampung,TULANG BAWANG,18.08,TULANGBAWANG,False
+Papua,Biak,94.09,BIAK NUMFOR,False
+Papua,Deyai,94.36,DEIYAI,False
+Papua,Intan Jaya,94.35,INTAN JAYA,False
+Papua,Kab. Jayapura,94.03,JAYAPURA,False
+Papua,Keerom,94.20,KEEROM,False
+Papua,Kep.Yapen,94.08,KEPULAUAN YAPEN,False
+Papua,Mamberamo tengah,94.31,MAMBERAMO TENGAH,False
+Papua,Peg Bintang,94.17,PEGUNUNGAN BINTANG,False
+Papua,Puncak,94.33,PUNCAK,False
+Papua,Puncak jaya,94.11,PUNCAK JAYA,False
+Papua,Timika,94.12,MIMIKA,False
+Papua,Wamena,94.02,JAYAWIJAYA,False
+Papua,Yahukimo,94.16,YAHUKIMO,False
+Sumatera Barat,KAB.50 KOTA,13.08,LIMA PULUH KOTA,False
+Sumatera Barat,KAB.AGAM,13.07,AGAM,False
+Sumatera Barat,KAB.DHARMASRAYA,13.11,DHARMASRAYA,False
+Sumatera Barat,KAB.KEP.MENTAWAI,13.01,KEPULAUAN MENTAWAI,False
+Sumatera Barat,KAB.PASAMAN,13.09,PASAMAN,False
+Sumatera Barat,KAB.PASAMAN BARAT,13.12,PASAMAN BARAT,False
+Sumatera Barat,KAB.PDG.PARIAMAN,13.06,PADANG PARIAMAN,False
+Sumatera Barat,KAB.PES.SELATAN,13.02,PESISIR SELATAN,False
+Sumatera Barat,KAB.SIJUNJUNG,13.04,SIJUNJUNG,False
+Sumatera Barat,KAB.SOLOK,13.03,SOLOK,False
+Sumatera Barat,KAB.SOLOK SELATAN,13.10,SOLOK SELATAN,False
+Sumatera Barat,KAB.TN.DATAR,13.05,TANAH DATAR,False
+Sumatera Barat,KOTA BUKITTINGGI,13.75,BUKITTINGGI,True
+Sumatera Barat,KOTA PADANG,13.71,PADANG,True
+Sumatera Barat,KOTA PARIAMAN,13.77,PARIAMAN,True
+Sumatera Barat,KOTA PAYAKUMBUH,13.76,PAYAKUMBUH,True
+Sumatera Barat,KOTA PDG.PANJANG,13.74,PADANG PANJANG,True
+Sumatera Barat,KOTA SAWAHLUNTO,13.73,SAWAH LUNTO,True
+Sumatera Barat,KOTA SOLOK,13.72,SOLOK,True
+Kepulauan Bangka Belitung,Kota Pangkalpinang,19.71,PANGKAL PINANG,True
+Bengkulu,Kota Bengkulu,17.71,BENGKULU,True
+DKI Jakarta,Barat,31.73,JAKARTA PUSAT,True
+DKI Jakarta,Kep.1000,31.01,KEPULAUAN SERIBU,False
+DKI Jakarta,Pusat,31.71,JAKARTA SELATAN,True
+DKI Jakarta,Selatan,31.74,JAKARTA BARAT,True
+DKI Jakarta,Timur,31.75,JAKARTA UTARA,True
+DKI Jakarta,Utara,31.72,JAKARTA TIMUR,True
+Sulawesi Tenggara,Buton,74.01,BUTON,False
+Sulawesi Tenggara,Konawe Sel.,74.05,KONAWE SELATAN,False
+Sulawesi Tenggara,Muna,74.02,MUNA,False
+Sumatera Barat,50 Kota,13.08,LIMA PULUH KOTA,False
+Sumatera Barat,Agam,13.07,AGAM,False
+Sumatera Barat,Bukittinggi,13.75,BUKITTINGGI,True
+Sumatera Barat,Dharmasraya,13.11,DHARMASRAYA,False
+Sumatera Barat,Kab. Solok,13.03,SOLOK,False
+Sumatera Barat,Padang,13.71,PADANG,True
+Sumatera Barat,Padang Panjang,13.74,PADANG PANJANG,True
+Sumatera Barat,Pariaman,13.77,PARIAMAN,True
+Sumatera Barat,Payakumbuh,13.76,PAYAKUMBUH,True
+Sumatera Barat,Sawahlunto,13.73,SAWAH LUNTO,True
+Kepulauan Bangka Belitung,Kt Pangkalpinang,19.71,PANGKAL PINANG,True
+Jawa Barat,Kab Pangandaran,32.18,PANGANDARAN,False
+Jawa Timur,Kt BATU,35.79,BATU,True
+Jawa Timur,Kt BLITAR,35.72,BLITAR,True
+Jawa Timur,Kt KEDIRI,35.71,KEDIRI,True
+Jawa Timur,Kt MADIUN,35.77,MADIUN,True
+Jawa Timur,Kt MALANG,35.73,MALANG,True
+Jawa Timur,Kt MOJOKERTO,35.76,MOJOKERTO,True
+Jawa Timur,Kt PASURUAN,35.75,PASURUAN,True
+Jawa Timur,Kt PROBOLINGGO,35.74,PROBOLINGGO,True
+Jawa Timur,Kt SURABAYA,35.78,SURABAYA,True
+Kalimantan Barat,Kab Mempawah,61.04,MEMPAWAH,False
+Kalimantan Barat,Kab Sambas,61.01,SAMBAS,False
+Kalimantan Timur,MAHULU,64.11,MAHAKAM ULU,False
+Kalimantan Utara,BULUNGAN,65.02,BULUNGAN,False
+Kalimantan Utara,MALINAU,65.01,MALINAU,False
+Kalimantan Utara,NUNUKAN,65.04,NUNUKAN,False
+Kalimantan Utara,TANA TIDUNG,65.03,TANA TIDUNG,False
+Kalimantan Utara,TARAKAN,65.71,TARAKAN,True
+Lampung,Pesisir Barat,18.13,PESISIR BARAT,False
+Maluku Utara,P. Morotai,82.07,PULAU MOROTAI,False
+Maluku Utara,P. Taliabo,82.08,PULAU TALIABU,False
+Nusa Tenggara Timur,Malaka,53.21,MALAKA,False
+Papua Barat,MANOKWARI SELATAN,91.11,MANOKWARI SELATAN,False
+Papua Barat,PEGUNUNGAN ARFAK,91.12,PEGUNUNGAN ARFAK,False
+Sulawesi Barat,Mamuju Tengah,76.06,MAMUJU TENGAH,False
+Sulawesi Tengah,Banggai Laut,72.11,BANGGAI LAUT,False
+Sulawesi Tengah,Morowali Utara,72.12,MOROWALI UTARA,False
+Sulawesi Tenggara,Kolaka Timur,74.11,KOLAKA TIMUR,False
+Sulawesi Tenggara,Konawe Kep,74.12,KONAWE KEPULAUAN,False
+Sumatera Selatan,Muratara,16.13,MUSI RAWAS UTARA,False
+Sumatera Selatan,Penukal Abab Li,16.12,PENUKAL ABAB LEMATANG ILIR,False
+Aceh,ACEH TAMING,11.14,ACEH TAMIANG,False
+Aceh,BIREUEN,11.10,BIREUEN,False
+Aceh,KAB ACEH BARAT DAYA,11.12,ACEH BARAT DAYA,False
+Aceh,KOTA BANDA ACEH,11.71,BANDA ACEH,True
+Aceh,KOTA LHOKSEUMAWE,11.74,LHOKSEUMAWE,True
+Aceh,KOTA SABANG,11.72,SABANG,True
+Aceh,KOTA SUBULUSSALAM,11.75,SUBULUSSALAM,True
+Aceh,SEMELU,11.01,SIMEULUE,False
+Bali,BADUNG,51.03,BADUNG,False
+Bali,BANGLI,51.06,BANGLI,False
+Bali,BULELENG,51.08,BULELENG,False
+Bali,GIANYAR,51.04,GIANYAR,False
+Bali,JEMBRANA,51.01,JEMBRANA,False
+Bali,KARANG ASEM,51.07,KARANG ASEM,False
+Bali,KLUNGKUNG,51.05,KLUNGKUNG,False
+Bali,KOTA DENPASAR,51.71,DENPASAR,True
+Bali,TABANAN,51.02,TABANAN,False
+Kepulauan Bangka Belitung,BANGKA,19.01,BANGKA,False
+Kepulauan Bangka Belitung,BANGKA BARAT,19.03,BANGKA BARAT,False
+Kepulauan Bangka Belitung,BANGKA SELATAN,19.05,BANGKA SELATAN,False
+Kepulauan Bangka Belitung,BANGKA TENGAH,19.04,BANGKA TENGAH,False
+Kepulauan Bangka Belitung,BELITUNG,19.02,BELITUNG,False
+Kepulauan Bangka Belitung,BELITUNG TIMUR,19.06,BELITUNG TIMUR,False
+Kepulauan Bangka Belitung,KPANGKAL PINANG,19.71,PANGKAL PINANG,True
+Bengkulu,BENGKULU SELATAN,17.01,BENGKULU SELATAN,False
+Bengkulu,BENGKULU TENGAH,17.09,BENGKULU TENGAH,False
+Bengkulu,BENGKULU UTARA,17.03,BENGKULU UTARA,False
+Bengkulu,KAUR,17.04,KAUR,False
+Bengkulu,KEPAHIANG,17.08,KEPAHIANG,False
+Bengkulu,KOTA BENGKULU,17.71,BENGKULU,True
+Bengkulu,LEBONG,17.07,LEBONG,False
+Bengkulu,MUKOMUKO,17.06,MUKOMUKO,False
+Bengkulu,REJANG LEBONG,17.02,REJANG LEBONG,False
+Bengkulu,SELUMA,17.05,SELUMA,False
+DI Yogyakarta,BANTUL,34.02,BANTUL,False
+DI Yogyakarta,GUNUNG KIDUL,34.03,GUNUNG KIDUL,False
+DI Yogyakarta,KOTA YOGYAKARTA,34.71,YOGYAKARTA,True
+DI Yogyakarta,KULON PROGO,34.01,KULON PROGO,False
+DI Yogyakarta,SLEMAN,34.04,SLEMAN,False
+DKI Jakarta,JAKARTA BARAT,31.74,JAKARTA BARAT,True
+DKI Jakarta,JAKARTA PUSAT,31.73,JAKARTA PUSAT,True
+DKI Jakarta,JAKARTA SELATAN,31.71,JAKARTA SELATAN,True
+DKI Jakarta,JAKARTA TIMUR,31.72,JAKARTA TIMUR,True
+DKI Jakarta,JAKARTA UTARA,31.75,JAKARTA UTARA,True
+DKI Jakarta,KEPULAUAN SERIBU,31.01,KEPULAUAN SERIBU,False
+Gorontalo,BOALEMO,75.01,BOALEMO,False
+Gorontalo,BONE BOLANGO,75.04,BONE BOLANGO,False
+Gorontalo,GORONTALO,75.02,GORONTALO,False
+Gorontalo,GORONTALO UTARA,75.05,GORONTALO UTARA,False
+Gorontalo,POHUWATO,75.03,POHUWATO,False
+Jambi,BUNGO,15.09,BUNGO,False
+Jambi,TANJUNG JABUNG BARAT,15.07,TANJUNG JABUNG BARAT,False
+Jambi,TANJUNG JABUNG TIMUR,15.06,TANJUNG JABUNG TIMUR,False
+Jambi,TEBO,15.08,TEBO,False
+Jawa Barat,BANDUNG,32.04,BANDUNG,False
+Jawa Barat,BANDUNG BARAT,32.17,BANDUNG BARAT,False
+Jawa Barat,BEKASI,32.16,BEKASI,False
+Jawa Barat,BOGOR,32.01,BOGOR,False
+Jawa Barat,CIAMIS,32.07,CIAMIS,False
+Jawa Barat,CIANJUR,32.03,CIANJUR,False
+Jawa Barat,CIREBON,32.09,CIREBON,False
+Jawa Barat,GARUT,32.05,GARUT,False
+Jawa Barat,INDRAMAYU,32.12,INDRAMAYU,False
+Jawa Barat,KARAWANG,32.15,KARAWANG,False
+Jawa Barat,KOTA BANDUNG,32.73,BANDUNG,True
+Jawa Barat,KOTA BANJAR,32.79,BANJAR,True
+Jawa Barat,KOTA BEKASI,32.75,BEKASI,True
+Jawa Barat,KOTA BOGOR,32.71,BOGOR,True
+Jawa Barat,KOTA CIMAHI,32.77,CIMAHI,True
+Jawa Barat,KOTA CIREBON,32.74,CIREBON,True
+Jawa Barat,KOTA DEPOK,32.76,DEPOK,True
+Jawa Barat,KOTA SUKABUMI,32.72,SUKABUMI,True
+Jawa Barat,KOTA TASIKMALAYA,32.78,TASIKMALAYA,True
+Jawa Barat,KUNINGAN,32.08,KUNINGAN,False
+Jawa Barat,MAJALENGKA,32.10,MAJALENGKA,False
+Jawa Barat,PANGANDARAN,32.18,PANGANDARAN,False
+Jawa Barat,PURWAKARTA,32.14,PURWAKARTA,False
+Jawa Barat,SUBANG,32.13,SUBANG,False
+Jawa Barat,SUKABUMI,32.02,SUKABUMI,False
+Jawa Barat,SUMEDANG,32.11,SUMEDANG,False
+Jawa Barat,TASIKMALAYA,32.06,TASIKMALAYA,False
+Kalimantan Barat,BENGKAYANG,61.02,BENGKAYANG,False
+Kalimantan Barat,KAPUAS HULU,61.08,KAPUAS HULU,False
+Kalimantan Barat,KAYONG UTARA,61.11,KAYONG UTARA,False
+Kalimantan Barat,KETAPANG,61.06,KETAPANG,False
+Kalimantan Barat,KOTA PONTIANAK,61.71,PONTIANAK,True
+Kalimantan Barat,KOTA SINGKAWANG,61.72,SINGKAWANG,True
+Kalimantan Barat,KUBU RAYA,61.12,KUBU RAYA,False
+Kalimantan Barat,LANDAK,61.03,LANDAK,False
+Kalimantan Barat,MELAWI,61.10,MELAWI,False
+Kalimantan Barat,MEMPAWAH,61.04,MEMPAWAH,False
+Kalimantan Barat,SAMBAS,61.01,SAMBAS,False
+Kalimantan Barat,SANGGAU,61.05,SANGGAU,False
+Kalimantan Barat,SEKADAU,61.09,SEKADAU,False
+Kalimantan Barat,SINTANG,61.07,SINTANG,False
+Kalimantan Selatan,BALANGAN,63.11,BALANGAN,False
+Kalimantan Selatan,BANJAR,63.03,BANJAR,False
+Kalimantan Selatan,BARITO KUALA,63.04,BARITO KUALA,False
+Kalimantan Selatan,HULU SUNGAI SELATAN,63.06,HULU SUNGAI SELATAN,False
+Kalimantan Selatan,HULU SUNGAI TENGAH,63.07,HULU SUNGAI TENGAH,False
+Kalimantan Selatan,HULU SUNGAI UTARA,63.08,HULU SUNGAI UTARA,False
+Kalimantan Selatan,KOTA BANJAR BARU,63.72,BANJAR BARU,True
+Kalimantan Selatan,KOTA BANJARMASIN,63.71,BANJARMASIN,True
+Kalimantan Selatan,KOTA BARU,63.02,KOTA BARU,False
+Kalimantan Selatan,TABALONG,63.09,TABALONG,False
+Kalimantan Selatan,TANAH BUMBU,63.10,TANAH BUMBU,False
+Kalimantan Selatan,TANAH LAUT,63.01,TANAH LAUT,False
+Kalimantan Selatan,TAPIN,63.05,TAPIN,False
+Kalimantan Tengah,KT PALANGKA RAYA,62.71,PALANGKA RAYA,True
+Kalimantan Tengah,KT WARINGIN BARAT,62.01,KOTAWARINGIN BARAT,False
+Kalimantan Timur,BERAU,64.05,BERAU,False
+Kalimantan Timur,KOTA BALIKPAPAN,64.71,BALIKPAPAN,True
+Kalimantan Timur,KOTA BONTANG,64.74,BONTANG,True
+Kalimantan Timur,KOTA SAMARINDA,64.72,SAMARINDA,True
+Kalimantan Timur,KUTAI KARTANEGARA,64.03,KUTAI KARTANEGARA,False
+Kalimantan Timur,MAHAKAM HULU,64.11,MAHAKAM ULU,False
+Kalimantan Timur,PASIR,64.01,PASER,False
+Kalimantan Timur,PENAJAM PASER UTARA,64.09,PENAJAM PASER UTARA,False
+Kalimantan Utara,KOTA TARAKAN,65.71,TARAKAN,True
+Kepulauan Riau,BINTAN,21.02,BINTAN,False
+Kepulauan Riau,KARIMUN,21.01,KARIMUN,False
+Kepulauan Riau,KEP ANAMBAS,21.05,KEPULAUAN ANAMBAS,False
+Kepulauan Riau,KOTA BATAM,21.71,B A T A M,True
+Kepulauan Riau,Kt Tj PINANG,21.72,TANJUNG PINANG,True
+Kepulauan Riau,LINGGA,21.04,LINGGA,False
+Kepulauan Riau,NATUNA,21.03,NATUNA,False
+Lampung,KOTA BANDAR LAMPUNG,18.71,BANDAR LAMPUNG,True
+Lampung,KOTA METRO,18.72,METRO,True
+Lampung,PESISIR BARAT,18.13,PESISIR BARAT,False
+Lampung,TULANGBAWANG,18.08,TULANGBAWANG,False
+Lampung,TULANGBAWANG BARAT,18.12,TULANG BAWANG BARAT,False
+Maluku,BURU,81.04,BURU,False
+Maluku,BURU SELATAN,81.09,BURU SELATAN,False
+Maluku,KEPULAUAN ARU,81.05,KEPULAUAN ARU,False
+Maluku,KOTA AMBON,81.71,AMBON,True
+Maluku,KOTA TUAL,81.72,TUAL,True
+Maluku,MALUKU BARAT DAYA,81.08,MALUKU BARAT DAYA,False
+Maluku,MALUKU TENGAH,81.03,MALUKU TENGAH,False
+Maluku,MALUKU TENGGARA,81.02,MALUKU TENGGARA,False
+Maluku,MALUKU TENGGARA BARAT,81.01,MALUKU TENGGARA BARAT,False
+Maluku,SERAM BAGIAN BARAT,81.06,SERAM BAGIAN BARAT,False
+Maluku,SERAM BAGIAN TIMUR,81.07,SERAM BAGIAN TIMUR,False
+Maluku Utara,HALMAHERA BARAT,82.01,HALMAHERA BARAT,False
+Maluku Utara,HALMAHERA SELATAN,82.04,HALMAHERA SELATAN,False
+Maluku Utara,HALMAHERA TENGAH,82.02,HALMAHERA TENGAH,False
+Maluku Utara,HALMAHERA TIMUR,82.06,HALMAHERA TIMUR,False
+Maluku Utara,HALMAHERA UTARA,82.05,HALMAHERA UTARA,False
+Maluku Utara,KEPULAUAN SULA,82.03,KEPULAUAN SULA,False
+Maluku Utara,KOTA TERNATE,82.71,TERNATE,True
+Maluku Utara,KOTA TIDORE KEPULAUAN,82.72,TIDORE KEPULAUAN,True
+Maluku Utara,P. TALIABO,82.08,PULAU TALIABU,False
+Maluku Utara,PULAU MOROTAI,82.07,PULAU MOROTAI,False
+Nusa Tenggara Barat,BIMA,52.06,BIMA,False
+Nusa Tenggara Barat,DOMPU,52.05,DOMPU,False
+Nusa Tenggara Barat,KOTA BIMA,52.72,BIMA,True
+Nusa Tenggara Barat,KOTA MATARAM,52.71,MATARAM,True
+Nusa Tenggara Barat,LOMBOK BARAT,52.01,LOMBOK BARAT,False
+Nusa Tenggara Barat,LOMBOK TENGAH,52.02,LOMBOK TENGAH,False
+Nusa Tenggara Barat,LOMBOK TIMUR,52.03,LOMBOK TIMUR,False
+Nusa Tenggara Barat,LOMBOK UTARA,52.08,LOMBOK UTARA,False
+Nusa Tenggara Barat,SUMBAWA,52.04,SUMBAWA,False
+Nusa Tenggara Barat,SUMBAWA BARAT,52.07,SUMBAWA BARAT,False
+Nusa Tenggara Timur,ALOR,53.07,ALOR,False
+Nusa Tenggara Timur,BELU,53.06,BELU,False
+Nusa Tenggara Timur,ENDE,53.11,ENDE,False
+Nusa Tenggara Timur,FLORES TIMUR,53.09,FLORES TIMUR,False
+Nusa Tenggara Timur,KOTA KUPANG,53.71,KUPANG,True
+Nusa Tenggara Timur,KUPANG,53.03,KUPANG,False
+Nusa Tenggara Timur,LEMBATA,53.08,LEMBATA,False
+Nusa Tenggara Timur,MALAKA,53.21,MALAKA,False
+Nusa Tenggara Timur,MANGGARAI,53.13,MANGGARAI,False
+Nusa Tenggara Timur,MANGGARAI BARAT,53.15,MANGGARAI BARAT,False
+Nusa Tenggara Timur,MANGGARAI TIMUR,53.19,MANGGARAI TIMUR,False
+Nusa Tenggara Timur,NAGEKEO,53.18,NAGEKEO,False
+Nusa Tenggara Timur,NGADA,53.12,NGADA,False
+Nusa Tenggara Timur,ROTE NDAO,53.14,ROTE NDAO,False
+Nusa Tenggara Timur,SABU RAIJUA,53.20,SABU RAIJUA,False
+Nusa Tenggara Timur,SIKKA,53.10,SIKKA,False
+Nusa Tenggara Timur,SUMBA BARAT,53.01,SUMBA BARAT,False
+Nusa Tenggara Timur,SUMBA BARAT DAYA,53.17,SUMBA BARAT DAYA,False
+Nusa Tenggara Timur,SUMBA TENGAH,53.16,SUMBA TENGAH,False
+Nusa Tenggara Timur,SUMBA TIMUR,53.02,SUMBA TIMUR,False
+Nusa Tenggara Timur,TIMOR TENGAH SELATAN,53.04,TIMOR TENGAH SELATAN,False
+Nusa Tenggara Timur,TIMOR TENGAH UTARA,53.05,TIMOR TENGAH UTARA,False
+Papua,ASMAT,94.15,ASMAT,False
+Papua,BIAK NUMFOR,94.09,BIAK NUMFOR,False
+Papua,BOVEN DIGOEL,94.13,BOVEN DIGOEL,False
+Papua,DEIYAI,94.36,DEIYAI,False
+Papua,DOGIYAI,94.34,DOGIYAI,False
+Papua,INTAN JAYA,94.35,INTAN JAYA,False
+Papua,JAYAPURA,94.03,JAYAPURA,False
+Papua,JAYAWIJAYA,94.02,JAYAWIJAYA,False
+Papua,KEEROM,94.20,KEEROM,False
+Papua,KOTA JAYAPURA,94.71,JAYAPURA,True
+Papua,LANNY JAYA,94.30,LANNY JAYA,False
+Papua,MAMBERAMO RAYA,94.28,MAMBERAMO RAYA,False
+Papua,MAMBERAMO TENGAH,94.31,MAMBERAMO TENGAH,False
+Papua,MAPPI,94.14,MAPPI,False
+Papua,MERAUKE,94.01,MERAUKE,False
+Papua,MIMIKA,94.12,MIMIKA,False
+Papua,NABIRE,94.04,NABIRE,False
+Papua,NDUGA,94.29,NDUGA,False
+Papua,PANIAI,94.10,PANIAI,False
+Papua,PEGUNUNGAN BINTANG,94.17,PEGUNUNGAN BINTANG,False
+Papua,PUNCAK,94.33,PUNCAK,False
+Papua,PUNCAK JAYA,94.11,PUNCAK JAYA,False
+Papua,SARMI,94.19,SARMI,False
+Papua,SUPIORI,94.27,SUPIORI,False
+Papua,TOLIKARA,94.18,TOLIKARA,False
+Papua,WAROPEN,94.26,WAROPEN,False
+Papua,YAHUKIMO,94.16,YAHUKIMO,False
+Papua,YALIMO,94.32,YALIMO,False
+Papua,YAPEN WAROPEN,94.08,KEPULAUAN YAPEN,False
+Papua Barat,FAKFAK,91.01,FAKFAK,False
+Papua Barat,KAIMANA,91.02,KAIMANA,False
+Papua Barat,KOTA SORONG,91.71,SORONG,True
+Papua Barat,MANOKWARI,91.05,MANOKWARI,False
+Papua Barat,MAYBRAT,91.10,MAYBRAT,False
+Papua Barat,RAJA AMPAT,91.08,RAJA AMPAT,False
+Papua Barat,SORONG,91.07,SORONG,False
+Papua Barat,SORONG SELATAN,91.06,SORONG SELATAN,False
+Papua Barat,TAMBRAUW,91.09,TAMBRAUW,False
+Papua Barat,TELUK BINTUNI,91.04,TELUK BINTUNI,False
+Papua Barat,TELUK WONDAMA,91.03,TELUK WONDAMA,False
+Riau,BENGKALIS,14.08,BENGKALIS,False
+Riau,INDRAGIRI HILIR,14.03,INDRAGIRI HILIR,False
+Riau,INDRAGIRI HULU,14.02,INDRAGIRI HULU,False
+Riau,KAMPAR,14.06,KAMPAR,False
+Riau,KEPULAUAN MERANTI,14.10,KEPULAUAN MERANTI,False
+Riau,KOTA DUMAI,14.73,D U M A I,True
+Riau,KOTA PEKANBARU,14.71,PEKANBARU,True
+Riau,KUANTAN SINGINGI,14.01,KUANTAN SINGINGI,False
+Riau,PELALAWAN,14.04,PELALAWAN,False
+Riau,ROKAN HILIR,14.09,ROKAN HILIR,False
+Riau,ROKAN HULU,14.07,ROKAN HULU,False
+Riau,SIAK,14.05,S I A K,False
+Sulawesi Barat,MAJENE,76.01,MAJENE,False
+Sulawesi Barat,MAMASA,76.03,MAMASA,False
+Sulawesi Barat,MAMUJU,76.04,MAMUJU,False
+Sulawesi Barat,MAMUJU TENGAH,76.06,MAMUJU TENGAH,False
+Sulawesi Barat,MAMUJU UTARA,76.05,PASANGKAYU,False
+Sulawesi Barat,POLEWALI MANDAR,76.02,POLEWALI MANDAR,False
+Sulawesi Selatan,BANTAENG,73.03,BANTAENG,False
+Sulawesi Selatan,BARRU,73.10,BARRU,False
+Sulawesi Selatan,BONE,73.11,BONE,False
+Sulawesi Selatan,BULUKUMBA,73.02,BULUKUMBA,False
+Sulawesi Selatan,ENREKANG,73.16,ENREKANG,False
+Sulawesi Selatan,GOWA,73.06,GOWA,False
+Sulawesi Selatan,JENEPONTO,73.04,JENEPONTO,False
+Sulawesi Selatan,KEP SELAYAR,73.01,KEPULAUAN SELAYAR,False
+Sulawesi Selatan,KOTA MAKASSAR,73.71,MAKASSAR,True
+Sulawesi Selatan,KOTA PALOPO,73.73,PALOPO,True
+Sulawesi Selatan,KOTA PAREPARE,73.72,PAREPARE,True
+Sulawesi Selatan,LUWU,73.17,LUWU,False
+Sulawesi Selatan,LUWU TIMUR,73.25,LUWU TIMUR,False
+Sulawesi Selatan,LUWU UTARA,73.22,LUWU UTARA,False
+Sulawesi Selatan,MAROS,73.08,MAROS,False
+Sulawesi Selatan,PANGKEP,73.09,PANGKAJENE DAN KEPULAUAN,False
+Sulawesi Selatan,PINRANG,73.15,PINRANG,False
+Sulawesi Selatan,SIDENRENG RAPPANG,73.14,SIDENRENG RAPPANG,False
+Sulawesi Selatan,SINJAI,73.07,SINJAI,False
+Sulawesi Selatan,SOPPENG,73.12,SOPPENG,False
+Sulawesi Selatan,TAKALAR,73.05,TAKALAR,False
+Sulawesi Selatan,TANA TORAJA,73.18,TANA TORAJA,False
+Sulawesi Selatan,TORAJA UTARA,73.26,TORAJA UTARA,False
+Sulawesi Selatan,WAJO,73.13,WAJO,False
+Sulawesi Tengah,BANGGAI,72.02,BANGGAI,False
+Sulawesi Tengah,BANGGAI KEPULAUAN,72.01,BANGGAI KEPULAUAN,False
+Sulawesi Tengah,BANGGAI LAUT,72.11,BANGGAI LAUT,False
+Sulawesi Tengah,BUOL,72.07,BUOL,False
+Sulawesi Tengah,DONGGALA,72.05,DONGGALA,False
+Sulawesi Tengah,KOTA PALU,72.71,PALU,True
+Sulawesi Tengah,MOROWALI,72.03,MOROWALI,False
+Sulawesi Tengah,MOROWALI UTARA,72.12,MOROWALI UTARA,False
+Sulawesi Tengah,PARIGI MOUTONG,72.08,PARIGI MOUTONG,False
+Sulawesi Tengah,POSO,72.04,POSO,False
+Sulawesi Tengah,SIGI,72.10,SIGI,False
+Sulawesi Tengah,TOJO UNA-UNA,72.09,TOJO UNA-UNA,False
+Sulawesi Tengah,TOLI-TOLI,72.06,TOLI-TOLI,False
+Sulawesi Tenggara,BOMBANA,74.06,BOMBANA,False
+Sulawesi Tenggara,BUTON,74.01,BUTON,False
+Sulawesi Tenggara,BUTON UTARA,74.09,BUTON UTARA,False
+Sulawesi Tenggara,Buton Selatan,74.15,BUTON SELATAN,False
+Sulawesi Tenggara,Buton Tengah,74.14,BUTON TENGAH,False
+Sulawesi Tenggara,KOLAKA,74.04,KOLAKA,False
+Sulawesi Tenggara,KOLAKA TIMUR,74.11,KOLAKA TIMUR,False
+Sulawesi Tenggara,KOLAKA UTARA,74.08,KOLAKA UTARA,False
+Sulawesi Tenggara,KONAWE,74.03,KONAWE,False
+Sulawesi Tenggara,KONAWE KEPULAUAN,74.12,KONAWE KEPULAUAN,False
+Sulawesi Tenggara,KONAWE SELATAN,74.05,KONAWE SELATAN,False
+Sulawesi Tenggara,KONAWE UTARA,74.10,KONAWE UTARA,False
+Sulawesi Tenggara,KOTA BAU-BAU,74.72,BAUBAU,True
+Sulawesi Tenggara,KOTA KENDARI,74.71,KENDARI,True
+Sulawesi Tenggara,Kab Muna Barat,74.13,MUNA BARAT,False
+Sulawesi Tenggara,MUNA,74.02,MUNA,False
+Sulawesi Tenggara,WAKATOBI,74.07,WAKATOBI,False
+Sulawesi Utara,BOLAANG MONGONDOW,71.01,BOLAANG MONGONDOW,False
+Sulawesi Utara,BOLAANG MONGONDOW SELATAN,71.10,BOLAANG MONGONDOW SELATAN,False
+Sulawesi Utara,BOLAANG MONGONDOW TIMUR,71.11,BOLAANG MONGONDOW TIMUR,False
+Sulawesi Utara,BOLAANG MONGONDOW UTARA,71.07,BOLAANG MONGONDOW UTARA,False
+Sulawesi Utara,KEPULAUAN SANGIHE,71.03,KEPULAUAN SANGIHE,False
+Sulawesi Utara,KEPULAUAN TALAUD,71.04,KEPULAUAN TALAUD,False
+Sulawesi Utara,KOTA BITUNG,71.72,BITUNG,True
+Sulawesi Utara,KOTA KOTAMOBAGU,71.74,KOTAMOBAGU,True
+Sulawesi Utara,KOTA MANADO,71.71,MANADO,True
+Sulawesi Utara,KOTA TOMOHON,71.73,TOMOHON,True
+Sulawesi Utara,MINAHASA,71.02,MINAHASA,False
+Sulawesi Utara,MINAHASA SELATAN,71.05,MINAHASA SELATAN,False
+Sulawesi Utara,MINAHASA TENGGARA,71.09,MINAHASA TENGGARA,False
+Sulawesi Utara,MINAHASA UTARA,71.06,MINAHASA UTARA,False
+Sulawesi Utara,SIAU TAGULANDANG BIARO,71.08,SIAU TAGULANDANG BIARO,False
+Sumatera Barat,AGAM,13.07,AGAM,False
+Sumatera Barat,DHARMAS RAYA,13.11,DHARMASRAYA,False
+Sumatera Barat,KEPULAUAN MENTAWAI,13.01,KEPULAUAN MENTAWAI,False
+Sumatera Barat,KOTA PADANG PANJANG,13.74,PADANG PANJANG,True
+Sumatera Barat,KOTA SAWAH LUNTO,13.73,SAWAH LUNTO,True
+Sumatera Barat,LIMA PULUH KOTA,13.08,LIMA PULUH KOTA,False
+Sumatera Barat,PADANG PARIAMAN,13.06,PADANG PARIAMAN,False
+Sumatera Barat,PASAMAN,13.09,PASAMAN,False
+Sumatera Barat,PASAMAN BARAT,13.12,PASAMAN BARAT,False
+Sumatera Barat,PESISIR SELATAN,13.02,PESISIR SELATAN,False
+Sumatera Barat,SIJUNJUNG,13.04,SIJUNJUNG,False
+Sumatera Barat,SOLOK,13.03,SOLOK,False
+Sumatera Barat,SOLOK SELATAN,13.10,SOLOK SELATAN,False
+Sumatera Barat,TANAH DATAR,13.05,TANAH DATAR,False
+Sumatera Selatan,BANYU ASIN,16.07,BANYU ASIN,False
+Sumatera Selatan,KOTA LUBUKLINGGAU,16.74,LUBUKLINGGAU,True
+Sumatera Selatan,KOTA PAGAR ALAM,16.73,PAGAR ALAM,True
+Sumatera Selatan,KOTA PALEMBANG,16.71,PALEMBANG,True
+Sumatera Selatan,KOTA PRABUMULIH,16.72,PRABUMULIH,True
+Sumatera Selatan,MUSI RAWAS,16.05,MUSI RAWAS,False
+Sumatera Selatan,MUSI RAWAS UTARA,16.13,MUSI RAWAS UTARA,False
+Sumatera Selatan,OGAN KOMERING ILIR,16.02,OGAN KOMERING ILIR,False
+Sumatera Selatan,OGAN KOMERING ULU,16.01,OGAN KOMERING ULU,False
+Sumatera Selatan,OGAN KOMERING ULU SELATAN,16.08,OGAN KOMERING ULU SELATAN,False
+Sumatera Selatan,OGAN KOMERING ULU TIMUR,16.09,OGAN KOMERING ULU TIMUR,False
+Sumatera Selatan,PENUKAL ABAB PEMATANG ILIR,16.12,PENUKAL ABAB LEMATANG ILIR,False
+Sumatera Utara,ASAHAN,12.08,ASAHAN,False
+Sumatera Utara,BATU BARA,12.19,BATU BARA,False
+Sumatera Utara,DAIRI,12.10,DAIRI,False
+Sumatera Utara,DELI SERDANG,12.12,DELI SERDANG,False
+Sumatera Utara,HUMBANG HASUNDUTAN,12.15,HUMBANG HASUNDUTAN,False
+Sumatera Utara,KARO,12.11,KARO,False
+Sumatera Utara,KOTA BINJAI,12.76,BINJAI,True
+Sumatera Utara,KOTA GUNUNGSITOLI,12.78,GUNUNGSITOLI,True
+Sumatera Utara,KOTA MEDAN,12.75,MEDAN,True
+Sumatera Utara,KOTA PADANGSIDIMPUAN,12.77,PADANGSIDIMPUAN,True
+Sumatera Utara,KOTA PEMATANG SIANTAR,12.73,PEMATANG SIANTAR,True
+Sumatera Utara,KOTA SIBOLGA,12.71,SIBOLGA,True
+Sumatera Utara,KOTA TANJUNG BALAI,12.72,TANJUNG BALAI,True
+Sumatera Utara,KOTA TEBING TINGGI,12.74,TEBING TINGGI,True
+Sumatera Utara,LABUHAN BATU,12.07,LABUHAN BATU,False
+Sumatera Utara,LABUHAN BATU SELATAN,12.22,LABUHAN BATU SELATAN,False
+Sumatera Utara,LABUHAN BATU UTARA,12.23,LABUHAN BATU UTARA,False
+Sumatera Utara,LANGKAT,12.13,LANGKAT,False
+Sumatera Utara,MANDAILING NATAL,12.02,MANDAILING NATAL,False
+Sumatera Utara,NIAS,12.01,NIAS,False
+Sumatera Utara,NIAS BARAT,12.25,NIAS BARAT,False
+Sumatera Utara,NIAS SELATAN,12.14,NIAS SELATAN,False
+Sumatera Utara,NIAS UTARA,12.24,NIAS UTARA,False
+Sumatera Utara,PADANG LAWAS,12.21,PADANG LAWAS,False
+Sumatera Utara,PADANG LAWAS UTARA,12.20,PADANG LAWAS UTARA,False
+Sumatera Utara,PAKPAK BHARAT,12.16,PAKPAK BHARAT,False
+Sumatera Utara,SAMOSIR,12.17,SAMOSIR,False
+Sumatera Utara,SERDANG BEDAGAI,12.18,SERDANG BEDAGAI,False
+Sumatera Utara,SIMALUNGUN,12.09,SIMALUNGUN,False
+Sumatera Utara,TAPANULI SELATAN,12.03,TAPANULI SELATAN,False
+Sumatera Utara,TAPANULI TENGAH,12.04,TAPANULI TENGAH,False
+Sumatera Utara,TAPANULI UTARA,12.05,TAPANULI UTARA,False
+Sumatera Utara,TOBA SAMOSIR,12.06,TOBA,False
+Papua,TIMIKA,94.12,MIMIKA,False
+Sulawesi Barat,PASANGKAYU,76.05,PASANGKAYU,False
+Maluku Utara,P. TALIABU,82.08,PULAU TALIABU,False
+Sulawesi Barat,Pasangkayu,76.05,PASANGKAYU,False
+Maluku,KAB KEPULAUAN TANIMBAR,81.01,MALUKU TENGGARA BARAT,False
+Papua Barat Daya,KOTA SORONG,91.71,SORONG,True
+Papua Barat Daya,MAYBRAT,91.10,MAYBRAT,False
+Papua Barat Daya,RAJA AMPAT,91.08,RAJA AMPAT,False
+Papua Barat Daya,SORONG,91.07,SORONG,False
+Papua Barat Daya,SORONG SELATAN,91.06,SORONG SELATAN,False
+Papua Barat Daya,TAMBRAUW,91.09,TAMBRAUW,False
+Papua Pegunungan,JAYAWIJAYA,94.02,JAYAWIJAYA,False
+Papua Pegunungan,LANNY JAYA,94.30,LANNY JAYA,False
+Papua Pegunungan,MAMBERAMO TENGAH,94.31,MAMBERAMO TENGAH,False
+Papua Pegunungan,NDUGA,94.29,NDUGA,False
+Papua Pegunungan,PEGUNUNGAN BINTANG,94.17,PEGUNUNGAN BINTANG,False
+Papua Pegunungan,TOLIKARA,94.18,TOLIKARA,False
+Papua Pegunungan,YAHUKIMO,94.16,YAHUKIMO,False
+Papua Pegunungan,YALIMO,94.32,YALIMO,False
+Papua Selatan,ASMAT,94.15,ASMAT,False
+Papua Selatan,BOVEN DIGOEL,94.13,BOVEN DIGOEL,False
+Papua Selatan,MAPPI,94.14,MAPPI,False
+Papua Selatan,MERAUKE,94.01,MERAUKE,False
+Papua Tengah,DEIYAI,94.36,DEIYAI,False
+Papua Tengah,DOGIYAI,94.34,DOGIYAI,False
+Papua Tengah,INTAN JAYA,94.35,INTAN JAYA,False
+Papua Tengah,MIMIKA,94.12,MIMIKA,False
+Papua Tengah,NABIRE,94.04,NABIRE,False
+Papua Tengah,PANIAI,94.10,PANIAI,False
+Papua Tengah,PUNCAK,94.33,PUNCAK,False
+Papua Tengah,PUNCAK JAYA,94.11,PUNCAK JAYA,False
+Jawa Barat,KAB BANDUNG,32.04,BANDUNG,False

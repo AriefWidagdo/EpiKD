@@ -1,0 +1,35 @@
+smoke_start_utc=2026-10-27T15:47:17.508558+00:00
+explicit_overrides={"BATCH_SIZE": 16, "EPOCHS": 1, "MAX_EVAL_WINDOWS": 64, "MAX_TRAIN_WINDOWS": 256, "MODE": "real", "MODELS": ["kda"], "OUTPUT_DIR": "C:\\Users\\widag\\Documents\\Meta\\EpiKD\\outputs_epikd_smoke_20261027_223907", "PATIENCE": 1, "PRESET": "pilot", "RUN_BOOTSTRAP": false, "RUN_ROLLING_VAL": false, "RUN_SAMPLE_EFFICIENCY": false, "RUN_TESTS": true, "RUN_TUNING": false, "SEEDS": [17], "SPATIAL": "on"}
+python=3.13.6 platform=Windows numpy=2.1.3 pandas=2.3.1
+torch=2.11.0+cu128 backend=CUDA hip=None device=cuda
+gpu_name=NVIDIA GeForce RTX 3050 Ti Laptop GPU gpu_memory_gb=4.3
+preset=pilot mode=real spatial=on source_mode=retrospective_final_assumed_delay_0
+dependency_check=pass
+rows=129528 regions=514 provinces=38
+date_min=2004-01-01 date_max=2024-12-01 months=252
+cases_observed=122074 cases_missing=7454 cases_zero=39905
+climate_cols=['rainfall', 'tmin', 'tmax', 'dry_days', 'oni'] static_geo_cols=['latitude', 'longitude', 'mean_mdpl'] population=True
+splits_fit=2004-01-01..2020-12-01 (case_delay=0m) val=2021-01-01..2021-12-01 alarm=2022-01-01..2022-12-01 test=2023-01-01..2024-12-01
+windows=111560 excluded_windows=4932 excluded_districts=0 features=19 static_features=9
+preprocessor_regions=514 provinces=38
+event_threshold_regions_eligible=514 ineligible=0
+synthetic_rows=768 regions=8 months=96
+splits_fit=2010-01-01..2013-12-01 (case_delay=1m) val=2014-01-01..2014-12-01 alarm=2015-01-01..2015-12-01 test=2016-01-01..2017-12-01
+windows=576 excluded_windows=0 excluded_districts=0 features=19 static_features=9
+preprocessor_regions=8 provinces=5
+event_threshold_regions_eligible=8 ineligible=0
+windows=576 excluded_windows=0 excluded_districts=0 features=19 static_features=9
+preprocessor_regions=8 provinces=5
+event_threshold_regions_eligible=8 ineligible=0
+alarm_cutoffs={1: 0.50000046}
+correctness_tests=pass (all 15 specification checks verified)
+model=kda seed=17 epoch=1 val_scaled_wis=0.4387
+alarm_cutoffs={1: 0.1996260795233454, 2: 0.10547583216062671, 3: 0.1956824135409075}
+scores_by_model_horizon:
+model  seed  horizon  n  wis_scaled   wis_raw  mae_median  rmse_mean  sensitivity_at_cutoff  false_per_district_year
+  kda    17        1 54    1.175301 19.449471   28.129630  88.862939               0.000000                 0.444444
+  kda    17        2 53    1.236677 22.686253   31.698113  90.118779               0.235294                 2.037736
+  kda    17        3 63    1.267101 15.848753   22.222222  45.882794               0.105263                 1.142857
+outputs_dir=C:\Users\widag\Documents\Meta\EpiKD\outputs_epikd_smoke_20261027_223907 elapsed_sec=55.5
+smoke_invocation_elapsed_sec=55.607
+smoke_complete=true

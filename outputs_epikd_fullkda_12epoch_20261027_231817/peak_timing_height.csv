@@ -1,0 +1,2 @@
+model,seed,n_complete_windows,peak_timing_exact_match,peak_timing_mae_months,peak_height_mae,peak_height_bias
+kda,17,10700,0.4764485981308411,0.7705607476635514,21.092110512551685,-11.127816109334372

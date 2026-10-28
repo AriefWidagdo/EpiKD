@@ -1,0 +1,442 @@
+# Epi-KD: final proposed architecture and notebook specification
+
+**Design freeze:** 26 October 2026  
+**Status:** implementation-ready research design; not a trained or validated model.  
+**Scope:** global, monthly, district-level dengue forecasting, direct horizons 1–3 months.  
+**Source reviewed:** `Epi-KD_Research_and_Jupyter_Build_Handoff(1).md`, version 1.0.  
+**Name:** Epi-KD remains a project name for a small KDA-inspired forecasting system, not a claim to have invented KDA or established a new epidemiological mechanism.
+
+## 1. Final recommendation
+
+Build a shared two-block KDA encoder, with width 64, two heads per block, 24 monthly input steps, and three direct negative-binomial forecast heads. Use local surveillance history, calendar, available climate, region metadata, and optional fixed geographic neighbor summaries. Derive monthly outbreak probabilities from the same negative-binomial distributions.
+
+The primary training objective is negative-binomial negative log likelihood (NB NLL). Do not add a separate outbreak classifier, biological constraints, graph network, mixture of experts, multi-pathogen transfer, or an error-conditioned update gate to the default model. These are experiments with explicit controls, not prerequisites for a useful model.
+
+This preserves the worthwhile hypothesis: adaptive recurrent memory may help a shared model learn useful dynamics from short local histories. It removes the unsupported premise that quadratic attention complexity explains poor sample efficiency or that the delta rule automatically detects outbreaks.
+
+**Architecture decisions are finalized below. Dataset facts are not invented.** Frequency, reporting vintages, boundaries, case definitions, geographic metadata, population provenance, and actual date ranges remain input-validation requirements. Their absence does not prevent a synthetic notebook demonstration; it limits which real-data claims can be made.
+
+## 2. Decision record: every open choice in the handoff
+
+| Open decision | Final default | Reason and qualification |
+|---|---|---|
+| Observation frequency | Monthly | Matches the described project. Confirm source cadence; do not manufacture weekly data from monthly totals. |
+| Disease scope | Dengue only | Avoids untested cross-pathogen assumptions. |
+| Forecast horizon | Direct 1, 2, 3 calendar months after issue month | No recursive predictions fed back into the encoder. |
+| Lookback | 24 calendar months | Two annual cycles. Test 12 and 36 as controlled sensitivity experiments. |
+| Backbone | Two compact KDA-inspired blocks, trained from scratch | No Kimi language-model weights or full hybrid LLM stack. |
+| Dimensions | Width 64; 2 heads; key/value widths 32; FFN width 128 | Small enough for a transparent PyTorch reference. Exact parameter count is logged after the feature schema is known. |
+| State layout | `[B,2,32,32]`, value-first, separately for each block | Matches the handoff equation. Never transpose only part of the implementation. |
+| Alpha | Channel-wise bounded negative log-decay | Exact equation in Section 5; deliberately documented as a small forecasting adaptation. |
+| Beta | Sigmoid scalar per head from the current encoded token | Already climate/spatial conditioned when these covariates enter the token. |
+| Spatial information | Fixed neighbor summaries; enabled only with audited geography and denominators | No learned graph in the default. Publish an explicit nonspatial variant if prerequisites are absent. |
+| Count target | Original nonnegative integer monthly counts | Input/output numerical scaling does not change count units or the likelihood. |
+| Population treatment | Origin-known input covariate and denominator for neighbor incidence | No mandatory population offset in the primary head. A rate-offset model is a separate comparison. |
+| Event definition | Training-defined seasonal high-case exceedance, with a five-case floor | A reproducible research label, not an official Indonesian outbreak declaration. |
+| Training objective | Region-balanced, equal-horizon NB NLL | Estimates a count distribution without arbitrary outbreak class weights. |
+| Auxiliary objective | Off by default | A separate classifier can disagree with count probabilities and does not establish better forecasts. |
+| Primary model-selection score | Macro scaled WIS, averaged equally over horizons | Makes probabilistic comparison possible across NB and quantile models. Also report unscaled scores. |
+| Baseline fairness | Same origins, information, masks, targets, covariates, evaluation; comparable parameter and tuning budgets | Parameter matching alone is insufficient. |
+| Test protocol | Locked final 24 target months; separate tuning and alarm-calibration periods | No random row split or test-based model selection. |
+| Implementation | Pure PyTorch, float32 first | CPU/Colab portability and a readable numerical reference take precedence over custom kernels. |
+
+## 3. Data contract and forecast clock
+
+### Required and optional fields
+
+Required: stable `region_id`, monthly `date`, and `cases`. Cases are reported incident counts for a documented reporting interval. Optional fields include publication timestamps/vintages, population, province, coordinates, rainfall, minimum/maximum temperature, dry-day count, elevation, and density.
+
+Use a configurable column map. Do not presume that previous dataset names or row counts describe the file eventually supplied.
+
+Validate uniqueness of region/month, integer nonnegative cases, calendar frequency, plausible denominators, administrative boundary consistency, and reporting-definition changes. Keep genuine zeros. Reindex missing months explicitly. Duplicates are an error unless metadata establishes that summing distinct components is correct. Negative revisions and fractional remapped counts require a documented data policy; do not silently clip or round them to satisfy NB.
+
+Do not combine inconsistent historical ADM2 units simply because the modern code matches. Use an audited historical-to-stable-geography mapping, or restrict the affected series. If aggregates must be redistributed, record that targets are reconstructed and reconsider the count likelihood where fractional values result.
+
+### Issue date and reporting delay
+
+Let `t` be the issue month, with an explicit issue timestamp, defaulting to month-end in the retrospective simulator. Inputs cover calendar months `t−23,...,t`; target horizon `h` means month `t+h`.
+
+For each feature record, require `available_at <= issue_timestamp`. A revised value replaces an older value only if that revision was already published. Climate obeys the same rule. Future calendar values are known; future observed weather is not.
+
+Recent months whose case counts are not yet published remain in the input calendar with missing-value and age indicators. Do not shift the target clock back to the last reported case month. Thus, with a one-month reporting delay at the end of June, the latest case input may be May, but h1 still forecasts July. Forecasting the unreported June count would be a distinct nowcasting task.
+
+If publication/vintage data are unavailable, run explicitly labeled **retrospective final-data** benchmarks with assumed case delays `d ∈ {0,1,2}` months. The d=0 benchmark assumes immediate availability; d=1 and d=2 are sensitivity assumptions, not measured delays. Applying a lag to a revised final dataset does not recreate historical data vintages.
+
+At every model fitting cutoff, exclude target labels not yet available under that run's release policy. Historical training targets may legitimately occur after their sample's forecast origin, but must be available by the fitting cutoff. Freeze and record the evaluation truth snapshot separately.
+
+### Missing values and eligibility
+
+- Use complete calendar grids. Missing observations are not zero cases.
+- Transform then impute numeric input features with training-fitted medians; include observation indicators. No backward filling or interpolation using future observations.
+- Include time since the most recent published case observation, capped at the lookback and divided by the lookback.
+- A primary 24-month window needs at least 12 genuinely observed, available case months. For lookback sensitivity runs use `ceil(L/2)`; report excluded windows and districts. This is an engineering inclusion rule, not a clinical threshold.
+- Do not impute targets. Mask unavailable targets and exclude them before likelihood operations. Multiplying a NaN likelihood by zero is not sufficient.
+- All calendar steps are real steps, including those with missing observations. Process their known calendar and missingness features. Read the representation at issue month `t`, rather than silently using the last nonmissing case month.
+- Fit scalers, vocabularies, count scales, and threshold tables only from the permitted training partition. Freeze them for evaluation.
+
+## 4. Features and spatial inputs
+
+### Local input features
+
+The compact core contains `log1p(cases)`, `log1p(cases/s_r)`, case-observation indicator, case-observation age, and month sine/cosine. Here `s_r = max(1, mean training cases for district r)` uses observed training targets only. It is a fixed fitted preprocessor, never a statistic recomputed from test outcomes.
+
+Add observed rainfall, minimum/maximum temperature, and dry days when provided, each with its availability mask. Add log population and its missingness indicator when origin-known population is available. Static metadata uses training-fitted scaling. Forward-carrying a published annual population estimate is permitted; interpolating between estimates whose later value was unpublished is not.
+
+Use the monthly sequence itself to represent lags. Do not import a large table of precomputed lags, rolling means, or outbreak flags from a previous experiment. No seasonal residual/climatology feature is needed in the default model. This avoids another fitted feature whose chronological meaning must be audited.
+
+Use an 8-dimensional district embedding and a 4-dimensional province embedding if province is provided. Fuse these with any supplied static numeric metadata through one projection to width 64, added to the input projection at each timestep. All models in a comparison get the same regional information. Map missing/unknown IDs to explicit unknown categories.
+
+District embeddings support the main seen-district forecasting task. They do not establish unseen-district generalization. A transfer experiment must train an appropriate metadata-only or deliberately unknown-ID-trained variant.
+
+### Fixed spatial summary
+
+Default `W`: symmetric shared-border adjacency on the audited stable geography, no self-loops, row normalized. Do not infer it from correlations involving evaluation outcomes. Islands or isolated nodes receive an unavailable-neighbor flag; do not silently connect them to arbitrary districts.
+
+For each historical month u in a forecast issued at t, let A_j(u;t) indicate that the neighbor case count and a valid population denominator are available at issue t. Define:
+
+\[
+c_r(u;t)=\sum_j W_{rj}A_j(u;t),\qquad
+n_r(u;t)=\frac{\sum_jW_{rj}A_j(u;t)\,10^5y_{j,u}/P_{j,u}}{c_r(u;t)}.
+\]
+
+Use `log1p(n_r)`, coverage `c_r`, and an aggregate-available indicator. If coverage is below 0.5, mask the aggregate instead of treating it as a reliable full-neighborhood observation. This is a prespecified engineering default. No-neighbor rows have coverage zero and unavailable aggregate.
+
+Neighbors can contribute same-period historical observations only when those observations were published by the forecast issue date. No target-month neighboring cases are allowed. The aggregation's population values must also have been available. This is a neighborhood incidence summary, not evidence of actual person-to-person or vector-mediated transmission.
+
+If borders are absent but audited coordinates exist, a predeclared five-nearest-neighbor graph is a separate named sensitivity run. If population is unreliable, disable the primary incidence-based spatial variant rather than substituting raw counts without changing the model label. The nonspatial architecture remains fully usable.
+
+## 5. Exact neural architecture
+
+### Tensor contract
+
+| Quantity | Shape |
+|---|---|
+| Dynamic input, including masks | `[B,24,F]` |
+| Static fields / categorical IDs | `[B,S]` plus ID vectors |
+| Input representation | `[B,24,64]` |
+| q, k, v per block | `[B,24,2,32]` |
+| Alpha per block | `[B,24,2,32]` |
+| Beta per block | `[B,24,2]` |
+| Recurrent state per block | `[B,2,32,32]`, value-first |
+| Final representation | `[B,64]` |
+| Future month sine/cosine | `[B,3,2]` |
+| Mean and size outputs | Each `[B,3]` |
+| Targets and validity mask | Each `[B,3]` |
+
+Input projection: `Linear(F,64) + static_projection`, followed by dropout 0.10. Use two identical-structure blocks with independent learned parameters and independent zero-initialized states. Finish with RMSNorm and select the issue-month token.
+
+### One block
+
+1. Apply pre-RMSNorm to the 64-dimensional token sequence.
+2. Obtain q, k, v through separate 64→64 linear projections, separate depthwise causal convolutions of width 3, and SiLU. Left-pad by two; never use symmetric padding. Normalize q and k per head using L2 normalization with epsilon `1e-6`. Values are not L2 normalized.
+3. Produce decay logits using a low-rank linear projection 64→16→64. Produce beta logits using 64→2.
+4. Run the value-first recurrence below in float32. Use query scale 1.0 explicitly.
+5. Apply head-wise RMSNorm to the recurrent output, multiply by a sigmoid output gate from another 64→16→64 projection, concatenate heads, and project 64→64.
+6. Add the residual with dropout 0.10.
+7. Apply pre-RMSNorm, then FFN 64→128→64 with SiLU and dropout, and add its residual.
+
+RMSNorm epsilon is `1e-5`. Do not apply dropout inside the recurrent state update. The convolution, output gate, and normalizations are part of the specified model; removing them produces an explicit ablation.
+
+### Decay and update
+
+For projected decay logits a and beta logits b:
+
+\[
+g=\operatorname{clamp}(-\operatorname{softplus}(a),-10,-10^{-4}),\quad
+\alpha=\exp(g),\quad\beta=\operatorname{sigmoid}(b).
+\]
+
+Initialize decay biases so `softplus(a) ≈ 1/12`, with small random gate weights, giving approximately `alpha=exp(−1/12)` at initialization. Initialize beta near 0.5. This is a numerical initialization intended to avoid immediate forgetting, **not** a mosquito or immunity lifetime assumption. Do not impose this timescale throughout training.
+
+For each month and head:
+
+\[
+D_t=S_{t-1}\operatorname{Diag}(\alpha_t),\qquad
+e_t=v_t-D_tk_t,\qquad
+S_t=D_t+\beta_te_tk_t^\top,\qquad
+o_t=S_tq_t.
+\]
+
+The equivalent old-state operator is `S_(t−1) Diag(alpha) (I−beta kkᵀ)`. Decay and key-directed erasure generally do not commute. The handoff's decay-first formula is correct under its value-first orientation. This agrees with the transposed KDA recurrence in the original paper [1].
+
+The gate bounds, smaller dimensions, chosen query scaling, convolution width, FFN, and head are our implementation choices. This is a **KDA-inspired forecasting module**, not a promise of bit-for-bit equivalence to the entire official KDA layer. A later optimized operator must match these actual inputs and conventions, including query scale, activation placement, and state orientation [2].
+
+### Readout
+
+For each h=1,2,3, concatenate the final 64-dimensional representation and the two known calendar features for target month t+h. Pass through that horizon's separate `Linear(66,32) → SiLU → Dropout(0.10) → Linear(32,2)` head, yielding `a_h,b_h`.
+
+\[
+\mu_{r,t,h}=10^{-6}+s_r\operatorname{softplus}(a_h),\qquad
+\kappa_{r,t,h}=10^{-4}+\operatorname{softplus}(b_h).
+\]
+
+Initialize mean-output bias near `inverse_softplus(1)` and size-output bias near `inverse_softplus(5)`, with small final-layer weights. Predictions remain unbounded above. The mean's scale factor helps optimization across differently sized districts; targets remain original counts. It does not reweight the loss or guarantee balanced errors.
+
+State is reset at the beginning of every window, during both training and inference. No state is passed from one district or shuffled window to another. Stateful streaming inference is not equivalent to repeatedly resetting on 24-month windows and is excluded from this version.
+
+One block's state has 2×32×32 = 2,048 float32 values, or 8 KiB per sample; two blocks have 16 KiB. This excludes activations, parameters, gradients, and optimizer state. Ordinary backpropagation retains time-dependent intermediates; constant recurrent inference memory is not a claim of constant training memory. A 24-month Python recurrence need not be faster than a small Transformer.
+
+## 6. Forecast distribution, loss, and outbreak probabilities
+
+### Count likelihood
+
+Use NB2 parameterization:
+
+\[
+Y\sim\operatorname{NB}(\mu,\kappa),\qquad
+\operatorname{Var}(Y)=\mu+\mu^2/\kappa.
+\]
+
+The log probability is:
+
+\[
+\log p(y)=\log\Gamma(y+\kappa)-\log\Gamma(\kappa)-\log\Gamma(y+1)
++\kappa[\log\kappa-\log(\kappa+\mu)]
++y[\log\mu-\log(\kappa+\mu)].
+\]
+
+Compute the masked NLL after selecting valid target entries. Use float32 at minimum; use float64 diagnostic calculations for extreme-count checks. Reduce within each district/horizon over eligible origins, then equally across represented districts and horizons. Implement training sampling/reweighting to match this objective: sample uniformly over eligible district–horizon pairs and then their valid origins, or use equivalent inverse-count weights. Do not silently let districts with longer histories receive more total objective weight.
+
+For SciPy evaluation use `n=kappa`, `p=kappa/(kappa+mu)` [4]. If using PyTorch's distribution rather than the explicit formula, its probability convention differs: the compatible logit is `log(mu)−log(kappa)`; test against the explicit formula and SciPy, not parameter-name intuition.
+
+Use the NB mean for RMSE, signed count bias, and expected totals; use the NB median for MAE. Report both if comparing historical mean-based MAE results. Neither point summary is the other, and a high quantile is not a superior estimate of the conditional mean.
+
+### Exact research event rule
+
+Compute from each fitting fold's observed training outcomes only. Require at least 36 observed training months spanning at least three years to evaluate district-specific alarm labels; otherwise report count forecasts and mark alarm evaluation ineligible.
+
+For district r and target calendar month m:
+
+1. Pool training observations from m−1, m, m+1, wrapping across December/January; each actual month enters the pool once.
+2. Compute the linear-interpolated empirical 90th percentile `Q_season`, the district's all-month 90th percentile `Q_all`, and seasonal sample count n.
+3. Shrink the seasonal threshold: `q_rm = w Q_season + (1−w) Q_all`, with `w=n/(n+24)`. If the seasonal pool is empty use `Q_all`.
+4. Set the first alarm-eligible integer count `C_rm = max(5, floor(q_rm)+1)`.
+5. Define the observed event as `b=1{y >= C_rm}`.
+
+The shrinkage strength 24, percentile 0.90, and five-case floor are declared benchmark choices. They are not estimated Indonesian intervention thresholds. Predeclare sensitivity checks for percentiles 0.85/0.95 and floors 1/10; do not select the best-looking test definition. Missing targets have no event label. Districts with no positive events have undefined recall/AP, not zero recall; retain them in false-alert and Brier summaries and report eligible district counts.
+
+For the default model:
+
+\[
+p_{r,t,h}^{event}=P(Y_{r,t+h}\ge C_{r,\operatorname{month}(t+h)})
+=\operatorname{NB.sf}(C-1;\kappa,\kappa/(\kappa+\mu)).
+\]
+
+Use the survival function for stable tail evaluation. Count forecasts, intervals, and alarm probabilities then refer to one distribution. Numerical coherence does **not** guarantee empirical calibration.
+
+Three marginal NB heads do not specify a joint three-month distribution. Do not calculate `P(any outbreak in next 3 months)=1−product(1−p_h)` without an additional dependence assumption. Nor may independent marginal draws be presented as validated epidemic trajectories or summed to obtain national uncertainty intervals. Expected counts can be summed; calibrated aggregate uncertainty requires a dependence model or a separate aggregate forecast.
+
+### Why no auxiliary outbreak loss by default
+
+NB NLL is a distributional objective, not an automatic peak-recovery mechanism. The model can still underpredict some peaks, or widen dispersion excessively. Outbreak sensitivity must be demonstrated at controlled false-alert rates alongside interval width and calibration.
+
+A separate BCE classifier is excluded from the primary architecture because it can produce alarm probabilities inconsistent with NB tails. An explicitly labeled NB+BCE ablation is permitted with `lambda_event` chosen from `{0.1,0.3}` on tuning data, unweighted BCE, and separate reporting of classifier probabilities and NB tails. Run the same auxiliary objective on GRU as a control. It is not allowed to replace the main alarm probability silently.
+
+If a future experiment adds a differentiable BCE on the **NB-derived** tail itself, it remains distributionally coherent, but requires a stable differentiable tail implementation and gradient checks; SciPy survival functions cannot be inserted into a PyTorch training graph. Focal loss, positive-class weighting, and outbreak oversampling are not default choices because they change the target/risk calibration unless explicitly corrected and assessed.
+
+Use a separate noncrossing/rearranged quantile-head ablation if NB tail calibration is inadequate. Zero inflation or a hurdle model is added only after comparing observed and predicted zero frequencies and calibration; many zero counts alone do not prove a separate zero-generating process.
+
+## 7. Training and chronological evaluation
+
+### Default optimization
+
+| Setting | Value |
+|---|---|
+| Optimizer | AdamW |
+| Learning rate | 0.001 |
+| Weight decay | 0.0001 on weight matrices; no decay on normalization/gate biases |
+| Batch size | 256, reduce for available memory |
+| Precision | Float32 throughout initially |
+| Gradient clipping | Global norm 1.0 |
+| Maximum epochs | 100 |
+| Early stopping | 12 validation evaluations without improvement in macro scaled WIS; evaluate each epoch |
+| Seeds for reported neural results | 17, 42, 2026 |
+| Initial tuning budget | Eight configurations per neural family/feature condition, same selection rule |
+
+Primary tuning grid: layers `{1,2}` × learning rate `{0.0003,0.001}` × dropout `{0.05,0.10}`; other settings fixed. The nominated starting model is two layers, 0.001, 0.10. This fixes an implementation while allowing validation to select within a declared small budget. Lookback and specialized extensions are separate sensitivity experiments, not an unbounded search. Log actual runtime, trainable parameter counts, hardware, package versions, and failed configurations.
+
+### Locked split rule
+
+Determine the latest audited evaluation target month T from the actual dataset; do not infer it from a file creation date or invent a historical year. For the approximately 20-year dataset described in the handoff:
+
+- Model fitting targets: through T−48, further restricted by label availability at the fitting cutoff.
+- Hyperparameter/early-stop validation targets: T−47 through T−36 (12 months).
+- Alarm operating-threshold calibration targets: T−35 through T−24 (12 months).
+- Final locked test targets: T−23 through T (24 months).
+
+Use at least three earlier expanding-training, 12-month rolling validation blocks when budget permits to assess whether model ranking is stable across seasons. They remain entirely before the alarm-calibration and test periods. If data coverage cannot support these rules, emit a changed-protocol record rather than silently shrinking the holdouts.
+
+Assign losses and scores by **target date for each horizon**. A boundary-crossing window may have only some horizons eligible for a partition; mask other heads. Historical inputs may overlap across partitions. Evaluation origins must be at or after the model fitting cutoff, and every feature must satisfy that origin's availability policy. No supervised training target can cross into a later partition.
+
+After selecting the model, do not refit on alarm-calibration data or adjust parameters during the locked test in this protocol. At successive test issues, ingest newly available observations as inputs while weights and preprocessing remain fixed. Any later periodic-refit deployment experiment has its own prespecified schedule and release-aware refitting rules.
+
+### Primary scores
+
+Export quantiles `{0.025,0.10,0.25,0.50,0.75,0.90,0.975}`, yielding central 50%, 80%, and 95% intervals. WIS combines their widths and miss penalties with median error; it is suitable for comparing distributional and quantile forecasts [5].
+
+With alpha values `{0.50,0.20,0.05}`, interval score is
+
+\[
+IS_\alpha=(u-l)+\tfrac2\alpha(l-y)1(y<l)+\tfrac2\alpha(y-u)1(y>u),
+\]
+
+and
+
+\[
+WIS=\frac{0.5|y-m|+\sum_\alpha(\alpha/2)IS_\alpha}{3.5}.
+\]
+
+The primary selection score is the equal-horizon, equal-district mean of `WIS/s_r`, averaged over each district's valid origins. Weights/scales are fixed from training, not outcomes being scored. This is explicitly **scaled WIS**, not unmodified WIS. Also report raw WIS, raw MAE/RMSE, NB NLL where defined, count bias, interval coverage/width, discrete randomized PIT diagnostics with fixed diagnostic seed, and performance by incidence/population/reporting-change strata.
+
+Micro means weight eligible forecast observations equally. Population-weighted or case-burden summaries, if desired, are separately labeled; do not call all three the same micro metric. R² is a secondary descriptive metric, not the main decision criterion. Historical R²≈0.79 is not a comparable benchmark unless rebuilt on identical dates, information, targets, and masks.
+
+### Alarm operating point and episodes
+
+For each horizon separately, select one global probability cutoff on the alarm-calibration period. Maximize sensitivity subject to a pooled budget of at most **one false target-month alarm per observed district-year**; break ties toward the higher cutoff. Include a no-alert option. The denominator is eligible district-months divided by 12. This controls an average calibration-period budget, not every district's rate or a guaranteed future rate.
+
+Primary early-warning endpoint is h1 event sensitivity at that frozen cutoff, with achieved test false-alarm rate reported beside it. Report h2/h3 separately, plus Brier score, reliability plots, average precision, and precision/recall. Do not combine three horizon-specific alert streams and claim the same one-alert budget.
+
+For secondary episode analysis, define an episode as a maximal run of consecutive above-threshold months. Missing months break/censor episode boundaries; episodes touching missing data or the evaluation boundary are excluded from onset/lead-time metrics. Match only forecasts targeting the episode's first month, issued 1–3 months earlier. The earliest successful such issuance supplies lead time; one episode is counted once. Alerts targeting later months describe continuation, not advance detection of onset.
+
+For peak timing/height, evaluate the maximum of the three predicted **means** against the maximum of the same three observed target months at a fixed origin, using earliest-month tie breaking. This is a deterministic three-month-window metric, not a posterior distribution of epidemic peaks. Avoid selecting the most flattering forecast origin after seeing an episode.
+
+Use paired resampling with common calendar blocks across the whole regional panel; do not independently bootstrap overlapping rows. A 12-month block analysis respects annual structure but is weak with only two final test years. Report that limitation and use earlier rolling-origin results for context, not as additional independent final test observations. Regional/province resampling is an additional robustness analysis, not a cure for shared temporal shocks.
+
+## 8. Baselines and ablations that identify the contribution
+
+| Experiment family | Spatial input | Objective / output | Purpose |
+|---|---|---|---|
+| Last observation and seasonal naive | None | Point forecasts; empirical training residual intervals | Sanity checks and seasonal persistence |
+| LightGBM | Off and on | Poisson mean; separate quantile forecasts | Strong tabular count and uncertainty baselines |
+| GRU | Off and on | Same NB head/loss | Compact conventional recurrence |
+| Causal Transformer | Off and on | Same NB head/loss | Attention comparison |
+| Scalar-decay delta model | Off and on | Same NB head/loss | Isolates channel-wise decay |
+| KDA-inspired encoder | Off and on | Same NB head/loss | Proposed backbone and spatial contribution |
+| KDA and GRU with auxiliary event head | Same matched inputs | NB+BCE, separately labeled risks | Optional objective control |
+| KDA without short convolution | Same matched inputs | NB | Distinguishes local convolution from memory contribution |
+
+Scalar decay is required for a claim about **channel-wise** forgetting. A Transformer-only comparison cannot establish that mechanism. All backbone/spatial comparisons use the same count head, output scaling, static information, training targets, and masks. Match neural parameter counts within approximately 15% when practical by adjusting baseline widths; disclose remaining differences and compute. Give the Transformer explicit positional information and a causal mask. Do not cripple it by omitting order information.
+
+Flatten the full permitted history, masks, static inputs, and target calendar for LightGBM, with identical feature availability. Train one model per horizon. Use Poisson means for RMSE/bias; train the seven quantile levels for WIS/median MAE and monotonically rearrange crossed quantiles, clipping only negative count quantiles to zero. Report crossings before correction. Do not pretend that a Poisson objective alone supplies calibrated NB uncertainty.
+
+For a tree alarm baseline, fit an NB size parameter per horizon from chronological out-of-fold **training** mean predictions, retaining the Poisson mean model; evaluate that distribution's tails. This is a restricted dispersion baseline, so keep the separate quantile-tree WIS comparison as well. NLL is undefined for a quantile-only forecast and should be shown as unavailable, not replaced with an invented likelihood.
+
+Seasonal naive uses `y_(t+h−12)` only if available by issue t, with a declared fallback to the training seasonal median if missing. Its empirical uncertainty uses seasonal residuals from permitted training history only. Label these intervals as empirical; no fitted NB likelihood is assumed.
+
+### Sample-efficiency experiment
+
+Use the most recent 25%, 50%, 75%, and 100% of the fitting era, keeping tuning, calibration, and test target months fixed. Refit all feature preprocessors, count scales, category vocabularies, model parameters, and training-dependent thresholds at each fraction. Entire historical input windows must lie inside that fraction; otherwise the short-history condition has covertly received older data. Log actual eligible region-months and windows, not just percentages or total case counts.
+
+Primary learning curves use count/probability forecast scores. Changing the training fraction also changes fitted event thresholds, so alarm curves under these labels are not comparisons on an identical event definition. Either label that limitation explicitly, or use a separately specified common reference era excluded from every fitting condition and disclose that extra information. Do not borrow thresholds from the full fitting era while calling the smallest fraction a complete low-data experiment.
+
+Conclude an architectural benefit only when the KDA comparison improves distribution scores and useful alarm behavior against input-matched baselines across seeds/folds. A spatial gain is a feature gain until it exceeds the gains seen with the same features in other backbones. A scalar-versus-channel result isolates granularity more directly. If GRU or LightGBM wins, retain that result rather than repeatedly modifying the final-test model.
+
+## 9. Deferred choices and their answers
+
+**Biological decay:** off. Monthly latent retention is not identified with mosquito lifespan, incubation, susceptible depletion, or immunity. Broad multiscale initialization may be tested as an optimization prior. A biological regularizer needs external justification of timescales and units and an unconstrained control.
+
+**Extra climate/spatial beta conditioning:** unnecessary in the primary design, because the standard gate already sees the token containing those covariates. A claim about special conditioning needs a distinct architecture and a gate-input-restricted control. Adding the same variables twice is not automatically a new mechanism.
+
+**Error-conditioned beta:** off. Latent association error is not epidemiological forecast error. Any feedback gate needs independent numerical and forecasting evaluation.
+
+**Independent erase/write parameters:** off. This mechanism has relevant prior work, including Gated DeltaNet-2 [6]; it is not automatically original to Epi-KD.
+
+**GNN, attention across all districts, mobility:** not required. Fixed geography provides a testable first spatial feature. Mobility is used only if actually available at the issue date. It is not interchangeable with shared borders.
+
+**Multi-pathogen learning:** deferred. It needs aligned source metadata, disease-specific targets/adapters/heads, and explicit negative-transfer evaluation. A disease label alone does not reconcile surveillance or biology.
+
+**Population-offset head:** a useful sensitivity model, `mu=(P/100000)*softplus(rate_logit)`, with a raw count NB likelihood. This is a modeling assumption about exposure scaling and requires trusted population forecasts/estimates. It is not silently enabled when population is missing.
+
+**Cold-start districts:** separate experiment using held-out districts, metadata, and appropriately trained unknown-ID handling. Distinguish a new district with observed history from a district with no history at all. Exclude held-out district outcomes from all training losses and outcome-derived neighbor training features for an inductive test; permitting their history in training-neighbor features is transductive and must be labeled. At inference, pre-issue neighbor/history access can be allowed if declared.
+
+**Calibration failure:** assess zero frequencies, upper-tail exceedance, widths, and discrete PIT. Distributional recalibration or a different likelihood must be fitted/selected before the locked test. Do not recalibrate only the alarm probability and then describe it as the original NB tail.
+
+**Compute:** use standard PyTorch first. Current FlashKDA documentation requires SM90+, CUDA 12.9+, and K=V=128; it is not the backend for the proposed small T4 model [3]. Other FLA routes need actual device/version testing, not an assumption of portability.
+
+**Novelty:** the defensible candidate contribution is an empirically supported adaptation and evaluation in district dengue forecasting. KDA, global parameter sharing, NB likelihoods, geographic features, and outbreak objectives are not individually new. This source check is not a systematic novelty review and does not support a “first ever” claim.
+
+## 10. Notebook build contract
+
+The requested next implementation is one self-contained `EpiKD_Experiment.ipynb`; this architecture record does not claim that notebook has already been built. Organize it into these cell groups:
+
+| Group | Contents and required output |
+|---|---|
+| 00 | Design, configuration, seed/device/version logging; synthetic versus real-data mode |
+| 01 | Minimal dependency check; CPU/CUDA selection; no mandatory custom kernels |
+| 02 | Data loader and schema/duplicate/boundary/reporting audit |
+| 03 | Availability/vintage policy and illustrative issue-to-target mapping |
+| 04 | Locked target-date splits, fitting cutoffs, inclusion/coverage report |
+| 05 | Training-only transforms, count scales, optional fixed adjacency |
+| 06 | As-of feature builder, windows, masks, timestamps |
+| 07 | Training-derived research event thresholds and label coverage |
+| 08 | Naive/tree baselines and common probabilistic metric functions |
+| 09 | KDA recurrence, scalar-decay control, and mathematical tests |
+| 10 | Encoder, NB readout, matched GRU/Transformer factories, parameter counts |
+| 11 | Stable loss, region/horizon balancing, optimizer, training/early stopping |
+| 12 | Rolling validation and finite declared tuning grid |
+| 13 | Ablation and low-data runners; resource report |
+| 14 | Frozen probability cutoffs, calibration and episode diagnostics |
+| 15 | Locked final test, error analysis, export, reload reproduction |
+
+Function interfaces:
+
+```python
+load_and_validate_data(path, column_map, data_policy) -> ValidatedPanel
+make_time_splits(panel, evaluation_end, release_policy) -> SplitSpec
+fit_preprocessor(training_panel, cfg) -> FrozenPreprocessor
+build_history_as_of(panel, region_ids, issue_time, preprocess, adjacency) -> HistoryBatch
+make_windows(panel, split_spec, preprocess, cfg) -> DatasetBundle
+fit_event_thresholds(training_panel, cfg) -> ThresholdStore
+kda_step(S, q, k, v, alpha, beta) -> (output, new_state, latent_error)
+EpiKD.forward(x, static, future_calendar, count_scale) -> {mu, kappa}
+negative_binomial_nll(y, mu, kappa, target_mask, weights) -> Tensor
+distribution_summary(mu, kappa, count_thresholds) -> ForecastSummary
+fit_alarm_cutoffs(calibration_predictions, budget) -> CutoffStore
+evaluate_forecasts(predictions, truth, thresholds, cutoffs, cfg) -> Report
+run_experiments(configs, data_bundle) -> ExperimentTable
+```
+
+Each output forecast row must carry region, issue timestamp, target month, horizon, mean, size, seven quantiles, event threshold, event probability, optional frozen alert, source-availability mode, and model/run ID. Include truth only in evaluation exports, not operational model inputs.
+
+Synthetic fallback must generate independent regional series with seasonality, varying scales, overdispersion, sporadic shocks, missing reports, and configurable publication delays. Its role is to exercise data contracts and code paths. Do not construct it exclusively from the same KDA recurrence and present the resulting advantage as epidemiological evidence. If the user supplies a path that is invalid, error clearly; do not silently replace it with synthetic data.
+
+## 11. Required correctness checks and saved outputs
+
+1. Verify all tensor shapes and separate states for each block/sample.
+2. Check no-update and pure-decay limits, and exact key overwrite for beta=1 with a unit key.
+3. Compare the update with its expanded matrix expression. Use at least two key dimensions, unequal channel decays, and a multi-component key to distinguish noncommuting order errors.
+4. Check finite forward/backward and gradients through projections, gates, input layers, and heads; do not detach recurrent state.
+5. Test causal convolution with future-token perturbation; verify no cross-window memory when batch order changes in evaluation mode.
+6. Verify h1 is the next issue-relative calendar month, including delayed-report examples and year boundaries.
+7. Perturb all records unavailable at a fixed issue, including other districts and climate. With fitted preprocessing fixed, that issue's features and predictions must be unchanged.
+8. Separately perturb validation/test values before fitting preprocessing; training scales/thresholds/vocabularies must be unchanged. Do not confuse this with requiring a training-fitted scaler to be unchanged after its own training data change.
+9. Test NB log probability against an independent library for zero, small, and large counts; verify positivity, scale factor, and the `Y>=C` versus `sf(C−1)` convention.
+10. Test masking before numerical operations and the exact region/horizon loss denominators, including all-missing subsets.
+11. Verify ordered quantiles, interval-score calculations, event labels at threshold equality, and observed-month denominators for false alerts.
+12. Verify train targets never cross cutoffs, and fitting excludes unpublished labels; evaluation origins cannot predate the model fit.
+13. Verify missing neighbors, islands, all-zero districts, unavailable population, unknown IDs, boundary months, and missing episode boundaries.
+14. Save/reload model and preprocessors and reproduce a fixed-origin prediction to tolerance.
+15. For any future optimized backend, compare outputs, final states, and gradients with the reference at matched conventions. A forward-only kernel is insufficient for claiming training support.
+
+Save config, data hashes/provenance, release assumptions, split manifest, fitted preprocessors, scales/vocabularies, geographic weights, threshold/cutoff tables, feature order, package versions, seeds, selected weights, learning curves, per-origin forecasts, per-region/horizon scores, ablation results, and diagnostic plots. Record the truth snapshot and exclusions.
+
+**Verification performed for this design record:** numerical NumPy/SciPy checks of recurrence expansion, exact unit-key overwrite, an anisotropic ordering counterexample, NB log probability, and inclusive event-tail indexing. No neural training, PyTorch gradient tests, real-data leakage audit, runtime benchmark, or performance evaluation has been completed. PyTorch was not installed in the review environment; the architecture does not imply tested package compatibility.
+
+## 12. Claims the final study may and may not make
+
+Established mechanics: the proposed recurrence edits a finite key/value state with channel-wise decay. Shared training uses information across regions through common parameters. A fitted NB distribution supplies coherent count quantiles and marginal threshold exceedance probabilities.
+
+Empirical hypotheses: better low-data forecasting; improved peak/early-warning skill; useful spatial transfer; improved retention from channel-wise gates. These require the controlled experiments above.
+
+Unsupported without evidence: guaranteed sample efficiency, automatic outbreak detection, mechanistically identified mosquito/incubation channels, calibrated uncertainty by construction, valid three-month joint risk from three marginals, superiority to the user's previous ensemble, or a first-in-literature novelty claim.
+
+The final research question is: **Does channel-wise delta memory add predictive value beyond conventional recurrent/attention models and strong trees when surveillance availability, spatial information, likelihood, model size, and evaluation are controlled?**
+
+## References checked
+
+1. [Kimi Linear: An Expressive, Efficient Attention Architecture](https://arxiv.org/html/2510.26692v1). Primary recurrence and neural components. Our dimensions and forecasting design are adaptations.
+2. [Flash Linear Attention: KDA layer source](https://github.com/fla-org/flash-linear-attention/blob/main/fla/layers/kda.py). Implementation conventions are version dependent; pin a commit if used for a later backend.
+3. [MoonshotAI FlashKDA](https://github.com/MoonshotAI/FlashKDA). Hardware/API restrictions checked 26 October 2026.
+4. [SciPy negative-binomial distribution documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.nbinom.html). NB mean/size mapping, survival function, and quantiles.
+5. [Bracher et al., Evaluating epidemic forecasts in an interval format](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008618), with [2022 correction](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1010592). WIS interpretation and evaluation basis.
+6. [Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention](https://arxiv.org/abs/2605.22791). Relevant prior work for a deferred extension.

@@ -1,0 +1,47 @@
+start=2026-10-27T23:00:41+07:00
+python=3.13.6 platform=Windows numpy=2.1.3 pandas=2.3.1
+torch=2.11.0+cu128 backend=CUDA hip=None device=cuda
+gpu_name=NVIDIA GeForce RTX 3050 Ti Laptop GPU gpu_memory_gb=4.3
+preset=pilot mode=real spatial=on source_mode=retrospective_final_assumed_delay_0
+dependency_check=pass
+rows=129528 regions=514 provinces=38
+date_min=2004-01-01 date_max=2024-12-01 months=252
+cases_observed=122074 cases_missing=7454 cases_zero=39905
+climate_cols=['rainfall', 'tmin', 'tmax', 'dry_days', 'oni'] static_geo_cols=['latitude', 'longitude', 'mean_mdpl'] population=True
+splits_fit=2004-01-01..2020-12-01 (case_delay=0m) val=2021-01-01..2021-12-01 alarm=2022-01-01..2022-12-01 test=2023-01-01..2024-12-01
+windows=111560 excluded_windows=4932 excluded_districts=0 features=19 static_features=9
+preprocessor_regions=514 provinces=38
+event_threshold_regions_eligible=514 ineligible=0
+synthetic_rows=768 regions=8 months=96
+splits_fit=2010-01-01..2013-12-01 (case_delay=1m) val=2014-01-01..2014-12-01 alarm=2015-01-01..2015-12-01 test=2016-01-01..2017-12-01
+windows=576 excluded_windows=0 excluded_districts=0 features=19 static_features=9
+preprocessor_regions=8 provinces=5
+event_threshold_regions_eligible=8 ineligible=0
+windows=576 excluded_windows=0 excluded_districts=0 features=19 static_features=9
+preprocessor_regions=8 provinces=5
+event_threshold_regions_eligible=8 ineligible=0
+alarm_cutoffs={1: 0.50000046}
+correctness_tests=pass (all 15 specification checks verified)
+model=kda seed=17 epoch=1 val_scaled_wis=0.4387
+model=kda seed=17 epoch=2 val_scaled_wis=0.3994
+model=kda seed=17 epoch=3 val_scaled_wis=0.3564
+model=kda seed=17 epoch=4 val_scaled_wis=0.3397
+model=kda seed=17 epoch=5 val_scaled_wis=0.3497
+model=kda seed=17 epoch=6 val_scaled_wis=0.3131
+model=kda seed=17 epoch=7 val_scaled_wis=0.3376
+model=kda seed=17 epoch=8 val_scaled_wis=0.3183
+model=kda seed=17 epoch=9 val_scaled_wis=0.3215
+model=kda seed=17 epoch=10 val_scaled_wis=0.3568
+model=kda seed=17 epoch=11 val_scaled_wis=0.3565
+model=kda seed=17 epoch=12 val_scaled_wis=0.3554
+alarm_cutoffs={1: 0.36040539450812986, 2: 0.26822558109009026, 3: 0.24731055735465748}
+scores_by_model_horizon:
+model  seed  horizon  n  wis_scaled   wis_raw  mae_median  rmse_mean  sensitivity_at_cutoff  false_per_district_year
+  kda    17        1 54    0.898739 10.491534   19.333333  50.034575               0.357143                 2.222222
+  kda    17        2 53    0.965745 11.918464   21.490566  46.931288               0.470588                 2.490566
+  kda    17        3 63    0.839484 11.077211   18.857143  41.295771               0.526316                 1.904762
+outputs_dir=/c/Users/widag/Documents/Meta/EpiKD/outputs_epikd_12epoch_20261027_230041 elapsed_sec=65.1
+end=2026-10-27T23:01:52+07:00
+elapsed_seconds=71
+exit_status=0
+output_dir=outputs_epikd_12epoch_20261027_230041

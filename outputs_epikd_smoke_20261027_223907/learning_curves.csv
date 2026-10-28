@@ -1,0 +1,2 @@
+model,seed,epoch,train_nll,val_scaled_wis,elapsed_sec
+kda,17,1,4.4340523183345795,0.43872083559438674,4.96
