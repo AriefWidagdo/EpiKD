@@ -1,0 +1,27 @@
+{
+  "type": "design",
+  "designSystems": [],
+  "primaryDesignSystem": null,
+  "assets": {
+    "VectorDock trap concept": {
+      "versions": [
+        {
+          "path": "index.html",
+          "createdAt": "2026-10-30T06:13:41.393Z",
+          "status": "needs-review"
+        }
+      ]
+    },
+    "VectorDock to EpiKD integration": {
+      "versions": [
+        {
+          "path": "EpiKD-integration.html",
+          "createdAt": "2026-10-30T07:32:21.987Z",
+          "status": "needs-review"
+        }
+      ]
+    }
+  },
+  "createdAt": "2026-10-30T06:13:41.394Z",
+  "updatedAt": "2026-10-30T07:32:22.060Z"
+}
