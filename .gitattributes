@@ -1,0 +1,3 @@
+# Preserve model payloads and their SHA256SUMS across Windows/Unix checkouts.
+outputs_epikd_tree_export/** -text
+*.pkl binary

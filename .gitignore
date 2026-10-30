@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 .DS_Store
 Thumbs.db
+
+# Live exporter status is local process state, not a model artifact.
+outputs_epikd_tree_export/progress.json

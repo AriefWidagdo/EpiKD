@@ -1,0 +1,9 @@
+{
+  "issue": "2024-06-30",
+  "region": "31.73",
+  "rows": 3,
+  "pickle_native_exact_match": true,
+  "reference_match_rtol": 1e-12,
+  "reference_match_atol": 1e-12,
+  "checksums_verified": 29
+}

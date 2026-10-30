@@ -1,0 +1,40 @@
+{
+  "reference_rows": 35364,
+  "reference_max_abs_errors": {
+    "y": 0.0,
+    "count_scale": 1.4210854715202004e-14,
+    "mu": 2.2737367544323206e-13,
+    "kappa": 0.0,
+    "event_threshold": 0.0,
+    "event_prob": 1.1102230246251565e-16,
+    "q0.025": 4.440892098500626e-16,
+    "q0.1": 7.105427357601002e-15,
+    "q0.25": 5.684341886080802e-14,
+    "q0.5": 5.684341886080802e-14,
+    "q0.75": 5.684341886080802e-14,
+    "q0.9": 1.1368683772161603e-13,
+    "q0.975": 2.2737367544323206e-13
+  },
+  "frozen_alerts_match": true,
+  "reload_checks": {
+    "pickle": {
+      "passed": true,
+      "max_abs_errors_mu_kappa_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "native": {
+      "passed": true,
+      "max_abs_errors_mu_kappa_quantiles": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "model_count": 24,
+  "reference_directory": "C:\\Users\\LENOVO\\Documents\\Meta\\EpiKD\\outputs_epikd_tree_wonder_cpu",
+  "elapsed_seconds": 563.7
+}
