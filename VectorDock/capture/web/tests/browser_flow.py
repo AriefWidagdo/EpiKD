@@ -371,6 +371,10 @@ async def main():
         await page.click(first_button)
         await page.wait_for_function("document.getElementById('statusBanner').dataset.state === 'saved-queued'")
         record("reload reopens a saved queued upload for a closed sample", await page.text_content("#statusSampleId") == f"#{selected_id}")
+        async with page.expect_response(lambda response: response.request.method == "POST" and response.url.endswith(f"/uploads/{first_upload['upload_id']}/poll"), timeout=12000) as poll:
+            pass  # the active status page sends the checked poll on its timer
+        poll_response = await poll.value
+        record("active status page checks the existing upload through the authorized poll route", poll_response.status == 200 and (await poll_response.json())["upload_id"] == first_upload["upload_id"])
         set_test_job(first_upload["upload_id"], "attention")
         await page.wait_for_function("document.getElementById('statusBanner').dataset.state === 'needs-attention'", timeout=10000)
         record("exhausted dispatch becomes visible supervisor attention", "supervisor" in (await page.text_content("#statusDetail")).lower())

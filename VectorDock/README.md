@@ -1,14 +1,15 @@
 # VectorDock
 
-VectorDock is a proposed adult-mosquito and egg-monitoring system for EpiKD.
-The selected first version uses manual traps, QR identification and phone photos.
-After photo confirmation, the proposed app uploads the image and requests a Modal counting job.
-
-This snapshot contains design specifications and fixed-camera reference drawings.
-It does not implement the phone app, upload API, sample registry or a retrained forecast model.
+VectorDock is an adult-mosquito and egg-monitoring prototype for EpiKD.
+The phone-first version uses manual traps, QR identification and phone photos.
+The capture app uploads a confirmed photo and requests a Modal counting job.
+The repository also contains fixed-camera reference drawings; the forecast model
+has not been retrained to use trap measurements.
 
 ## Design files
 
+- [Capture app and assistant handoff](capture/README.md): current workflow, hosted services and local checks.
+- [Local QR label maker](qr-labels/README.md): create and print container labels.
 - [Phone capture specification](PHONE_CAPTURE_SPEC.md): current workflow, QR/sample IDs, storage, job processing, review and acceptance checks.
 - [EpiKD integration specification](designs/trap-concept/EpiKD-integration.md): measurement features and forecast-model boundary.
 - [Fixed-camera trap drawing viewer](designs/trap-concept/index.html): reference assembly cutaway, side section and top view.

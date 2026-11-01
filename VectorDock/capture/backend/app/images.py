@@ -20,6 +20,8 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 JPEG_MAGIC = b"\xff\xd8\xff"
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 ALLOWED_PIL_FORMATS = {"JPEG", "PNG"}
+# The existing deployed ObjectCounter rejects inference payloads over 12 MiB.
+COUNTER_MAX_IMAGE_BYTES = 12 * 1024 * 1024
 
 
 @dataclass(frozen=True)
@@ -29,6 +31,7 @@ class InspectedImage:
     height: int
     sha256: str
     inference_bytes: bytes
+    inference_media_type: str  # image/png | image/jpeg
     inference_sha256: str
     exif_orientation: int | None
     transformations: list[dict] = field(default_factory=list)
@@ -38,6 +41,12 @@ class InspectedImage:
 class ImageLimits:
     max_bytes: int = 12 * 1024 * 1024
     max_pixels: int = 16_000_000
+    max_inference_bytes: int = COUNTER_MAX_IMAGE_BYTES
+
+
+def inference_storage_key(upload_id: str, inspected: InspectedImage) -> str:
+    suffix = "png" if inspected.inference_media_type == "image/png" else "jpg"
+    return f"uploads/{upload_id}/inference.{suffix}"
 
 
 def _fail(status_code: int, detail: str) -> HTTPException:
@@ -88,9 +97,35 @@ def inspect_image(data: bytes, limits: ImageLimits | None = None) -> InspectedIm
     else:
         transformations.append({"step": "exif_transpose", "applied": False})
     buffer = io.BytesIO()
-    rgb.save(buffer, format="PNG")
+    try:
+        rgb.save(buffer, format="PNG")
+    except (OSError, ValueError) as error:
+        raise _fail(400, "The photo could not be normalized for counting") from error
     inference_bytes = buffer.getvalue()
-    transformations.append({"step": "convert_rgb_png", "width": rgb.width, "height": rgb.height})
+    inference_media_type = "image/png"
+    if len(inference_bytes) <= limits.max_inference_bytes:
+        transformations.append({"step": "convert_rgb_png", "width": rgb.width, "height": rgb.height})
+    else:
+        # A small phone JPEG can expand past the counter's 12 MiB limit as a
+        # lossless PNG. Preserve the submitted original and explicitly record
+        # a high-quality RGB JPEG conversion if it keeps the input under cap.
+        # Never silently resize or submit an oversized payload to the GPU.
+        inference_media_type = "image/jpeg"
+        for quality in (95, 90, 85, 80):
+            buffer = io.BytesIO()
+            try:
+                rgb.save(buffer, format="JPEG", quality=quality, subsampling=0, optimize=False)
+            except (OSError, ValueError) as error:
+                raise _fail(400, "The photo could not be normalized for counting") from error
+            inference_bytes = buffer.getvalue()
+            if len(inference_bytes) <= limits.max_inference_bytes:
+                transformations.append({
+                    "step": "convert_rgb_jpeg", "width": rgb.width, "height": rgb.height,
+                    "quality": quality, "subsampling": 0, "lossy": True,
+                })
+                break
+        else:
+            raise _fail(413, "The normalized photo is too large for the counter. Use a smaller photo or crop it, keeping the QR and collection surface visible.")
 
     return InspectedImage(
         media_type=media_type,
@@ -98,6 +133,7 @@ def inspect_image(data: bytes, limits: ImageLimits | None = None) -> InspectedIm
         height=height,
         sha256=hashlib.sha256(data).hexdigest(),
         inference_bytes=inference_bytes,
+        inference_media_type=inference_media_type,
         inference_sha256=hashlib.sha256(inference_bytes).hexdigest(),
         exif_orientation=orientation,
         transformations=transformations,

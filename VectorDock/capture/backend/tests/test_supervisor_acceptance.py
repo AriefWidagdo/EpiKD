@@ -27,17 +27,24 @@ def test_modal_api_uses_the_same_configured_mounted_handle(tmp_path, monkeypatch
         def function(self, **kwargs): return lambda function: function
     class Volume:
         name = "test-custom-capture"
+        object_id = "vo-test-capture"
         commits = 0
+        reloads = 0
+        def hydrate(self): return self
         def commit(self): self.commits += 1
+        def reload(self): self.reloads += 1
     volume = Volume()
     requested = []
     def from_name(name, **kwargs):
-        requested.append(name)
-        assert kwargs == {"create_if_missing": False}
+        requested.append((name, kwargs))
         return volume
+    periods = []
+    def period(**kwargs):
+        periods.append(kwargs)
+        return object()
     sdk = SimpleNamespace(Image=Builder, App=App, Volume=SimpleNamespace(from_name=from_name),
                           Secret=SimpleNamespace(from_name=lambda name: object()),
-                          asgi_app=lambda: (lambda function: function), Period=lambda **kwargs: object())
+                          asgi_app=lambda: (lambda function: function), Period=period)
     for key, value in {
         "CAPTURE_ENV": "test", "DATABASE_URL": f"sqlite:///{tmp_path / 'api.sqlite3'}",
         "CAPTURE_STORAGE_BACKEND": "modal_volume", "CAPTURE_VOLUME_MOUNT": str(tmp_path),
@@ -49,11 +56,23 @@ def test_modal_api_uses_the_same_configured_mounted_handle(tmp_path, monkeypatch
     entry = importlib.import_module("app.modal_entry")
     try:
         application = entry.api()
-        assert requested == [volume.name]
+        assert requested == [
+            (volume.name, {"create_if_missing": False}),
+            (volume.name, {"environment_name": "main", "create_if_missing": False}),
+        ]
+        assert periods == [{"minutes": 30}]
         assert application.state.capture.storage.volume is volume
         application.state.capture.storage.save("uploads/test/original.png", b"test")
         assert volume.commits == 1
+        assert volume.reloads == 1
         assert TestClient(application).get("/api/health").status_code == 200
+        volume.name = ""  # observed in the real Modal container
+        assert entry._volume_storage(application.state.capture.settings).volume is volume
+        other = SimpleNamespace(object_id="vo-other")
+        other.hydrate = lambda: other
+        monkeypatch.setattr(sdk.Volume, "from_name", lambda *args, **kwargs: other)
+        with pytest.raises(ConfigError, match="volume ID differs"):
+            entry._volume_storage(application.state.capture.settings)
     finally:
         sys.modules.pop("app.modal_entry", None)
 

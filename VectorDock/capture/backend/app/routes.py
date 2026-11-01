@@ -15,7 +15,7 @@ from fastapi.responses import Response as BytesResponse
 from sqlalchemy.orm import Session
 
 from .deps import AppState, get_db, get_state, require_admin, require_user
-from .images import ImageLimits, inspect_image
+from .images import ImageLimits, inference_storage_key, inspect_image
 from .models import (
     AuditRecord,
     ImageRecord,
@@ -415,6 +415,11 @@ def submit_image(
 ) -> UploadOut:
     sample = _get_sample_or_404(db, sample_id)
     require_trap_access(db, auth, sample.trap_id)
+    if state.settings.is_production and not state.settings.modal_enabled:
+        raise HTTPException(
+            status_code=503,
+            detail="Photo upload is disabled until live counting is authorized. No photo was saved.",
+        )
     service.check_rate(db, f"upload:{auth.operator.id}", state.settings.upload_rate_per_minute)
     try:
         capture_time = datetime.fromisoformat(captured_at)
@@ -439,7 +444,7 @@ def submit_image(
     if created:
         try:
             state.storage.save(upload.storage_key, data)
-            state.storage.save(f"uploads/{upload.upload_id}/inference.png", inspected.inference_bytes)
+            state.storage.save(inference_storage_key(upload.upload_id, inspected), inspected.inference_bytes)
         except Exception as error:  # file write failed: explicit failure, no saved confirmation
             service.fail_upload(db, upload, f"file storage failed: {error}", actor_id=auth.operator.id)
             raise HTTPException(status_code=503, detail=f"file storage failed: {error}") from error
@@ -489,6 +494,40 @@ def get_upload(
     sample = _get_sample_or_404(db, upload.sample_id)
     require_trap_access(db, auth, sample.trap_id)
     image = db.query(ImageRecord).filter(ImageRecord.upload_id == upload.upload_id).one_or_none()
+    return _upload_out(db, request, upload, image)
+
+
+@router.post("/uploads/{upload_id}/poll", response_model=UploadOut)
+def poll_upload(
+    upload_id: str,
+    request: Request,
+    db: Session = Depends(get_db),
+    auth: AuthContext = Depends(require_user),
+    state: AppState = Depends(get_state),
+) -> UploadOut:
+    """Check an existing call, without submitting another inference job.
+
+    The phone uses this only while a user is looking at a pending upload.
+    Unattended recovery remains scheduled separately. A candidate result is
+    not an accepted measurement and creates no measurement revision.
+    """
+    upload = db.get(Upload, upload_id)
+    if upload is None:
+        raise HTTPException(status_code=404, detail="Unknown upload")
+    sample = _get_sample_or_404(db, upload.sample_id)
+    require_trap_access(db, auth, sample.trap_id)
+    service.check_rate(db, f"poll:{auth.operator.id}", 120)
+    image = db.query(ImageRecord).filter(ImageRecord.upload_id == upload_id).one_or_none()
+    job = db.query(ProcessingJob).filter(ProcessingJob.image_id == image.image_id).one_or_none() if image else None
+    if job is not None and job.state in {"queued", "running"} and job.modal_call_id and not job.needs_attention:
+        try:
+            service.poll_and_publish(db, state.storage, state.adapter, job, image, timeout_seconds=0)
+        except Exception:
+            db.rollback()
+            raise HTTPException(status_code=503, detail="Result check failed; the saved upload remains unchanged. Retry shortly.") from None
+        db.expire_all()
+        upload = db.get(Upload, upload_id)
+        image = db.query(ImageRecord).filter(ImageRecord.upload_id == upload_id).one_or_none()
     return _upload_out(db, request, upload, image)
 
 

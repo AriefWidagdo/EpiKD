@@ -1084,13 +1084,17 @@ function startPolling(uploadId) {
   if (state.pollTimer) {
     return; // one timer only; no duplicate submission or duplicate polling
   }
-  state.pollTimer = setInterval(async () => {
-    if (state.pollTimer === null || state.uploadId !== uploadId) {
-      stopPolling();
+  let inFlight = false;
+  const timer = setInterval(async () => {
+    if (state.pollTimer !== timer || state.uploadId !== uploadId) {
       return;
     }
+    if (inFlight) return;
+    inFlight = true;
     try {
-      const upload = await api.getUpload(uploadId);
+      // Check only the existing retained call. This never starts inference.
+      const upload = await api.pollUpload(uploadId);
+      if (state.pollTimer !== timer || state.uploadId !== uploadId) return;
       const derived = deriveUploadState(upload);
       // The banner is only rewritten on actual changes to avoid chatter.
       if (el("statusBanner").dataset.state !== derived.state) {
@@ -1101,8 +1105,11 @@ function startPolling(uploadId) {
       }
     } catch {
       // transient polling errors keep the last known state; the banner stays honest
+    } finally {
+      inFlight = false;
     }
   }, POLL_INTERVAL_MS);
+  state.pollTimer = timer;
 }
 
 function stopPolling() {

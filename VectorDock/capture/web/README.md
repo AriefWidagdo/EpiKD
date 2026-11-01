@@ -6,8 +6,9 @@ signs in with a named operator account, resolves a trap from its QR URL
 parameter or a typed ID, confirms the site, selects or creates an adult-card
 or egg-strip sample, records removal metadata, photographs the collection
 surface, confirms the preview, and the page uploads automatically with a
-stable idempotency key. Status is polled; a reviewer accepts, corrects or
-rejects the candidate count.
+stable idempotency key. While the status page is open, it checks the existing counting call without
+starting another job. A reviewer accepts, corrects or rejects the candidate
+count.
 
 Boundary notes:
 
@@ -75,6 +76,8 @@ Before any preview or bitmap decode, the page checks JPEG/PNG dimension headers 
 
 The sample view includes **Saved uploads and reviews**. It reads the authorized, paginated `GET /api/traps/{trap_id}/uploads` queue. The queue includes closed samples, processing jobs, failed uploads, reviewed photos and retakes even when another photo is already accepted. It does not depend on a retained photo File or an upload ID in browser memory. `GET /api/samples/{sample_id}` provides the current sample revision for a reopened review.
 
+While a status page is open, `POST /api/uploads/{id}/poll` checks only that upload's already-retained counting call. It may publish a completed candidate, but never spawns a new inference or accepts a measurement. Only one poll is in flight per page, and a late response cannot replace another upload's status. Unattended recovery runs separately every 30 minutes.
+
 A reviewer can explicitly select **Correct or replace this review** on an accepted or rejected photo. A correction creates a new measurement revision. The model candidate stays unchanged. The page shows the reviewed count separately. A `processing.needs_attention` job stops polling and asks for supervisor action; resubmitting the image is not a safe way to bypass the dispatch limit. Its explicit retake action asks for confirmation and records `POST /api/uploads/{id}/retake`. It clears the old photo and requires a new photo and upload confirmation for the same sample. The stopped job and its attempt budget do not change. Review context distinguishes an active rejection from an accepted measurement.
 
 Stage B backend contract usage: upload review status is per-image
@@ -141,9 +144,9 @@ node tests/worker.test.mjs
 # 2. Status mapping, idempotency keys, capture-time formatting (offline)
 node tests/logic.test.mjs
 
-# 3. Real QR-photo fixtures and pre-decode pixel-limit/attention checks
+# 3. Real QR-photo fixtures, bounded image checks and a safe Pages build
 node tests/qr.test.mjs
-node --test tests/image-header.test.mjs
+node --test tests/image-header.test.mjs tests/build-pages.test.mjs
 
 # 4. Full local integration: real _worker.js against the real backend on
 #    localhost (uvicorn, SQLite, local storage, backend's own fake adapter;
@@ -172,22 +175,32 @@ node dev-server.mjs 8789
 same `env.ASSETS` seam and routes `/api/*` through the same `_worker.js`
 proxy logic, so the browser check exercises the real proxy behavior.
 
-## Cloudflare Pages deployment (dependencies, not performed here)
+## Cloudflare Pages deployment
 
-Nothing was authenticated, deployed or provisioned. The outstanding
-operator-owned dependencies:
+The `vectordock-capture` Direct Upload project is deployed at
+`https://vectordock-capture.pages.dev`, with production branch `main`. Photo
+uploads and SAM3 counting are enabled for the hackathon test. A mobile-emulated
+browser passed sign-in, printed-label QR lookup and a synthetic test upload
+through the live counter; it did not use a real phone camera. The configured
+relay secret applies to production. A preview relay has not been configured.
+Cloudflare does not allow switching a Direct Upload project to Git integration
+in place; that would require a separate project.
 
-1. **Cloudflare account and Pages project.** Create a Pages project connected
-   to the repository (or use Direct Upload). No Cloudflare login was
-   performed in this task.
-2. **Deploy directory.** The Pages output directory must contain this
-   folder's contents: `_worker.js`, `index.html`, `css/`, `js/`. Example
-   Direct Upload command (requires `wrangler`, an operator machine with an
-   authenticated Cloudflare account):
-   `npx wrangler pages deploy VectorDock/capture/web --project-name <project>`
-3. **Custom domain.** Bind the Pages project to the public capture domain
-   used in QR labels (`CAPTURE_PUBLIC_BASE_URL` in the backend must match).
-4. **Bindings/variables on the Pages project** (Production + Preview):
+Deployment configuration and steps:
+
+1. **Backend and database.** Complete the prerequisites in the backend README.
+   The current hackathon deployment has its backend and database configured.
+2. **Build a minimal deploy directory.** Run `node scripts/build-pages.mjs`
+   from this directory. It copies only the explicitly allowlisted runtime
+   files to a new `dist/`. It excludes tests, fixtures, node_modules and local
+   configuration. It refuses to overwrite an existing directory. For local
+   tests, an alternate *new* output path can be given as the only argument.
+   After configuration and explicit deployment approval, the Pages output
+   directory is `dist/`, not the entire source folder.
+3. **Public origin.** Use the project Pages domain, or bind a custom domain.
+   The backend's `CAPTURE_PUBLIC_BASE_URL` and `CAPTURE_ALLOWED_ORIGINS` must
+   match the chosen public origin.
+4. **Bindings/variables on the Pages project** (production):
    - `CAPTURE_BACKEND_ORIGIN` = https origin of the deployed VectorDock
      capture backend (Modal CPU ASGI endpoint with TLS in front).
    - `CAPTURE_RELAY_TOKEN` = the same value as the backend's
@@ -198,22 +211,20 @@ operator-owned dependencies:
 5. **Backend side.** The Pages origin must be listed in the backend's
    `CAPTURE_ALLOWED_ORIGINS` (Origin allowlist) and the relay token must
    match. See the backend README's production dependency list (PostgreSQL,
-   capture Modal Volume, Modal secret, `modal deploy` of the CPU app) — all
-   separate, still-open deployment steps.
+   capture Modal Volume, Modal secret, and CPU app).
 
 ## Variables (example values only)
 
 ```toml
-# wrangler.toml example for the Pages project (fill in before deploying;
-# never commit real secrets - put CAPTURE_RELAY_TOKEN in a secret binding)
+# wrangler.toml excerpt; never commit real secrets.
 name = "vectordock-capture"
-pages_build_output_dir = "."
+pages_build_output_dir = "dist"
+compatibility_date = "2026-01-01"
 
 [vars]
 CAPTURE_ENVIRONMENT = "production"
-CAPTURE_BACKEND_ORIGIN = "https://YOUR-CAPTURE-BACKEND-HOST"
-# CAPTURE_RELAY_TOKEN is set as a secret binding, not here:
-#   npx wrangler pages secret put CAPTURE_RELAY_TOKEN --project-name vectordock-capture
+CAPTURE_BACKEND_ORIGIN = "https://<deployed-backend-host>"
+# Set CAPTURE_RELAY_TOKEN separately as a server-side secret binding.
 ```
 
 ## Known limitations
@@ -225,5 +236,6 @@ CAPTURE_BACKEND_ORIGIN = "https://YOUR-CAPTURE-BACKEND-HOST"
   contract addition in this stage (UploadOut.result,
   ReviewStatusOut.measurement_revision). Both are covered by backend tests
   (`tests/test_result_preview.py`) and the local suites here.
-- No live cloud, TLS-cross-origin phone check, or real-device camera check
-  ran in this task. Test on real phones before field use.
+- Live cloud sign-in, QR lookup and a synthetic counting request were checked
+  with a mobile-emulated browser. A real-device camera and a real mosquito
+  image have not been tested.

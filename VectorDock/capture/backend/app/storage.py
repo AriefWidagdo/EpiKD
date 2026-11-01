@@ -12,10 +12,17 @@ write under the legacy `counter-tests/` prefix (see config.volume_key_guard).
 from __future__ import annotations
 
 import os
+import threading
 from pathlib import Path
 from typing import Protocol
 
 from .config import ConfigError, Settings, volume_key_guard
+
+
+# A Modal container can hold more than one storage instance for the same
+# mounted volume. Serialize reload, file access and commit within the process:
+# Modal cannot reload a volume while it has open files.
+_VOLUME_IO_LOCK = threading.RLock()
 
 
 class FileStorage(Protocol):
@@ -54,26 +61,36 @@ class ModalVolumeStorage:
 
     Commits go through the EXACT hydrated Volume handle that the Modal entry
     point mounts; no name is looked up here, so the committed volume and the
-    mounted volume cannot diverge. Every write is followed by an explicit
-    commit on that handle so a concurrent worker reloads the mount before
-    reading new files. It never opens the legacy SAM3 output tree; approved
+    mounted volume cannot diverge. Reload that handle before each access to
+    see files committed by other containers, and commit after each write.
+    The process-wide lock keeps reloads from racing open storage files in this
+    container. It never opens the legacy SAM3 output tree; approved
     live counting jobs (the existing counter service) separately archive a
     second copy under counter-tests/, gated by the documented opt-in.
     """
 
-    def __init__(self, volume, mount_root: str, expected_volume_name: str | None = None) -> None:
+    def __init__(self, volume, mount_root: str, expected_volume_name: str | None = None,
+                 *, resolved_volume_id: str | None = None) -> None:
         self.root = Path(mount_root)
         if not self.root.is_dir():
             raise ConfigError(f"Capture volume is not mounted at {mount_root}")
         commit = getattr(volume, "commit", None)
         if not callable(commit):
             raise ConfigError("The provided capture Volume handle has no commit() method")
+        if not callable(getattr(volume, "reload", None)):
+            raise ConfigError("The provided capture Volume handle has no reload() method")
         name = getattr(volume, "name", None)
         if expected_volume_name and name != expected_volume_name:
-            raise ConfigError(
-                f"Capture Volume handle mismatch: mounted handle is {name!r}, "
-                f"configuration expects {expected_volume_name!r}; refusing to run"
-            )
+            # The Modal runtime can hydrate the mounted handle with an empty
+            # name even though it retains its object ID. Accept that case only
+            # after the entry point independently resolves the configured name
+            # and verifies that it has the SAME object ID as this mount.
+            actual_id = getattr(volume, "object_id", None)
+            if name or not resolved_volume_id or not actual_id or actual_id != resolved_volume_id:
+                raise ConfigError(
+                    f"Capture Volume handle mismatch: mounted handle is {name!r}, "
+                    f"configuration expects {expected_volume_name!r}; refusing to run"
+                )
         self.volume = volume
 
     def _resolve(self, key: str) -> Path:
@@ -81,19 +98,26 @@ class ModalVolumeStorage:
         path = (self.root / normalized).resolve()
         if self.root.resolve() not in path.parents and path != self.root.resolve():
             raise ValueError(f"Storage key escapes the volume mount: {key}")
-        path.parent.mkdir(parents=True, exist_ok=True)
         return path
 
     def save(self, key: str, data: bytes) -> None:
-        self._resolve(key).write_bytes(data)
-        # Commit the SAME handle that was mounted in the entry point.
-        self.volume.commit()
+        with _VOLUME_IO_LOCK:
+            self.volume.reload()
+            path = self._resolve(key)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+            # Commit the SAME handle that was mounted in the entry point.
+            self.volume.commit()
 
     def read(self, key: str) -> bytes:
-        return self._resolve(key).read_bytes()
+        with _VOLUME_IO_LOCK:
+            self.volume.reload()
+            return self._resolve(key).read_bytes()
 
     def exists(self, key: str) -> bool:
-        return self._resolve(key).is_file()
+        with _VOLUME_IO_LOCK:
+            self.volume.reload()
+            return self._resolve(key).is_file()
 
 
 def build_storage(settings: Settings) -> FileStorage:

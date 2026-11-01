@@ -158,6 +158,9 @@ export function createApiClient({ fetchImpl = globalThis.fetch, onUnauthorized =
     getUpload(uploadId) {
       return request("GET", `/api/uploads/${encodeURIComponent(uploadId)}`, { expect: [200] });
     },
+    pollUpload(uploadId) {
+      return request("POST", `/api/uploads/${encodeURIComponent(uploadId)}/poll`, { expect: [200] });
+    },
     requestAttentionRetake(uploadId) {
       return request("POST", `/api/uploads/${encodeURIComponent(uploadId)}/retake`, { expect: [201] });
     },

@@ -17,8 +17,8 @@ performs no new model setup:
   dedicated capture Volume. Approved live calls ALSO write a second copy
   under legacy `sam3-outputs/counter-tests/`, requiring the archive opt-in.
 
-Nothing in this task runs live inference: with CAPTURE_MODAL_ENABLED unset
-the adapter fails explicitly instead of returning a success-shaped stub.
+With CAPTURE_MODAL_ENABLED unset the adapter fails explicitly instead of
+returning a success-shaped stub.
 """
 
 from __future__ import annotations
@@ -131,7 +131,9 @@ class ModalCounterAdapter:
         call = modal.FunctionCall.from_id(call_id)
         try:
             result = call.get(timeout=timeout_seconds)
-        except TimeoutError:
+        except (TimeoutError, modal.exception.TimeoutError):
+            # Modal's SDK timeout is not a subclass of the built-in
+            # TimeoutError. Both mean the retained call is still pending.
             return None
         return CountResult(report=result["report"], annotated_png=result["annotated_png"])
 

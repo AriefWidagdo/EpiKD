@@ -28,7 +28,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from .adapter import AdapterNotConfigured, ArchiveOptInRequired, CounterAdapter
 from .config import SAM3_CODE_COMMIT, Settings
-from .images import ImageLimits, InspectedImage
+from .images import ImageLimits, InspectedImage, inference_storage_key
 from .models import (
     AuditRecord,
     Deployment,
@@ -352,12 +352,14 @@ def complete_upload(
             db.add(job)
             db.commit()
             return job
+    if inspected is None:
+        raise ValueError("A new image requires inspected inference provenance")
     image = ImageRecord(
         image_id=new_id(),
         upload_id=upload.upload_id,
         sample_id=upload.sample_id,
         storage_key=upload.storage_key,
-        inference_storage_key=f"uploads/{upload.upload_id}/inference.png",
+        inference_storage_key=inference_storage_key(upload.upload_id, inspected),
         sha256=upload.expected_sha256,
         inference_sha256=inspected.inference_sha256 if inspected is not None else None,
         transformations=list(inspected.transformations) if inspected is not None else [],
@@ -405,14 +407,21 @@ def fail_upload(db: Session, upload: Upload, reason: str, actor_id: int | None =
     db.commit()
 
 
-def _ensure_inference_file(db: Session, upload: Upload, storage, inspected: InspectedImage) -> bool:
-    """Write (or verify) the inference image before the upload is marked stored.
+def _ensure_inference_file(
+    db: Session, upload: Upload, storage, inspected: InspectedImage,
+    *, existing_image: ImageRecord | None = None,
+) -> bool:
+    """Write or verify the normalized file before marking an upload stored.
 
-    A stored upload without its computed inference image leaves a job that
-    cannot read its input, so this must succeed first; on failure the caller
-    must NOT mark the upload saved.
+    Recovery of an existing image must reproduce its recorded hash exactly.
+    Otherwise a changed encoder could silently mislabel different bytes.
     """
-    inference_key = f"uploads/{upload.upload_id}/inference.png"
+    if existing_image is not None:
+        if not existing_image.inference_sha256 or existing_image.inference_sha256 != inspected.inference_sha256:
+            return False
+        inference_key = existing_image.inference_storage_key
+    else:
+        inference_key = inference_storage_key(upload.upload_id, inspected)
     try:
         if not storage.exists(inference_key):
             storage.save(inference_key, inspected.inference_bytes)
@@ -981,8 +990,8 @@ def run_recovery(
             # job is created. Re-inspect and re-save if the crash ate the file.
             if not storage.exists(image.inference_storage_key):
                 inspected = _reinspect(db, upload, storage, settings)
-                if inspected is None or not _ensure_inference_file(db, upload, storage, inspected):
-                    fail_upload(db, upload, "Recovery: stored upload is missing its inference image")
+                if inspected is None or not _ensure_inference_file(db, upload, storage, inspected, existing_image=image):
+                    fail_upload(db, upload, "Recovery: stored upload is missing its verifiable inference image")
                     summary["reservations_failed"] += 1
                     continue
             complete_upload(db, upload=upload, inspected=None, settings=settings, received_at=now)

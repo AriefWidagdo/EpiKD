@@ -29,8 +29,10 @@ Boundary notes:
   acknowledges that copy (see "Two data copies" below).
 - This backend never touches the EpiKD models, training, weights, the SAM3
   production code, or the existing `sam3-outputs/counter-tests/` results.
-- Nothing here is deployed. No Modal, database, or cloud resource was created
-  or migrated while building this seam.
+- The capture app is deployed for the hackathon with photo uploads and SAM3
+  counting enabled. `BUCK1` is a test fixture with a test-only deployment, not
+  a field installation. One synthetic QR-label upload passed live counting and
+  remains labeled as a test.
 
 ## Layout
 
@@ -49,10 +51,12 @@ app/
   routes.py        API routes
   main.py          app factory (no permissive CORS)
   cli.py           seed-fixtures, add-operator, grant, qr, export-openapi
-  modal_entry.py   undeployed Modal CPU ASGI + dispatch/poll/recovery entry points
+  bootstrap.py     guarded empty-database and first-admin setup
+  first_admin.py   private operator-run first-admin prompt for Neon
+  modal_entry.py   Modal CPU ASGI + dispatch/poll/recovery entry points
 openapi.json       exported API contract (regenerate with export-openapi)
-tests/             offline pytest suite (72 tests, no network)
-requirements.txt   pinned dependencies (matching the committed .venv)
+tests/             offline pytest suite (no cloud network)
+requirements.txt   pinned local runtime and test dependencies (.venv is not committed)
 ```
 
 ## Local setup
@@ -116,7 +120,7 @@ with a grant for that trap.
 | `CAPTURE_PROMPT_ADULT_CARD` / `CAPTURE_PROMPT_EGG_STRIP` | versioned detector prompts; `car` is refused |
 | `CAPTURE_THRESHOLD_ADULT_CARD` / `CAPTURE_THRESHOLD_EGG_STRIP` | strictly between 0 and 1 |
 | `CAPTURE_DETECTOR_POLICY_VERSION` | policy version stored with each job |
-| `CAPTURE_MODAL_ENABLED` | `1` enables the live Modal adapter; otherwise adapters fail explicitly |
+| `CAPTURE_MODAL_ENABLED` | `1` enables the live Modal adapter; production photo uploads are refused while disabled |
 | `CAPTURE_ALLOW_LEGACY_COUNTER_ARCHIVE` | required production opt-in before any live submission; see "Two data copies" below |
 | `CAPTURE_MULTIPART_OVERHEAD_BYTES` | documented multipart overhead above the image limit for the total request-byte cap (default 2 MiB) |
 | `CAPTURE_DISPATCH_MAX_ATTEMPTS` | bounded dispatch attempts before the truthful needs-attention state (default 5) |
@@ -233,7 +237,7 @@ derived the same way (sample truth AND reviewer input).
 
 `GET /api/samples/{sample_id}` returns the current sample revision under the same trap grant. The page uses this when it reopens or refreshes a review. `UploadOut.review.accepted_count` is this photo's latest reviewed count, separate from the immutable model candidate. Reviewers can create an explicit correction using the current sample and active measurement revisions; reading a queue or candidate creates no measurement.
 
-The production app factory accepts the storage object built from the mounted capture Volume. The API, dispatcher and recovery share that handle. Set `CAPTURE_VOLUME_NAME` in the deployment environment and the runtime secret to the same dedicated Volume name. Local SDK-fake tests exercise the actual API entry point; no live Modal check is claimed. Startup verifies the required unique active-review index as well as tables and columns. Login counters use registered account IDs or one shared unknown-account bucket, and old windows expire on use.
+The production app factory accepts the storage object built from the mounted capture Volume. The API, dispatcher and recovery use the corresponding mounted handle in their own containers. Storage reloads the volume before each access, so a container can see files committed by another container, and commits after each write. A process-wide lock prevents reloads while this storage layer has an open file. Set `CAPTURE_VOLUME_NAME` in the deployment environment and the runtime secret to the same dedicated Volume name. Local SDK-fake tests exercise the actual API entry point and cross-container snapshot behavior; no live Modal check is claimed. Startup verifies the required unique active-review index as well as tables and columns. Login counters use registered account IDs or one shared unknown-account bucket, and old windows expire on use.
 
 `POST /api/uploads/{upload_id}/retake` records an authenticated, trap-authorized retake request for a job awaiting supervisor attention. The response contains the sample ID and audit ID. The route creates no image or job, makes no inference call, and does not clear the old job's attention flag or attempt budget. The page then requires a new photo and explicit upload confirmation. The new photo stays under the same sample with a new upload key.
 
@@ -252,6 +256,13 @@ The production app factory accepts the storage object built from the mounted cap
   measurement revision; at most one accepted measurement is active per sample
   (partial unique index), and superseded measurements are retained.
 
+An authorized phone can call `POST /api/uploads/{upload_id}/poll` while viewing
+an upload. It checks only that image's already-retained Modal call with a zero
+wait; it does not spawn an inference job. If the call has finished, the route
+publishes its candidate result, not a human-accepted measurement. Checks are
+rate-limited per operator. An image without a call ID or one needing attention
+is not dispatched or retried by this route.
+
 Recovery (`service.run_recovery`, `POST /api/admin/recovery`, and the
 scheduled Modal function in `modal_entry.py`) completes or fails stale
 reservations, rebuilds missing jobs, re-computes and persists the inference
@@ -259,7 +270,11 @@ image before marking anything stored, claims queued jobs atomically (sharing
 the same claim as the upload route, with bounded attempts), dispatches, and
 conditionally publishes finished calls by retained call ID. Exactly-once GPU
 execution is not claimed; duplicate completion cannot create duplicate results
-or measurements.
+or measurements. The unattended schedule is 30 minutes. The longer interval
+allows the Neon Free database to scale to zero between inactive checks; it
+does not guarantee a particular monthly compute usage. Active phone result
+checks do not wait for that schedule. An unattended failed dispatch may wait
+up to the next recovery pass.
 
 ## Idempotency
 
@@ -276,7 +291,13 @@ or measurements.
 - Limits enforced before any dispatch: 12 MiB, 16,000,000 decoded pixels.
 - The submitted original is preserved byte-for-byte with its SHA-256.
 - EXIF orientation is normalized for inference; the normalized inference file
-  and every transformation are recorded with their hashes.
+  and every transformation are recorded with their hashes. The existing SAM3
+  counter also enforces 12 MiB on its input. If a normalized PNG exceeds that
+  limit, the backend uses a high-quality RGB JPEG at quality 95, 90, 85 or 80
+  (the first that fits; no chroma subsampling). It records the lossy conversion,
+  quality and hash. It never silently resizes. If none fits, it refuses the
+  upload before dispatch and asks for a smaller image. A JPEG conversion can
+  affect tiny details; count accuracy remains unverified.
 - Originals, annotations, and reports are private: retrieval routes require a
   trap access grant. A job or upload ID is not an access token.
 
@@ -304,32 +325,76 @@ Consequences and gate:
   local storage backend; the gate never triggers and no legacy paths are hit.
 - No image/result in either store is deleted or modified by this code.
 
-## Production deployment dependencies (not done in this task)
+## Initial production registry
+
+`app.bootstrap` is an operator-run tool for a **new, dedicated PostgreSQL
+database**. It confirms the default schema has no tables, views, materialized
+views or sequences. It then creates the application schema, one administrator,
+one trap and its active deployment in a single transaction. It refuses an
+existing schema and performs no migration or deletion. It does not create a
+sample, upload a photo, or call SAM3.
+
+Use the exact ID on the printed label and the real deployment time with its UTC
+offset. The database URL must use PostgreSQL with `sslmode=require`,
+`verify-ca` or `verify-full`. The production psycopg driver must be installed
+in the operator's local Python environment. Set `DATABASE_URL` privately in
+the environment; do not enter it in chat, source files or command arguments.
+Then run in an interactive terminal (the password prompt does not echo):
+
+```bash
+CAPTURE_ENV=production .venv/Scripts/python.exe -m app.bootstrap \
+  --confirm-new-empty-database \
+  --trap-id "<PRINTED-TRAP-ID>" --district-code "<ACTUAL-DISTRICT-CODE>" \
+  --site-id "<ACTUAL-SITE-ID>" --placement "<ACTUAL-PLACEMENT>" \
+  --deployed-at "<ACTUAL-ISO-8601-TIME-WITH-OFFSET>" \
+  --username "<ADMIN-USERNAME>" --display-name "<ADMIN-DISPLAY-NAME>"
+```
+
+The first user has `admin` privileges and can capture and review that trap.
+The tool will not print the database URL or password. Do not rerun it against
+an initialized database.
+
+The existing dedicated Neon database was initialized with `BUCK1` marked as a
+QR-test placeholder. Its active deployment is labeled as a hackathon test,
+not a real field location. The first operator
+was created separately with `python -m app.first_admin`, which retrieves Neon
+connection information privately and prompts for a password without echo. It
+refuses to create a first administrator if any operator already exists.
+Further users, real trap deployments and existing database migrations require
+a separately planned administration path.
+
+## Production deployment dependencies (partially prepared)
 
 1. **No model setup is required.** The existing `epikd-sam3-counter`
    (`ObjectCounter.count`, environment `main`) and its read-only
    `sam3-checkpoint` weights are reused exactly as deployed. Do not create
    duplicate checkpoint storage and do not change the GPU service; only the
    new CPU capture app below is deployed.
-2. A service vendor and a PostgreSQL database. Schema must be created/migrated
-   before startup; the app verifies connectivity and required tables.
-3. A dedicated capture Modal Volume (name in `CAPTURE_VOLUME_NAME`). The
-   existing `sam3-checkpoint` volume stays read-only and is never mounted or
+2. Neon Free project `vectordock-capture` exists in Singapore
+   (`aws-ap-southeast-1`) with PostgreSQL 17 and the application schema.
+   `BUCK1` and its active deployment are test-only. The app verifies
+   connectivity and required tables before startup.
+3. The dedicated Modal Volume `vectordock-capture` exists in environment
+   `main`; its name must match `CAPTURE_VOLUME_NAME`. The existing
+   `sam3-checkpoint` volume stays read-only and is never mounted or
    written by this app. The capture backend itself never writes under
    `counter-tests/`; approved live counting jobs do archive a second copy
    there, which the mandatory opt-in acknowledges.
-4. A Modal Secret (for example `vectordock-capture-secrets`) holding the
-   runtime configuration server-side. No Modal credential reaches the phone.
-5. `modal deploy` of `app/modal_entry.py` (CPU ASGI app, dispatcher, scheduled
-   recovery). This file is untested wiring; verify cross-app
-   `modal.Cls.from_name(...).count.spawn(...)` behavior at deployment time.
+4. Modal Secret `vectordock-capture-secrets` holds the runtime configuration
+   server-side. No Modal credential reaches the phone.
+5. `app/modal_entry.py` is deployed as a CPU ASGI app with scheduled recovery.
+   A synthetic upload completed through the existing SAM3 counter.
 6. TLS in front of the CPU endpoint and the Cloudflare Pages relay origin in
    `CAPTURE_ALLOWED_ORIGINS`.
 
 ## Remaining blockers
 
-- No deployment credentials or provisioned database/volume: production paths
-  (Modal adapter, `ModalVolumeStorage.commit`, `modal_entry.py`) are
-  untested code paths, clearly marked `pragma: no cover`.
-- Live inference was never invoked in this task, by design.
-- Frontend, QR scanning UX, and as-of feature export are separate slices.
+- The Pages site, relay and first operator are configured. A mobile-emulated
+  browser decoded the `BUCK1` label, created a test-only sample, uploaded a
+  synthetic photo and received a candidate through the live SAM3 counter.
+  The result annotation was retrieved through the relay. The temporary test
+  identity was disabled. A real phone-camera capture was not tested.
+- Automatic deletion is not implemented. Both capture and SAM3 archive copies
+  have a requested retention period of six months and need manual deletion.
+- The phone frontend and QR scanning have local tests. As-of forecast feature
+  export and field validation are separate work.

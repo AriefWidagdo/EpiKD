@@ -1,7 +1,7 @@
 """Modal deployment entry points for the VectorDock capture backend.
 
-This file is NOT deployed or executed in this task. It wires the same FastAPI
-application to a CPU Modal function backed by the dedicated capture volume,
+This file wires the same FastAPI application to a CPU Modal function backed
+by the dedicated capture volume,
 plus recoverable dispatch/poll helpers that REUSE the already-deployed
 `epikd-sam3-counter` ObjectCounter (SAM3/modal_counter.py, unmodified):
 
@@ -18,14 +18,16 @@ plus recoverable dispatch/poll helpers that REUSE the already-deployed
   service writes it), which the mandatory CAPTURE_ALLOW_LEGACY_COUNTER_ARCHIVE
   opt-in acknowledges.
 
-Deployment requirements (future work, needs credentials):
+Deployment requirements:
 - A dedicated capture Modal Volume named by CAPTURE_VOLUME_NAME. The existing
   `sam3-checkpoint` weight volume stays read-only and mounted only by the
   existing counter app; this app never mounts or writes it, and never writes
   under counter-tests/. The existing GPU service is not redeployed or changed.
 - A Modal Secret holding the runtime configuration (DATABASE_URL,
   CAPTURE_SESSION_SECRET, CAPTURE_RELAY_TOKEN, CAPTURE_ALLOWED_ORIGINS,
-  CAPTURE_PUBLIC_BASE_URL, CAPTURE_MODAL_ENABLED=1). Secrets stay server-side.
+  CAPTURE_PUBLIC_BASE_URL). Secrets stay server-side. Keep
+  CAPTURE_MODAL_ENABLED=0 until live counting is explicitly authorized and
+  access and retention responsibilities for both stores are established.
 - A PostgreSQL database provisioned and migrated before startup; the app
   refuses to start against an incomplete schema or insecure configuration.
 """
@@ -44,16 +46,30 @@ def _volume_storage(settings):
     import sys
 
     sys.path.insert(0, "/app")
+    from app.config import ConfigError
     from app.main import _production_storage
 
-    return _production_storage(settings, volume=capture_volume)
+    if settings.volume_name != CAPTURE_VOLUME_NAME:
+        raise ConfigError("Configured capture volume differs from the mounted volume name")
+    if settings.is_production and settings.volume_mount != "/data":
+        raise ConfigError("Configured capture mount differs from the mounted path /data")
+    # Modal's in-container metadata can omit a mounted handle's name. Resolve
+    # the configured name and compare IDs, then still commit through the exact
+    # handle mounted by this app. Never substitute the lookup handle for it.
+    resolved = modal.Volume.from_name(settings.volume_name, environment_name=settings.modal_env,
+                                      create_if_missing=False).hydrate()
+    mounted_id = getattr(capture_volume, "object_id", None)
+    resolved_id = getattr(resolved, "object_id", None)
+    if not mounted_id or mounted_id != resolved_id:
+        raise ConfigError("Configured capture volume ID differs from the mounted volume ID")
+    return _production_storage(settings, volume=capture_volume, resolved_volume_id=resolved_id)
 
 cpu_image = (
     modal.Image.debian_slim(python_version="3.12")
     .pip_install(
         "fastapi==0.162.0",
         "sqlalchemy==2.1.6",
-        "psycopg[binary]",
+        "psycopg[binary]==3.2.13",
         "pillow==13.0.0",
         "python-multipart==0.0.33",
         "python-dotenv==1.2.4",
@@ -156,7 +172,9 @@ def dispatch_and_poll(batch_size: int = 20) -> dict:
     image=cpu_image,
     volumes={"/data": capture_volume},
     secrets=[modal.Secret.from_name("vectordock-capture-secrets")],
-    schedule=modal.Period(minutes=2),
+    # Let a Free Neon database scale to zero between unattended passes.
+    # Active phones poll their own existing calls through the authorized API.
+    schedule=modal.Period(minutes=30),
     timeout=600,
 )
 def recovery_scheduled():

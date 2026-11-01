@@ -64,6 +64,7 @@ const API_ROUTES = [
   { method: "POST", pattern: /^\/api\/samples\/\d+\/images$/ },
   { method: "POST", pattern: /^\/api\/samples\/\d+\/reviews$/ },
   { method: "GET", pattern: /^\/api\/uploads\/[^/]+$/ },
+  { method: "POST", pattern: /^\/api\/uploads\/[^/]+\/poll$/ },
   { method: "POST", pattern: /^\/api\/uploads\/[^/]+\/retake$/ },
   { method: "GET", pattern: /^\/api\/images\/[^/]+\/original$/ },
   { method: "GET", pattern: /^\/api\/results\/[^/]+\/annotation$/ },

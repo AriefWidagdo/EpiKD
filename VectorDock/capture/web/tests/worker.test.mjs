@@ -35,6 +35,7 @@ await test("allowlist accepts the intended capture routes", () => {
     ["POST", "/api/samples/12/images"],
     ["POST", "/api/samples/12/reviews"],
     ["GET", "/api/uploads/abc123"],
+    ["POST", "/api/uploads/abc123/poll"],
     ["GET", "/api/images/abc123/original"],
     ["GET", "/api/results/abc123/annotation"],
   ];
@@ -57,6 +58,8 @@ await test("allowlist refuses everything else", () => {
     ["GET", "/api/traps/"], // empty segment
     ["PATCH", "/api/samples/abc"], // sample ids are numeric
     ["GET", "/api/results/abc"], // wrong shape
+    ["GET", "/api/uploads/abc123/poll"], // poll is a checked write
+    ["POST", "/api/uploads/abc123/poll/extra"],
     ["GET", "/api/proxy?target=https://evil.example"], // no arbitrary proxying
   ];
   for (const [method, path] of refused) {

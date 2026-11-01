@@ -450,6 +450,46 @@
         }
       }
     },
+    "/api/uploads/{upload_id}/poll": {
+      "post": {
+        "summary": "Poll Upload",
+        "description": "Check an existing call, without submitting another inference job.\n\nThe phone uses this only while a user is looking at a pending upload.\nUnattended recovery remains scheduled separately. A candidate result is\nnot an accepted measurement and creates no measurement revision.",
+        "operationId": "poll_upload_api_uploads__upload_id__poll_post",
+        "parameters": [
+          {
+            "name": "upload_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Upload Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/uploads/{upload_id}/retake": {
       "post": {
         "summary": "Request Attention Retake",

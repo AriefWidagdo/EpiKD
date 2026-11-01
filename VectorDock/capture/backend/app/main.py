@@ -21,7 +21,7 @@ from .routes import router
 from .storage import FileStorage, build_storage
 
 
-def _production_storage(settings: Settings, volume=None) -> FileStorage:
+def _production_storage(settings: Settings, volume=None, *, resolved_volume_id: str | None = None) -> FileStorage:
     """Storage bound to the dedicated capture Volume mount inside Modal.
 
     `volume` is the hydrated modal.Volume handle from the entry point; the
@@ -36,7 +36,8 @@ def _production_storage(settings: Settings, volume=None) -> FileStorage:
         )
     from .storage import ModalVolumeStorage
 
-    return ModalVolumeStorage(volume, settings.volume_mount, settings.volume_name)
+    return ModalVolumeStorage(volume, settings.volume_mount, settings.volume_name,
+                              resolved_volume_id=resolved_volume_id)
 
 
 def _verify_production_schema(engine) -> None:
