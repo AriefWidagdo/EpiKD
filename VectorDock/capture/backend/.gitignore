@@ -1,0 +1,12 @@
+# Generated / local-only files inside the capture backend
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+uploads/
+labels/
+*.sqlite
+*.sqlite3
+*.db
+.env

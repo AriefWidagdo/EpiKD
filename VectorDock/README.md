@@ -1,29 +1,38 @@
 # VectorDock
 
-VectorDock is a proposed adult-mosquito and egg-monitoring station for EpiKD.
-This snapshot contains the trap concept and the model integration design.
-It does not implement firmware, a measurement pipeline or a retrained forecast model.
+VectorDock is a proposed adult-mosquito and egg-monitoring system for EpiKD.
+The selected first version uses manual traps, QR identification and phone photos.
+After photo confirmation, the proposed app uploads the image and requests a Modal counting job.
+
+This snapshot contains design specifications and fixed-camera reference drawings.
+It does not implement the phone app, upload API, sample registry or a retrained forecast model.
 
 ## Design files
 
-- [Trap drawing viewer](designs/trap-concept/index.html): assembly cutaway, side section and top view.
-- [Trap drawing — PNG](designs/trap-concept/VectorDock-concept.png).
-- [Trap drawing — editable SVG](designs/trap-concept/VectorDock-concept.svg).
-- [EpiKD integration viewer](designs/trap-concept/EpiKD-integration.html).
-- [EpiKD integration specification](designs/trap-concept/EpiKD-integration.md).
+- [Phone capture specification](PHONE_CAPTURE_SPEC.md): current workflow, QR/sample IDs, storage, job processing, review and acceptance checks.
+- [EpiKD integration specification](designs/trap-concept/EpiKD-integration.md): measurement features and forecast-model boundary.
+- [Fixed-camera trap drawing viewer](designs/trap-concept/index.html): reference assembly cutaway, side section and top view.
+- [Fixed-camera trap drawing — PNG](designs/trap-concept/VectorDock-concept.png).
+- [Fixed-camera trap drawing — editable SVG](designs/trap-concept/VectorDock-concept.svg).
+- [Fixed-camera integration viewer](designs/trap-concept/EpiKD-integration.html): reference illustration, not the phone capture specification.
 
-![VectorDock trap concept](designs/trap-concept/VectorDock-concept.png)
+![VectorDock fixed-camera reference concept](designs/trap-concept/VectorDock-concept.png)
 
-## Current hardware concept
+## Phone-first hardware concept
 
-- One ESP32-CAM with an OV2640 camera for the adult capture surface.
-- A removable, flat adult sticky cassette with a proposed 80 × 60 mm active area.
-- Brief diffused lighting and a protected camera compartment.
-- A shaded, ventilated DHT22 for ambient air temperature and relative humidity.
-- A separate egg-collection compartment with manual close-up imaging at service.
-- USB power and WiFi for the first bench prototype.
+- A manual trap with a removable, flat adult sticky cassette.
+- A separate egg-collection compartment where the physical design supports both channels.
+- A waterproof QR label and readable trap ID on the housing.
+- A separate sample ID for each card or strip exposure.
+- A phone and a repeatable photo setup with diffuse light and a scale marker at service.
+- No required onboard camera, power supply or network connection at the trap.
 
-All dimensions are provisional. The drawing is not fabrication-ready CAD.
+The phone needs connectivity when it uploads. The first version does not promise offline synchronization.
+It does not collect continuous temperature or humidity. A separate logger is a later option.
+
+The existing drawings show a fixed-camera concept with a proposed 80 × 60 mm adult surface.
+They do not specify the selected phone-first workflow. All dimensions remain provisional.
+The drawing is not fabrication-ready CAD.
 
 ## Sticky surface: supply constraint
 
@@ -38,8 +47,8 @@ Mosquito retention, image glare and adhesive behavior in heat and humidity still
 
 ## Connection to EpiKD
 
-The intended inputs are exposure-normalized adult catch rates, standardized egg rates,
-local air measurements and measurement-quality fields.
+The intended first inputs are exposure-normalized adult catch rates, standardized egg rates
+and measurement-quality fields. Local air inputs remain unavailable without separate valid measurements.
 The design keeps the monthly forecast clock and requires origin-specific feature availability.
 
 Existing models cannot learn new inputs during inference.
@@ -50,7 +59,7 @@ No improvement in forecast accuracy, calibration or outbreak warning is establis
 Before field use, validate emergence prevention, servicing, capture performance and counting.
 Adult adhesive and screens alone are not a complete emergence-prevention system.
 
-## View locally
+## View fixed-camera reference drawings locally
 
 GitHub displays the PNG, SVG and Markdown files. It does not run the HTML viewers as an app.
 From the EpiKD repository root, serve the design folder:

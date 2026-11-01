@@ -1,3 +1,7 @@
 # Preserve model payloads and their SHA256SUMS across Windows/Unix checkouts.
 outputs_epikd_tree_export/** -text
 *.pkl binary
+
+# Preserve the exact pinned QR library bytes across Windows/Unix checkouts.
+VectorDock/capture/web/vendor/jsQR.js -text
+VectorDock/qr-labels/vendor/qrcode.js -text

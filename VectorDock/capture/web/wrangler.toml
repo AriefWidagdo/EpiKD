@@ -1,0 +1,10 @@
+# Example Cloudflare Pages configuration for the VectorDock capture app.
+# Fill in the real project name and backend origin before deploying.
+# Never put CAPTURE_RELAY_TOKEN in this file: set it as a secret binding.
+# No Cloudflare authentication or deployment was performed while building this.
+name = "vectordock-capture"
+pages_build_output_dir = "."
+
+[vars]
+CAPTURE_ENVIRONMENT = "production"
+CAPTURE_BACKEND_ORIGIN = "https://YOUR-CAPTURE-BACKEND-HOST"
